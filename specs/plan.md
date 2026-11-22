@@ -47,13 +47,12 @@ Key observation: CK3's own modding layer already separates *triggers* (condition
 | Tag | Scope | Gate |
 |---|---|---|
 | v0.1.0 | scaffold, test runner, DataDB, Validator, Expr, Text, factory basics | data + expr tests |
-| v0.2.0 | world model, WorldFactory (scenarios), opinion, save/load | round-trip identical |
-| v0.3.0 | turn loop, AP, actions, lifecycle, succession, game over | 200-turn mini soak clean |
-| v0.4.0 | events (+player queue), offices, AI | events/offices/AI tests |
-| v0.5.0 | playable UI (menu, map, panels, actions, events, log, save/load) | UI smoke + screenshot |
-| v0.6.0 | schemes, secrets, knowledge spread, hooks | system tests |
-| v0.7.0 | Underkings theme + small medieval theme | both validate, 300-turn soak |
-| v0.8.0 | nice-to-haves: hot reload, validator CLI, stress-as-data, laws-as-data, polish | full suite |
+| v0.2.0 | simulation core: world model, WorldFactory, opinion, offices, actions, lifecycle, succession, events, schemes, knowledge, AI, turn loop, save/load | world/turn tests; save→load→continue deterministic |
+| v0.3.0 | system depth tests (events, offices, AI, schemes, secrets, hooks) + soak tool + validate tool + agnostic guard | 300-turn soak clean |
+| v0.4.0 | playable UI (menu, map, panels, actions, events, log, save/load) | UI smoke + screenshot |
+| v0.5.0 | Underkings theme | validates, soak clean, playable |
+| v0.6.0 | second theme (medieval) proving agnosticism; stress/laws as pure data | both themes soak clean |
+| v0.7.0 | nice-to-haves: hot reload in UI, relations view, polish, balance pass | full suite |
 
 Later candidates: character portraits (procedural), relations UI graph, mod browser,
 balance telemetry dashboard, Underkings content depth (jobs/heists as event chains).
