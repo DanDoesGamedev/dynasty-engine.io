@@ -15,3 +15,16 @@
   rules) every theme inherits; themes override by id or key.
 - Resources declare `scope: character|org`; expressions route automatically, so data never
   needs to know where a resource is stored.
+
+## 2026-11-22 — v0.2 simulation core
+- **Merged planned v0.2–v0.4 into one milestone.** Turn loop, lifecycle, succession, events,
+  AI and offices call each other on every turn; splitting them into separately-green commits
+  would have meant stubs written only to be deleted. Versions re-planned in `plan.md`.
+- **Saves store entity collections as arrays.** Godot's `JSON.stringify` sorts keys; with
+  dictionaries, load changed iteration order, which changed RNG consumption and broke
+  determinism after load. Test `test_save_load_roundtrip` guards this.
+- **Player continuity rule is data** (`lifecycle.player_follows`: `house` | `org` | `any`).
+- **AI samples targets from a social neighbourhood** (org, relatives, rival leaders + a few
+  random) instead of scanning everyone — keeps turn cost roughly linear in AI actors.
+- **Player-targeted requests** (`ask_player: true`) become a synthetic `_ask` pending event,
+  so the UI only has one modal path.

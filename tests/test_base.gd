@@ -20,7 +20,16 @@ func eq(a, b, msg: String = "") -> bool:
 	var ok: bool = (a == b)
 	if typeof(a) in [TYPE_INT, TYPE_FLOAT] and typeof(b) in [TYPE_INT, TYPE_FLOAT]:
 		ok = is_equal_approx(float(a), float(b))
-	return check(ok, "%s expected %s got %s" % [msg, str(b), str(a)])
+	if ok:
+		return check(true)
+	var sa := str(a)
+	var sb := str(b)
+	if sa.length() > 200 or sb.length() > 200:
+		var i := 0
+		while i < min(sa.length(), sb.length()) and sa[i] == sb[i]:
+			i += 1
+		return check(false, "%s differs at char %d: expected ...%s... got ...%s..." % [msg, i, sb.substr(max(0, i - 80), 160), sa.substr(max(0, i - 80), 160)])
+	return check(false, "%s expected %s got %s" % [msg, sb, sa])
 
 func mini_db():
 	var db = DataDB.new()
