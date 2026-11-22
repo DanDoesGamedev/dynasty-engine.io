@@ -1,0 +1,7 @@
+[
+	{"id": "spouse", "label": "Spouse", "value": ["tun", "opinion_spouse"], "when": ["is_spouse", "actor", "target"]},
+	{"id": "family", "label": "Family", "value": ["tun", "opinion_family"],
+	 "when": ["and", ["is_relative", "actor", "target"], ["not", ["is_spouse", "actor", "target"]]]},
+	{"id": "same_org", "label": "Same organisation", "value": ["tun", "opinion_same_org"], "when": ["same_org", "actor", "target"]},
+	{"id": "same_house", "label": "Same house", "value": ["tun", "opinion_same_house"], "when": ["same_house", "actor", "target"]}
+]

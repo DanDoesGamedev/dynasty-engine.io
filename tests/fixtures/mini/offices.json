@@ -1,0 +1,5 @@
+[{"id": "steward", "name": "Steward", "slots": 1, "score": ["stat", "actor", "wits"],
+  "per_turn": [["add_res", "org.leader", "coin", ["stat", "actor", "wits"]]]},
+ {"id": "reeve", "name": "Reeve", "slots": 2, "target": "territory", "max_per_target": 1,
+  "score": ["stat", "actor", "might"],
+  "per_turn": [["add_res", "org.leader", "coin", 1]]}]

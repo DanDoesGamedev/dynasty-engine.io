@@ -1,0 +1,2 @@
+[{"id": "m", "name": "Man", "lineage": true, "pronouns": {"he": "he", "him": "him", "his": "his"}},
+ {"id": "f", "name": "Woman", "pronouns": {"he": "she", "him": "her", "his": "her"}}]

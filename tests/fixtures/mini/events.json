@@ -1,0 +1,11 @@
+[{"id": "windfall", "title": "Windfall", "text": "{actor.name} finds a purse.", "trigger": "on_turn",
+  "scope": "org_leaders", "chance": 5,
+  "options": [{"text": "Keep it", "effects": [["add_res", "actor", "coin", 10]], "ai_weight": 2},
+              {"text": "Give it away", "effects": [["add_res", "actor", "fame", 2]], "ai_weight": 1}]},
+ {"id": "alarm_raised", "title": "Alarm!", "text": "The {term.org} is restless.", "trigger": "on_turn",
+  "scope": "org_leaders", "condition": [">=", ["res", "actor", "alarm"], 20], "chance": 100, "cooldown": 4,
+  "immediate": [["add_res", "actor", "alarm", -10]], "log": true},
+ {"id": "on_gift", "title": "Grateful", "trigger": "on_action:gift", "scope": "none",
+  "immediate": [["set_flag", "target", "got_gift", 4]]},
+ {"id": "mourning", "title": "Mourning", "trigger": "on_death", "scope": "none",
+  "immediate": [["add_var", "#arn", "deaths_seen", 1]]}]

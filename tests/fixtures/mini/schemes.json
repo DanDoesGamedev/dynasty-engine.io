@@ -1,0 +1,4 @@
+[{"id": "murder", "name": "Murder", "progress": ["+", 20, ["stat", "actor", "wits"]],
+  "discovery": 10, "max_turns": 10,
+  "on_success": [["kill", "target", "murdered", "actor"], ["log", "{target.name} was murdered."]],
+  "on_discovered": [["add_opinion", "target", "actor", -50, 40, "Plotted murder"], ["log", "{actor.name}'s plot against {target.name} was discovered."]]}]

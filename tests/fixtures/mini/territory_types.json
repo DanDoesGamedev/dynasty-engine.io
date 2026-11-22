@@ -1,0 +1,2 @@
+[{"id": "farm", "name": "Farm", "per_turn": [["add_res", "territory.leader", "coin", 2]]},
+ {"id": "town", "name": "Town", "per_turn": [["add_res", "territory.leader", "coin", 4], ["add_res", "territory.owner", "alarm", 1]]}]

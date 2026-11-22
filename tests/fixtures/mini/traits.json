@@ -1,0 +1,4 @@
+[{"id": "brave", "name": "Brave", "stats": {"might": 2}, "opposites": ["craven"], "random_weight": 1},
+ {"id": "craven", "name": "Craven", "stats": {"might": -2}, "opposites": ["brave"], "random_weight": 1},
+ {"id": "clever", "name": "Clever", "stats": {"wits": 3}, "inherit_chance": 50, "random_weight": 1},
+ {"id": "greedy", "name": "Greedy", "random_weight": 1}]
