@@ -1,0 +1,22 @@
+{
+	"_comment": "Generic lifecycle rules. Themes override keys in their own lifecycle.json.",
+	"death_chance": ["/",
+		["if", [">=", ["age", "actor"], ["tun", "death_age_start"]],
+			["+", ["tun", "death_base_pct_per_year"],
+				["*", ["-", ["age", "actor"], ["tun", "death_age_start"]], ["tun", "death_pct_per_year_over"]]],
+			["tun", "death_young_pct_per_year"]],
+		["tun", "turns_per_year"]],
+	"fertility": ["and",
+		["is_adult", "actor"], ["is_adult", "target"],
+		["not", ["same_gender", "actor", "target"]],
+		["<=", ["age", "actor"], ["tun", "fertility_max_age"]],
+		["<=", ["age", "target"], ["tun", "fertility_max_age"]],
+		["<", ["children", "actor"], ["tun", "max_children"]]],
+	"fertility_chance": ["tun", "fertility_pct"],
+	"lineage": "gender",
+	"player_follows": "house",
+	"default_succession": "eldest_child",
+	"ap_formula": ["tun", "ap_per_turn"],
+	"ai_actor": ["and", ["is_adult", "actor"], ["has_org", "actor"],
+		["or", ["is_leader", "actor"], ["has_office", "actor", "any"]]]
+}

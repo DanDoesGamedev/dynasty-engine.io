@@ -1,0 +1,3 @@
+{"greedy": {"_delete": true},
+ "brave": {"_patch": true, "name": "Valiant"},
+ "lucky": {"name": "Lucky"}}

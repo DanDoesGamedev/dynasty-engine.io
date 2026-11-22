@@ -1,0 +1,21 @@
+[{"id": "vale", "name": "The Vale", "player": "arn", "playable": ["arn", "cal"],
+  "houses": [{"id": "h_a", "name": "Ash", "color": "#cc4444"}, {"id": "h_b", "name": "Birch", "color": "#4444cc"}],
+  "orgs": [{"id": "o_a", "name": "Clan Ash", "leader": "arn", "color": "#cc4444"},
+           {"id": "o_b", "name": "Clan Birch", "leader": "cal", "color": "#4444cc", "succession": "seniority"}],
+  "territories": [
+    {"id": "t1", "name": "Ashford", "type": "town", "owner": "o_a", "pos": [100, 100], "adj": ["t2"]},
+    {"id": "t2", "name": "Middle", "type": "farm", "owner": "", "pos": [200, 100], "adj": ["t1", "t3"]},
+    {"id": "t3", "name": "Birchwood", "type": "farm", "owner": "o_b", "pos": [300, 100], "adj": ["t2"]}],
+  "characters": [
+    {"id": "arn", "name": "Arn", "gender": "m", "house": "h_a", "org": "o_a", "age": 40,
+     "stats": {"might": 6, "wits": 4}, "traits": ["brave"], "spouse": "dee", "resources": {"coin": 50}},
+    {"id": "dee", "name": "Dee", "gender": "f", "house": "h_a", "org": "o_a", "age": 38,
+     "stats": {"might": 2, "wits": 7}, "traits": ["clever"], "spouse": "arn", "office": "steward"},
+    {"id": "bo", "name": "Bo", "gender": "m", "house": "h_a", "org": "o_a", "age": 18,
+     "father": "arn", "mother": "dee", "stats": {"might": 4, "wits": 5}},
+    {"id": "cal", "name": "Cal", "gender": "m", "house": "h_b", "org": "o_b", "age": 55,
+     "stats": {"might": 5, "wits": 5}, "traits": ["craven", "greedy"]},
+    {"id": "eve", "name": "Eve", "gender": "f", "house": "h_b", "org": "o_b", "age": 20,
+     "father": "cal", "stats": {"might": 3, "wits": 6}}],
+  "generate": [{"template": "follower", "org": "o_b", "count": 2}],
+  "secrets": [{"type": "debt", "subject": "cal", "known_by": ["eve"]}]}]

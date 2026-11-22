@@ -1,0 +1,3 @@
+{"id": "mini", "name": "Mini (test fixture)", "playable": false, "version": "1",
+ "description": "Smallest theme that exercises every system. Used by tests.",
+ "turn_names": ["Spring", "Summer", "Autumn", "Winter"]}

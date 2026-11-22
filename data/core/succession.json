@@ -1,0 +1,12 @@
+[
+	{"id": "eldest_child", "name": "Eldest Child",
+	 "desc": "Eldest adult living child; then eldest adult of the house; then eldest adult member.",
+	 "pools": ["children", "house", "org_members"],
+	 "filter": ["is_adult", "actor"],
+	 "score": ["age", "actor"]},
+	{"id": "seniority", "name": "Seniority",
+	 "desc": "Eldest adult of the house, then of the organisation.",
+	 "pools": ["house", "org_members"],
+	 "filter": ["is_adult", "actor"],
+	 "score": ["age", "actor"]}
+]

@@ -1,0 +1,3 @@
+[{"id": "coin", "name": "Coin", "start": 10, "min": 0},
+ {"id": "fame", "name": "Fame", "start": 0},
+ {"id": "alarm", "name": "Alarm", "scope": "org", "start": 0, "min": 0, "max": 100}]

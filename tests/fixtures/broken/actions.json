@@ -1,0 +1,5 @@
+[{"id": "bad1", "name": "Bad op", "on_success": [["explode", "actor"]]},
+ {"id": "bad2", "name": "Bad ref", "on_success": [["add_trait", "actor", "no_such_trait"]]},
+ {"id": "bad3", "name": "Bad scope", "valid": ["is_alive", "nobody.spouse"]},
+ {"id": "bad4", "name": "Bad arity", "valid": [">=", 1]},
+ {"id": "bad5", "on_success": []}]
