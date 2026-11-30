@@ -220,6 +220,38 @@ same-named characters still possible once a name pool is exhausted.
   `git fetch dynasty-engine.bundle "refs/tags/*:refs/tags/*"` then `git push origin --tags`.
 - **Nothing renders on a headless server:** use `xvfb-run` and `--rendering-driver opengl3`.
 
+## 9. Design basis: what carries across themes
+
+The engine was scoped by asking, for each system in Crusader Kings 2/3 and Star Dynasties, whether
+it works unchanged in any setting (crime family, medieval realm, space dynasty) and what form it
+must take to be pure data.
+
+| Mechanic | Seen in | Agnostic? | Engine form |
+|---|---|---|---|
+| Characters with stats + personality traits | CK2, CK3, Star Dynasties | Yes | `stats`, `traits` data; trait stat mods, opposites, inheritance |
+| Opinion between characters (modifiers, decay) | CK2/CK3 | Yes | `opinion_rules` (conditional) + timed mods + trait affinity |
+| Families, houses, birth, death, ageing | all | Yes | lifecycle rules as expressions; lineage via gender data |
+| Succession on death (laws) | CK2/CK3 | Yes | `succession` laws = candidate pools + filter + score |
+| Turn-based with action points | Star Dynasties | Yes (simpler, testable) | AP formula expression; actions cost AP |
+| Councillors / offices doing recurring jobs | CK, Star Dynasties, Cartel Kings note | Yes | `offices` with slots, optional territory target, per-turn effects |
+| Character interactions (accept/decline) | CK3 | Yes | `actions` with valid/accept/success/effects/AI weight |
+| Schemes/plots running for turns | CK2 plots, CK3 schemes | Yes | `schemes`: progress, discovery, outcomes |
+| Secrets, hooks, blackmail | CK3 | Yes | `secrets` with levels; hooks with strength/expiry |
+| Information that can be false, spreading by proximity | Cartel Kings note | Yes (differentiator) | secret instances have `truth`; spread chance by level |
+| Event chains with text + options | CK2/CK3 (on_actions) | Yes | `events` with triggers (`on_turn`, `on_death`, `on_action:<id>` …) |
+| Map of provinces/holdings producing income | CK | Yes as abstract node graph | `territories` + `territory_types` per-turn effects |
+| Threshold pressure (law heat → task force) | Cartel Kings note | Yes | resource + event condition |
+| Stress | CK3 | Yes **as data only** | a resource + trait-conditional effects; no engine code |
+| Laws / org policies | CK2 | Yes as data | org `vars` + actions that set them + conditions that read them |
+| Armies, levies, sieges, map painting | CK | No heavy, theme-specific, art-heavy | out of scope; conflict = actions with success formulas |
+| Religion / culture as hard systems | CK | No | expressible as traits/vars/orgs if a theme wants it |
+| Real-time with pause | CK | No | turn-based instead (deterministic, testable) |
+
+Key choices that follow: **turn-based with action points** (Star Dynasties) instead of real-time
+with pause, because it is deterministic and testable; **rules as JSON expressions** mirroring how
+CK3's own script separates triggers, effects and on-actions; **armies/sieges and map painting left
+out**, because they are art-heavy and theme-specific (conflict is an action with a success formula).
+
 PAGEBREAK
 
 INCLUDE:docs/ops_reference.md
