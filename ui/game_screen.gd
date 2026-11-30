@@ -713,7 +713,7 @@ func _on_end_turn() -> void:
 
 func autosave_path() -> String:
 	DirAccess.make_dir_recursive_absolute("user://saves")
-	return "user://saves/%s_auto.json" % str(game.db.theme_id).get_file()
+	return "user://saves/%s_auto.sav" % str(game.db.theme_id).get_file()
 
 func _on_spectate() -> void:
 	spectate = not spectate
@@ -723,7 +723,7 @@ func _on_spectate() -> void:
 
 func save_path() -> String:
 	DirAccess.make_dir_recursive_absolute("user://saves")
-	return "user://saves/%s.json" % str(game.db.theme_id).get_file()
+	return "user://saves/%s.sav" % str(game.db.theme_id).get_file()
 
 func _on_save() -> void:
 	flash("Saved" if game.save_to(save_path()) else "Save failed: %s" % str(game.errors))

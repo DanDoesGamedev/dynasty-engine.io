@@ -44,7 +44,7 @@ func test_save_load_roundtrip() -> void:
 	var d1: Dictionary = g.save_dict()
 	var json1 := JSON.stringify(d1, "", true, true)
 	var g2 = load("res://engine/game.gd").new()
-	check(g2.load_dict(JSON.parse_string(json1)), "load ok")
+	check(g2.load_dict(bytes_to_var(var_to_bytes(d1))), "load ok")
 	var json2 := JSON.stringify(g2.save_dict(), "", true, true)
 	eq(json2, json1, "save -> load -> save is identical")
 	# Determinism after load: both continue identically.

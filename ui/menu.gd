@@ -122,7 +122,7 @@ func _on_load() -> void:
 	var t := current_theme().get_file()
 	var best := ""
 	var best_time := -1
-	for p in ["user://saves/%s.json" % t, "user://saves/%s_auto.json" % t]:
+	for p in ["user://saves/%s.sav" % t, "user://saves/%s_auto.sav" % t]:
 		if FileAccess.file_exists(p):
 			var m := FileAccess.get_modified_time(p)
 			if m > best_time:

@@ -205,3 +205,17 @@ func test_opinion_memo_is_scoped() -> void:
 	O.memo_end()
 	eq(O.get_opinion(w, a, b), v1 + 40, "memo cleared after scoring")
 	check(not O.memo_on, "memo off")
+
+func test_landless_ai_still_considers_territories() -> void:
+	var g = mini_game(4)
+	var w = g.world
+	for t in w.territories.values():
+		if t.owner_id == "o_b":
+			t.owner_id = ""
+	var cal = w.get_char("cal")
+	# Make seize valid anywhere for this test, then check the AI can pick a territory action.
+	w.db.get_def("actions", "seize")["valid"] = ["not", ["owns", "actor", "territory"]]
+	w.db.get_def("actions", "seize")["ai_weight"] = 100
+	cal.ap = 2
+	check(load("res://engine/systems/ai.gd").act_once(w, cal), "acted")
+	check(int(w.counters.get("action:seize", 0)) == 1, "landless AI chose a territory action")

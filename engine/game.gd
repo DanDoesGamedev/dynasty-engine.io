@@ -99,22 +99,38 @@ func load_dict(d: Dictionary) -> bool:
 	return true
 
 func save_to(path: String) -> bool:
+	## Binary Variant format: bit-exact floats and int/float types. Godot's JSON parser does
+	## not read long float strings back exactly, which broke determinism after load.
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	if f == null:
 		errors = ["cannot write %s" % path]
 		return false
-	f.store_string(JSON.stringify(save_dict(), "\t", true, true))
+	f.store_var(save_dict())
 	return true
 
 func load_from(path: String) -> bool:
 	if not FileAccess.file_exists(path):
 		errors = ["no save at %s" % path]
 		return false
-	var d = JSON.parse_string(FileAccess.get_file_as_string(path))
+	var d = null
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f.get_length() > 0 and char(f.get_8()) == "{":
+		d = JSON.parse_string(FileAccess.get_file_as_string(path))  # legacy JSON save
+	else:
+		f.seek(0)
+		d = f.get_var()
 	if typeof(d) != TYPE_DICTIONARY:
 		errors = ["corrupt save %s" % path]
 		return false
 	return load_dict(d)
+
+## Human-readable export for debugging (not used for loading; may lose float precision).
+func export_json(path: String) -> bool:
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_string(JSON.stringify(save_dict(), "\t", true, true))
+	return true
 
 ## Hot-reload all JSON for the current theme. Returns validation errors (empty = ok).
 func reload_data() -> Array:
