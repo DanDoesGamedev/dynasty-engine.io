@@ -27,7 +27,7 @@ func _initialize() -> void:
 			quit(1)
 			return
 		if mode.begins_with("turns:"):
-			g.autoplay(int(mode.substr(6)))
+			g.autoplay(int(mode.substr(6).split("+")[0]))
 			g.world.autoplay = false
 		var gs = GameScreen.new()
 		gs.game = g
@@ -46,6 +46,8 @@ func _initialize() -> void:
 			if c.org_id != g.player().org_id:
 				gs._select_char(c.id)
 				break
+		if mode.ends_with("+tree"):
+			gs.right_tabs.current_tab = 3
 		var terrs: Array = g.world.territories.values()
 		if not terrs.is_empty():
 			gs._on_territory(terrs[0].id)

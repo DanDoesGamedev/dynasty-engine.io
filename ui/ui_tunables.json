@@ -32,5 +32,6 @@
  "portrait_size": 72,
  "portrait_dead_dim": 0.45,
  "portrait_grey_age": 50,
- "relations_shown": 3
+ "relations_shown": 3,
+ "tree_max_depth": 12
 }

@@ -122,3 +122,8 @@ func test_people_search() -> void:
 	var after: int = gs.people_box.get_child_count()
 	check(after < before and after >= 3, "search narrows the list (%d -> %d)" % [before, after])
 	gs.queue_free()
+
+func test_dynasty_tab() -> void:
+	var gs = _screen()
+	check(gs.tree_box.get_child_count() >= 4, "house tree lists Arn, Dee, Bo and title (%d)" % gs.tree_box.get_child_count())
+	gs.queue_free()

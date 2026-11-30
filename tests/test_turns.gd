@@ -91,3 +91,12 @@ func test_turn_resets_ap_and_blocks_on_pending() -> void:
 	check(g.end_turn(), "turn ends")
 	eq(w.turn, 1, "turn advanced")
 	eq(w.get_char("arn").ap, 2, "AP reset")
+
+func test_child_parents_follow_gender_lineage() -> void:
+	var g = mini_game()
+	var w = g.world
+	var F = load("res://engine/factories/character_factory.gd")
+	var kid = F.spawn_child(w, w.get_char("dee"), w.get_char("arn"))
+	eq(kid.father_id, "arn", "father is the lineage-gender parent")
+	eq(kid.mother_id, "dee", "mother is the other parent")
+	eq(kid.house_id, "h_a", "house")

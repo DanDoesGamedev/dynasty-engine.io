@@ -147,6 +147,15 @@ static func spawn_from_template(world, template_id: String, opts: Dictionary, ct
 	return c
 
 static func spawn_child(world, a, b):
+	# father_id = the parent whose gender carries lineage (if exactly one does), else `a`.
+	var pa = world.db.get_def("genders", a.gender)
+	var pb = world.db.get_def("genders", b.gender)
+	var a_lin: bool = pa != null and pa.get("lineage", false)
+	var b_lin: bool = pb != null and pb.get("lineage", false)
+	if b_lin and not a_lin:
+		var tmp = a
+		a = b
+		b = tmp
 	var lc: Dictionary = world.db.single("lifecycle")
 	var gender := random_gender(world)
 	var spec := {"gender": gender, "age": 0, "birth_turn": world.turn}
