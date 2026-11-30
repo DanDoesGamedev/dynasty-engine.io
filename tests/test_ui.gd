@@ -112,3 +112,13 @@ func test_log_line_click_selects_character() -> void:
 	gs._on_meta("cal")
 	eq(gs.selected_char, "cal", "log link selects")
 	gs.queue_free()
+
+func test_people_search() -> void:
+	var gs = _screen()
+	gs._set_filter("all")
+	var before: int = gs.people_box.get_child_count()
+	gs.people_query = "cal"
+	gs.refresh()
+	var after: int = gs.people_box.get_child_count()
+	check(after < before and after >= 3, "search narrows the list (%d -> %d)" % [before, after])
+	gs.queue_free()

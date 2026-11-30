@@ -36,5 +36,6 @@
  "hook_on": "Leverage on",
  "hook_over_you": "has leverage on you",
  "relations": "Feelings",
- "close": "Close"
+ "close": "Close",
+ "search": "Search by name (Enter)"
 }
