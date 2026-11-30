@@ -548,5 +548,67 @@
   "id": "rival_insult",
   "_patch": true,
   "text": "{target.name} has been running {target.his} mouth about you in every bar on the west side."
+ },
+ {
+  "id": "turns_rat",
+  "_patch": true,
+  "chance": 5,
+  "condition": [
+   "and",
+   [
+    "has_org",
+    "actor"
+   ],
+   [
+    "not",
+    [
+     "is_leader",
+     "actor"
+    ]
+   ],
+   [
+    "not",
+    [
+     "is_player",
+     "actor"
+    ]
+   ],
+   [
+    "<",
+    [
+     "opinion",
+     "actor",
+     "actor.leader"
+    ],
+    -15
+   ],
+   [
+    "<",
+    [
+     "opinion",
+     "actor",
+     "actor.leader"
+    ],
+    -20
+   ]
+  ]
+ },
+ {
+  "id": "rat_tips_off",
+  "_patch": true,
+  "chance": 12,
+  "immediate": [
+   [
+    "add_res",
+    "actor.org",
+    "heat",
+    5
+   ]
+  ]
+ },
+ {
+  "id": "suspect_rat",
+  "_patch": true,
+  "chance": 35
  }
 ]
