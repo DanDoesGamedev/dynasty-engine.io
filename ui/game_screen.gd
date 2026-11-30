@@ -27,6 +27,7 @@ var right_tabs: TabContainer
 var sel_box: VBoxContainer
 var people_box: VBoxContainer
 var orgs_box: VBoxContainer
+var tree_box: VBoxContainer
 var map_view
 var log_view: RichTextLabel
 var modal: PanelContainer
@@ -92,6 +93,10 @@ func _ready() -> void:
 	var s3 := Style.scroll(orgs_box)
 	s3.name = "Factions"
 	right_tabs.add_child(s3)
+	tree_box = Style.vbox()
+	var s4 := Style.scroll(tree_box)
+	s4.name = "Dynasty"
+	right_tabs.add_child(s4)
 	# Modal layer
 	modal_layer = Control.new()
 	modal_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -148,6 +153,7 @@ func refresh() -> void:
 	_build_selected()
 	_build_people()
 	_build_orgs()
+	_build_tree()
 	_build_log()
 	map_view.world = w
 	map_view.queue_redraw()
@@ -545,6 +551,47 @@ func _build_orgs() -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(b)
 		orgs_box.add_child(row)
+
+## The player's house as an indented family tree (roots = members whose parents aren't in it).
+func _build_tree() -> void:
+	Style.clear(tree_box)
+	var w = game.world
+	var p = game.player()
+	if p == null or p.house_id == "":
+		return
+	var h = w.houses.get(p.house_id, {})
+	tree_box.add_child(Style.title("%s %s" % [str(h.get("name", "")), term("house")]))
+	var members: Array = []
+	for c in w.characters.values():
+		if c.house_id == p.house_id:
+			members.append(c)
+	var in_house := {}
+	for c in members:
+		in_house[c.id] = true
+	var shown := {}
+	for c in members:
+		if not in_house.has(c.father_id) and not in_house.has(c.mother_id):
+			_tree_node(c, 0, shown)
+
+func _tree_node(c, depth: int, shown: Dictionary) -> void:
+	if shown.has(c.id) or depth > Style.n("tree_max_depth"):
+		return
+	shown[c.id] = true
+	var w = game.world
+	var mark := "" if c.alive else " †"
+	var role := ""
+	if c.alive and w.is_leader(c):
+		role = " — " + term("leader")
+	if c.id == w.player_id:
+		role += " (" + term("you") + ")"
+	var b := _char_link("%s%s, %d%s%s" % ["    ".repeat(depth), c.name, c.age(w), mark, role], c.id)
+	if not c.alive:
+		b.modulate = Style.c("muted")
+	tree_box.add_child(b)
+	for kid in c.children:
+		var k = w.get_char(kid)
+		if k != null and k.house_id == c.house_id:
+			_tree_node(k, depth + 1, shown)
 
 func _build_log() -> void:
 	var w = game.world

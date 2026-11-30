@@ -30,8 +30,8 @@ func _initialize() -> void:
 		if not (f.begins_with("test_") and f.ends_with(".gd")) or f == "test_base.gd":
 			continue
 		var script = load("res://tests/" + f)
-		if script == null:
-			print("FAIL  %s (could not load)" % f)
+		if script == null or not script.can_instantiate():
+			print("FAIL  %s (could not load — parse error? run tools/check.sh)" % f)
 			failed += 1
 			continue
 		var probe = script.new()
