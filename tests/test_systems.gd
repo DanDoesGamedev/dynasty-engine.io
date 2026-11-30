@@ -191,3 +191,17 @@ func test_textless_events_dont_spam_log() -> void:
 	var n0: int = w.logbook.size()
 	Ev.fire(w, "on_gift", Expr.make_ctx(w, w.get_char("cal"), w.player()))
 	eq(w.logbook.size(), n0, "no-text event involving the player stays silent")
+
+func test_opinion_memo_is_scoped() -> void:
+	var g = mini_game()
+	var w = g.world
+	var O = load("res://engine/systems/opinion.gd")
+	var a = w.get_char("cal")
+	var b = w.player()
+	O.memo_begin()
+	var v1: int = O.get_opinion(w, a, b)
+	O.add_mod(w, a, b, 40, 5, "X")
+	eq(O.get_opinion(w, a, b), v1, "memo holds during scoring")
+	O.memo_end()
+	eq(O.get_opinion(w, a, b), v1 + 40, "memo cleared after scoring")
+	check(not O.memo_on, "memo off")

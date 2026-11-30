@@ -85,3 +85,10 @@
 - Still open (review): dead characters never leave `characters{}` (O(all-ever) scans; fine at
   ~170 total after 300 turns); on_death events run before succession; heirs from other orgs
   are possible if a law's pools allow it (data should filter with `same_org`).
+
+## 2026-11-30 — v0.8 AI performance
+- Profiled Underkings: AI was 82 of ~110 ms/turn; opinion evaluation ~113 µs/call dominated.
+- `Opinion.memo_begin/end` caches opinions only while `AI.act_once` scores options (a pure
+  phase), and `AI._gate` skips target-independent failing actions after target sampling.
+- Proof of no behaviour change: 60-turn autoplay save hashes identical before/after for
+  Underkings and Crowns (seed 4). Underkings 60 turns: 7.2 s → 5.6 s.
