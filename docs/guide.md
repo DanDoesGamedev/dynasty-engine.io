@@ -1,0 +1,171 @@
+# Dynasty Engine — How to use it, how to work on it
+
+A theme-agnostic, data-driven character-dynasty strategy engine for **Godot 4.5**, in the
+Crusader Kings / Star Dynasties family. The whole game (stats, traits, resources, actions,
+events, offices, map, text) is **JSON in a theme folder**. The engine code holds no game content.
+First game: **Underkings**, a crime-family dynasty sim.
+
+Repo: `github.com/newwby/dynasty-engine`. Build this PDF with `python3 tools/build_guide.py`.
+
+## 1. Quick start
+
+| Do this | Command / action |
+|---|---|
+| Play | Open the folder in Godot 4.5 and press Play (F5), or `./godot.sh --path .` |
+| Jump straight into a theme | `./godot.sh --path . -- --theme underkings --seed 7` |
+| Run all tests | `./godot.sh --headless --path . -s res://tests/run_tests.gd` |
+| Check a theme's data | `./godot.sh --headless --path . -s res://tools/validate.gd -- underkings` |
+| Stress-test a theme | `./godot.sh --headless --path . -s res://tools/soak.gd -- underkings 300 1` |
+| Parse-check every script | `tools/check.sh` |
+| Screenshot (servers) | `xvfb-run -a ./godot.sh --path . --rendering-driver opengl3 -s res://tools/screenshot.gd -- <theme> out.png game` |
+
+`godot.sh` runs `$GODOT` if set; otherwise edit the path inside it to your Godot binary.
+
+## 2. Playing
+
+IMG:docs/img/game_screen.png
+
+- **Top bar:** date, your resources, remaining action points (AP), then **End Turn** (Space),
+  **Spectate** (the AI plays you), **Save / Load** (one slot per theme), **Reload data**
+  (re-reads every JSON file without restarting), **Menu**.
+- **Left:** your character sheet, family links (click to select), your faction, its offices,
+  and any schemes you run or that have been discovered against you.
+- **Centre:** the map. Circles are territories coloured by owner; a white ring marks yours.
+  Click one to see it and its actions. The log sits underneath.
+- **Right:** **Selected** (the character/territory you clicked, their opinion of you with a
+  hover breakdown, secrets you know, and every action you can take on them), **People**
+  (filters: your faction / family / leaders / everyone), **Factions**.
+- **Action buttons** show their cost. Hover for the success chance, whether the target will
+  accept, and why a greyed-out action is unavailable.
+- **Events** pop up as a modal. You must choose before ending the turn.
+- **Offices:** as leader, select one of your members to see **Appoint** buttons for council seats
+  and territory jobs. AI factions fill their own offices.
+- **Death:** when your character dies, you continue as the heir if the theme's rule allows
+  (default: same house). Otherwise the game ends.
+
+### Turn order (fixed)
+You act -> AI factions act -> schemes progress -> offices pay out -> territories pay out ->
+births/deaths/coming of age -> random events -> secrets spread -> timers expire -> next turn.
+
+## 3. Making or extending a game (theme packs)
+
+A theme is a folder in `data/themes/<id>/` (or `user://themes/<id>/` for mods). Every category
+is either one file (`traits.json`) or a folder of files (`traits/*.json`), **so you add content
+by dropping in new files.** Loading order: `data/core` (engine defaults) -> any `requires` packs ->
+the theme. Later packs override earlier ones by `id`; `"_patch": true` merges fields;
+`"_delete": true` removes an entry.
+
+| File / folder | What it holds |
+|---|---|
+| `theme.json` | id, name, description, `requires`, `turn_names` |
+| `tunables.json` | every number that controls feel (AP per turn, ages, chances) |
+| `terms.json` | UI words, e.g. `org` = "Family", `territory` = "Turf" |
+| `names.json` | first names per gender, `surnames` |
+| `lifecycle.json` | death chance, fertility, lineage, who you continue as, AI scope, AP formula |
+| `stats`, `resources`, `genders`, `traits` | the character model (resources can be per-character or per-faction) |
+| `actions` | everything a character can do (targets: none / character / territory) |
+| `events` | story beats with text and options, fired by triggers |
+| `offices` | council seats and territory jobs with per-turn effects |
+| `succession` | inheritance laws: candidate pools, filter, score |
+| `opinion_rules` | conditional opinion modifiers |
+| `schemes`, `secrets` | multi-turn plots; secrets (which can be false), exposure effects |
+| `templates`, `territory_types` | how generated people look; what each territory produces |
+| `scenarios` | starting map, factions, houses, characters, secrets, playable characters |
+
+### The rule language
+Every rule is a JSON array: `["op", arg, ...]`. There are three kinds.
+
+```
+values      ["+", ["stat", "actor", "cunning"], 5]
+conditions  ["and", ["is_adult", "target"], [">=", ["res", "actor", "money"], 100]]
+effects     [["add_res", "actor", "money", -100],
+             ["add_opinion", "target", "actor", 20, 12, "Bribed"]]
+```
+
+- **Scopes** name who a rule talks about: `actor`, `target`, `territory`, `org`, `it` (loop item),
+  `player`, `scope:<saved>`, `#<id>`. Chain them with dots: `actor.spouse`, `territory.owner.leader`.
+- **Pools** are groups to count, pick from or loop over: `["org_members","actor"]`,
+  `["children","actor"]`, `["rival_leaders","actor"]`, `["adjacent","actor"]`, ...
+- **Text** in events and logs uses placeholders: `{actor.name}`, `{target.full_name}`,
+  `{territory.name}`, `{actor.res.money}`, `{term.org}`, `{date}`.
+- The full op list is in `specs/plan.md`. The validator rejects unknown ops, wrong argument
+  counts, unknown ids and bad scopes, and reports the file and entry.
+
+### Example: add a new action
+```
+// data/themes/underkings/actions/my_actions.json
+[{"id": "shakedown", "name": "Shakedown", "target": "character",
+  "valid": ["and", ["not", ["same_org", "actor", "target"]], ["is_adult", "target"]],
+  "cost": {"ap": 1},
+  "success": ["clamp", ["+", 40, ["*", 5, ["stat", "actor", "muscle"]]], 5, 95],
+  "on_success": [
+    ["add_res", "actor", "money", 30],
+    ["add_opinion", "target", "actor", -20, 16, "Shaken down"],
+    ["log", "{actor.name} squeezed {target.name} for cash."]],
+  "on_failure": [["add_res", "actor", "heat", 5]],
+  "ai_weight": ["if", ["has_trait", "actor", "greedy"], 3, 1]}]
+```
+Save, press **Reload data** in game, and the button appears. Then run `validate.gd`.
+
+### Data-driven patterns (no engine code needed)
+- **Stress (CK3):** a resource plus trait-conditional effects in actions and events.
+- **Laws / policies:** faction `vars` set by actions and read by conditions.
+- **Heat / task force:** a resource plus an event with a threshold condition.
+- **False information:** `["add_secret", subject, type, false, knower]` creates a rumour the
+  knower believes; exposing it runs `on_expose_false` instead of `on_expose`.
+
+## 4. Working on the engine (agentic workflow)
+
+### Invariants (enforced by tests where possible)
+- No theme content in `engine/` (`tests/test_agnostic.gd` fails if a theme id appears there).
+- No game-feel numbers in code: they go in `tunables.json`; UI numbers go in `ui/ui_tunables.json`.
+- New mechanics = new ops in the op tables in `engine/core/expr.gd` (+ validator kind + test).
+- Factories create entities; UI is built in code (only `ui/main.tscn` exists).
+- All randomness through `world.rng`. Same seed gives the same game, including after save/load.
+- Docs: `CLAUDE.md`, `specs/plan.md`, `specs/decisions.md` (append-only), README, this guide.
+
+### Map of the code
+| Path | Role |
+|---|---|
+| `engine/core/` | DataDB (load/merge), Validator, Expr (rule language), Text (templates) |
+| `engine/model/` | World, Character, Org, Territory: state only, serialisable |
+| `engine/systems/` | opinion, actions, events, lifecycle, succession, offices, schemes, knowledge, ai, turn |
+| `engine/factories/` | CharacterFactory, WorldFactory |
+| `engine/game.gd` | the facade the UI and tools use |
+| `engine/debug/invariants.gd` | world consistency checks used by tests and soak |
+| `ui/` | menu, game screen, map, style |
+| `tests/` | headless tests; `fixtures/mini` is the smallest theme that exercises everything |
+
+### The loop
+1. Branch: `git checkout -b feat/vX.Y-name`.
+2. Write a failing test in `tests/test_*.gd` (methods named `test_*`). Any engine error fails it.
+3. Implement; `tools/check.sh`; run the tests; soak the affected theme.
+4. Merge `--no-ff` into `main`, tag `vX.Y.Z`, push. Append decisions to `specs/decisions.md`.
+5. Update the **Status** column in `specs/plan.md`. **To resume, start at the first row not marked done.**
+
+### GDScript gotchas met in this repo
+- `var x := world.foo()` won't compile when `world` is untyped: write `var x: int = ...`.
+- JSON numbers load as floats; ids are always strings; 64-bit values are saved as strings.
+- Godot's JSON sorts object keys, so saves store entity lists as arrays to keep iteration
+  order (and therefore determinism) stable.
+
+## 5. Status and roadmap
+
+| Version | Scope | Status |
+|---|---|---|
+| v0.1.0 | data loader, validator, rule language, test runner | done |
+| v0.2.0 | simulation core + deterministic save/load | done |
+| v0.3.0 | invariants, soak/validate tools, agnostic guard | done |
+| v0.4.0 | playable UI | done |
+| v0.5.0 | Underkings theme (lean, playable) | in progress |
+| v0.5.1 | independent review fixes | in progress |
+| v0.6.0 | Underkings depth + medieval theme | planned |
+| v0.7.0 | relations view, balance, polish | planned |
+
+## 6. Troubleshooting
+- **Menu shows a theme with "Data errors":** run `validate.gd` on it; each line names the file and entry.
+- **A test fails with "engine error":** something called `push_error` or a script errored; the
+  file and line follow.
+- **Tags missing on GitHub:** fetch them from the delivered `.bundle` file:
+  `git fetch dynasty-engine.bundle "refs/tags/*:refs/tags/*"` then `git push origin --tags`.
+- **Nothing renders on a headless server:** use `xvfb-run` and `--rendering-driver opengl3`.
