@@ -155,3 +155,13 @@ func test_long_run_invariants() -> void:
 		if g.world.game_over:
 			break
 	check(true)
+
+func test_notify_only_for_acting_player() -> void:
+	var g = mini_game()
+	var w = g.world
+	var n0: int = w.logbook.size()
+	Expr.run(["notify", "x"], Expr.make_ctx(w, w.get_char("cal"), w.player()))
+	eq(w.logbook.size(), n0, "rival's notify not shown to player")
+	Expr.run(["notify", "y"], Expr.make_ctx(w, w.player(), w.get_char("cal")))
+	eq(w.logbook.size(), n0 + 1, "player's own notify shown")
+	eq(w.date_string(), "Spring Year 1", "date has single spaces")

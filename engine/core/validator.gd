@@ -43,7 +43,7 @@ const SCHEMA := {
 	"schemes": {"!name": "str", "desc": "str", "progress": "value", "discovery": "value",
 		"max_turns": "num", "on_success": "effects", "on_failure": "effects",
 		"on_discovered": "effects", "valid": "cond", "ai_weight": "value"},
-	"secrets": {"!name": "str", "desc": "str", "level": "str", "blackmail": "num",
+	"secrets": {"!name": "str", "desc": "str", "level": "str", "leverage": "num",
 		"on_expose": "effects", "on_expose_false": "effects", "spread_chance": "value"},
 	"templates": {"name": "str", "gender": "str", "age": "array", "stats": "dict",
 		"traits": "list:traits", "random_traits": "num", "resources": "dict", "house": "str",

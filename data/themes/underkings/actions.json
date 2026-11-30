@@ -1,0 +1,1433 @@
+[
+ {
+  "id": "befriend",
+  "name": "Buy a Drink",
+  "category": "social",
+  "target": "character",
+  "order": 1,
+  "desc": "Spend time and money building a friendship.",
+  "valid": [
+   "and",
+   [
+    "is_adult",
+    "target"
+   ],
+   [
+    "not",
+    [
+     "has_flag",
+     "target",
+     "inside"
+    ]
+   ]
+  ],
+  "cost": {
+   "ap": 1,
+   "money": 10
+  },
+  "accept": [
+   "+",
+   10,
+   [
+    "opinion",
+    "target",
+    "actor"
+   ],
+   [
+    "/",
+    [
+     "stat",
+     "actor",
+     "charm"
+    ],
+    1
+   ]
+  ],
+  "on_success": [
+   [
+    "add_opinion",
+    "target",
+    "actor",
+    [
+     "+",
+     10,
+     [
+      "stat",
+      "actor",
+      "charm"
+     ]
+    ],
+    16,
+    "Drinks together"
+   ],
+   [
+    "add_opinion",
+    "actor",
+    "target",
+    10,
+    16,
+    "Drinks together"
+   ]
+  ],
+  "on_decline": [
+   [
+    "notify",
+    "{target.name} won't drink with you."
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    "<",
+    [
+     "opinion",
+     "target",
+     "actor"
+    ],
+    20
+   ],
+   [
+    "if",
+    [
+     "same_org",
+     "actor",
+     "target"
+    ],
+    2,
+    1
+   ],
+   0
+  ]
+ },
+ {
+  "id": "gift",
+  "name": "Envelope",
+  "category": "social",
+  "target": "character",
+  "order": 2,
+  "desc": "A thick envelope buys a lot of goodwill.",
+  "valid": [
+   "is_adult",
+   "target"
+  ],
+  "cost": {
+   "ap": 1,
+   "money": 50
+  },
+  "on_success": [
+   [
+    "add_opinion",
+    "target",
+    "actor",
+    30,
+    24,
+    "Envelope"
+   ],
+   [
+    "add_res",
+    "target",
+    "money",
+    50
+   ],
+   [
+    "log",
+    "{actor.name} sent {target.name} an envelope."
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    "and",
+    [
+     ">=",
+     [
+      "res",
+      "actor",
+      "money"
+     ],
+     150
+    ],
+    [
+     "<",
+     [
+      "opinion",
+      "target",
+      "actor"
+     ],
+     0
+    ],
+    [
+     "same_org",
+     "actor",
+     "target"
+    ]
+   ],
+   2,
+   0
+  ]
+ },
+ {
+  "id": "intimidate",
+  "name": "Lean On",
+  "category": "muscle",
+  "target": "character",
+  "order": 3,
+  "desc": "Remind someone what happens to people who forget themselves.",
+  "valid": [
+   "and",
+   [
+    "is_adult",
+    "target"
+   ],
+   [
+    "not",
+    [
+     "same_org",
+     "actor",
+     "target"
+    ]
+   ],
+   [
+    "not",
+    [
+     "has_flag",
+     "target",
+     "inside"
+    ]
+   ]
+  ],
+  "cost": {
+   "ap": 1
+  },
+  "success": [
+   "clamp",
+   [
+    "+",
+    50,
+    [
+     "*",
+     6,
+     [
+      "-",
+      [
+       "stat",
+       "actor",
+       "muscle"
+      ],
+      [
+       "stat",
+       "target",
+       "muscle"
+      ]
+     ]
+    ],
+    [
+     "/",
+     [
+      "res",
+      "actor",
+      "dread"
+     ],
+     4
+    ]
+   ],
+   5,
+   95
+  ],
+  "on_success": [
+   [
+    "add_res",
+    "actor",
+    "dread",
+    3
+   ],
+   [
+    "add_res",
+    "target",
+    "respect",
+    -3
+   ],
+   [
+    "add_res",
+    "actor",
+    "notoriety",
+    2
+   ],
+   [
+    "add_opinion",
+    "target",
+    "actor",
+    -15,
+    16,
+    "Leaned on me"
+   ],
+   [
+    "log",
+    "{actor.name} leaned on {target.name}."
+   ]
+  ],
+  "on_failure": [
+   [
+    "add_res",
+    "actor",
+    "respect",
+    -3
+   ],
+   [
+    "add_opinion",
+    "target",
+    "actor",
+    -20,
+    16,
+    "Tried to lean on me"
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    "is_leader",
+    "target"
+   ],
+   0,
+   0.5
+  ]
+ },
+ {
+  "id": "recruit",
+  "name": "Recruit a Soldier",
+  "category": "family",
+  "target": "none",
+  "order": 4,
+  "desc": "Bring a new soldier into the Family.",
+  "available": [
+   "is_leader",
+   "actor"
+  ],
+  "valid": [
+   "<",
+   [
+    "members",
+    "actor"
+   ],
+   14
+  ],
+  "cost": {
+   "ap": 1,
+   "money": 80
+  },
+  "on_success": [
+   [
+    "spawn",
+    "soldier",
+    {
+     "org": "actor",
+     "save_as": "recruit"
+    }
+   ],
+   [
+    "add_opinion",
+    "scope:recruit",
+    "actor",
+    20,
+    24,
+    "Gave me a chance"
+   ],
+   [
+    "log",
+    "{actor.name} brought in a new soldier, {scope:recruit.name}."
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    "<",
+    [
+     "members",
+     "actor"
+    ],
+    7
+   ],
+   4,
+   [
+    "if",
+    [
+     "<",
+     [
+      "members",
+      "actor"
+     ],
+     11
+    ],
+    1,
+    0
+   ]
+  ]
+ },
+ {
+  "id": "recruit_earner",
+  "name": "Hire an Earner",
+  "category": "family",
+  "target": "none",
+  "order": 5,
+  "desc": "A money man: good on the books and the rackets.",
+  "available": [
+   "is_leader",
+   "actor"
+  ],
+  "valid": [
+   "<",
+   [
+    "members",
+    "actor"
+   ],
+   14
+  ],
+  "cost": {
+   "ap": 1,
+   "money": 100
+  },
+  "on_success": [
+   [
+    "spawn",
+    "earner",
+    {
+     "org": "actor",
+     "save_as": "recruit"
+    }
+   ],
+   [
+    "log",
+    "{actor.name} hired {scope:recruit.name} to run numbers."
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    "<",
+    [
+     "members",
+     "actor"
+    ],
+    9
+   ],
+   1.5,
+   0
+  ]
+ },
+ {
+  "id": "take_turf",
+  "name": "Take the Turf",
+  "category": "muscle",
+  "target": "territory",
+  "order": 6,
+  "desc": "Move in on a neighbouring turf. Loud: Family heat rises either way.",
+  "available": [
+   "is_leader",
+   "actor"
+  ],
+  "valid": [
+   "and",
+   [
+    "not",
+    [
+     "owns",
+     "actor",
+     "territory"
+    ]
+   ],
+   [
+    "adjacent_to_owned",
+    "territory",
+    "actor"
+   ]
+  ],
+  "cost": {
+   "ap": 2,
+   "money": 40
+  },
+  "success": [
+   "clamp",
+   [
+    "+",
+    45,
+    [
+     "*",
+     4,
+     [
+      "-",
+      [
+       "stat",
+       "actor",
+       "muscle"
+      ],
+      [
+       "stat",
+       "target",
+       "muscle"
+      ]
+     ]
+    ],
+    [
+     "*",
+     3,
+     [
+      "-",
+      [
+       "members",
+       "actor"
+      ],
+      [
+       "members",
+       "target"
+      ]
+     ]
+    ],
+    [
+     "if",
+     [
+      "exists",
+      "target"
+     ],
+     0,
+     25
+    ]
+   ],
+   5,
+   95
+  ],
+  "on_success": [
+   [
+    "transfer_territory",
+    "territory",
+    "actor"
+   ],
+   [
+    "add_res",
+    "actor",
+    "respect",
+    8
+   ],
+   [
+    "add_res",
+    "actor.org",
+    "heat",
+    10
+   ],
+   [
+    "add_opinion",
+    "target",
+    "actor",
+    -40,
+    60,
+    "Took my turf"
+   ],
+   [
+    "log",
+    "{actor.name}'s people took {territory.name}."
+   ]
+  ],
+  "on_failure": [
+   [
+    "add_res",
+    "actor",
+    "respect",
+    -5
+   ],
+   [
+    "add_res",
+    "actor.org",
+    "heat",
+    5
+   ],
+   [
+    "log",
+    "{actor.name}'s move on {territory.name} was beaten back."
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    ">=",
+    [
+     "res",
+     "actor",
+     "money"
+    ],
+    80
+   ],
+   [
+    "if",
+    [
+     "exists",
+     "target"
+    ],
+    1.5,
+    4
+   ],
+   0
+  ]
+ },
+ {
+  "id": "shakedown",
+  "name": "Shake Down",
+  "category": "money",
+  "target": "territory",
+  "order": 7,
+  "desc": "Squeeze a turf you don't own for a quick payday.",
+  "valid": [
+   "and",
+   [
+    "not",
+    [
+     "owns",
+     "actor",
+     "territory"
+    ]
+   ],
+   [
+    "adjacent_to_owned",
+    "territory",
+    "actor"
+   ]
+  ],
+  "cost": {
+   "ap": 1
+  },
+  "success": [
+   "clamp",
+   [
+    "+",
+    55,
+    [
+     "*",
+     5,
+     [
+      "stat",
+      "actor",
+      "muscle"
+     ]
+    ],
+    [
+     "-",
+     0,
+     [
+      "*",
+      4,
+      [
+       "stat",
+       "target",
+       "muscle"
+      ]
+     ]
+    ]
+   ],
+   10,
+   95
+  ],
+  "on_success": [
+   [
+    "add_res",
+    "actor",
+    "money",
+    [
+     "+",
+     20,
+     [
+      "*",
+      3,
+      [
+       "stat",
+       "actor",
+       "business"
+      ]
+     ]
+    ]
+   ],
+   [
+    "add_res",
+    "actor",
+    "notoriety",
+    4
+   ],
+   [
+    "add_opinion",
+    "target",
+    "actor",
+    -15,
+    24,
+    "Shook down my turf"
+   ]
+  ],
+  "on_failure": [
+   [
+    "add_res",
+    "actor",
+    "notoriety",
+    6
+   ],
+   [
+    "add_res",
+    "actor",
+    "respect",
+    -2
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    "<",
+    [
+     "res",
+     "actor",
+     "money"
+    ],
+    100
+   ],
+   2,
+   0.5
+  ]
+ },
+ {
+  "id": "bribe_cop",
+  "name": "Pay Off a Captain",
+  "category": "law",
+  "target": "none",
+  "order": 8,
+  "desc": "Grease the precinct. Cuts Family heat.",
+  "available": [
+   "is_leader",
+   "actor"
+  ],
+  "valid": [
+   ">",
+   [
+    "res",
+    "actor",
+    "heat"
+   ],
+   0
+  ],
+  "cost": {
+   "ap": 1,
+   "money": [
+    "+",
+    40,
+    [
+     "res",
+     "actor",
+     "heat"
+    ]
+   ]
+  },
+  "on_success": [
+   [
+    "add_res",
+    "actor.org",
+    "heat",
+    -20
+   ],
+   [
+    "log",
+    "{actor.name} paid off a police captain."
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    ">=",
+    [
+     "res",
+     "actor",
+     "heat"
+    ],
+    35
+   ],
+   [
+    "/",
+    [
+     "res",
+     "actor",
+     "heat"
+    ],
+    10
+   ],
+   0
+  ]
+ },
+ {
+  "id": "launder",
+  "name": "Clean the Money",
+  "category": "law",
+  "target": "none",
+  "order": 9,
+  "desc": "Run cash through front businesses. Lowers your notoriety.",
+  "valid": [
+   ">",
+   [
+    "res",
+    "actor",
+    "notoriety"
+   ],
+   0
+  ],
+  "cost": {
+   "ap": 1,
+   "money": 30
+  },
+  "on_success": [
+   [
+    "add_res",
+    "actor",
+    "notoriety",
+    [
+     "-",
+     [
+      "+",
+      8,
+      [
+       "stat",
+       "actor",
+       "business"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    ">=",
+    [
+     "res",
+     "actor",
+     "notoriety"
+    ],
+    40
+   ],
+   3,
+   0
+  ]
+ },
+ {
+  "id": "lie_low",
+  "name": "Lie Low",
+  "category": "law",
+  "target": "none",
+  "order": 10,
+  "desc": "Go to the mattresses for a year: 1 move per season, can't be hit, notoriety drops.",
+  "valid": [
+   "not",
+   [
+    "has_flag",
+    "actor",
+    "hiding"
+   ]
+  ],
+  "cost": {
+   "ap": 1
+  },
+  "on_success": [
+   [
+    "set_flag",
+    "actor",
+    "hiding",
+    4
+   ],
+   [
+    "add_res",
+    "actor",
+    "notoriety",
+    -25
+   ],
+   [
+    "log",
+    "{actor.name} has gone to the mattresses."
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    "or",
+    [
+     ">=",
+     [
+      "res",
+      "actor",
+      "notoriety"
+     ],
+     60
+    ],
+    [
+     "in_scheme",
+     "actor",
+     "hit"
+    ]
+   ],
+   2,
+   0
+  ]
+ },
+ {
+  "id": "marriage_alliance",
+  "name": "Arrange a Marriage",
+  "category": "family",
+  "target": "character",
+  "order": 11,
+  "desc": "Marry one of your unmarried children (or yourself) to this person.",
+  "valid": [
+   "and",
+   [
+    "is_adult",
+    "target"
+   ],
+   [
+    "not",
+    [
+     "is_married",
+     "target"
+    ]
+   ],
+   [
+    "not",
+    [
+     "is_relative",
+     "actor",
+     "target"
+    ]
+   ],
+   [
+    "or",
+    [
+     ">",
+     [
+      "count",
+      [
+       "children",
+       "actor"
+      ],
+      [
+       "and",
+       [
+        "is_adult",
+        "it"
+       ],
+       [
+        "not",
+        [
+         "is_married",
+         "it"
+        ]
+       ],
+       [
+        "not",
+        [
+         "same_gender",
+         "it",
+         "target"
+        ]
+       ]
+      ]
+     ],
+     0
+    ],
+    [
+     "and",
+     [
+      "not",
+      [
+       "is_married",
+       "actor"
+      ]
+     ],
+     [
+      "not",
+      [
+       "same_gender",
+       "actor",
+       "target"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "cost": {
+   "ap": 1,
+   "money": 30
+  },
+  "accept": [
+   "+",
+   [
+    "opinion",
+    "target",
+    "actor"
+   ],
+   [
+    "/",
+    [
+     "res",
+     "actor",
+     "respect"
+    ],
+    5
+   ],
+   5
+  ],
+  "on_success": [
+   [
+    "pick",
+    "match",
+    [
+     "children",
+     "actor"
+    ],
+    [
+     "and",
+     [
+      "is_adult",
+      "it"
+     ],
+     [
+      "not",
+      [
+       "is_married",
+       "it"
+      ]
+     ],
+     [
+      "not",
+      [
+       "same_gender",
+       "it",
+       "target"
+      ]
+     ]
+    ]
+   ],
+   [
+    "if",
+    [
+     "exists",
+     "scope:match"
+    ],
+    [
+     [
+      "marry",
+      "scope:match",
+      "target"
+     ],
+     [
+      "log",
+      "{scope:match.name} weds {target.name}."
+     ]
+    ],
+    [
+     [
+      "marry",
+      "actor",
+      "target"
+     ],
+     [
+      "log",
+      "{actor.name} weds {target.name}."
+     ]
+    ]
+   ],
+   [
+    "add_opinion",
+    "target",
+    "actor",
+    20,
+    40,
+    "Family now"
+   ]
+  ],
+  "on_decline": [
+   [
+    "add_opinion",
+    "actor",
+    "target",
+    -10,
+    16,
+    "Refused my offer"
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    "has_org",
+    "target"
+   ],
+   1,
+   2
+  ]
+ },
+ {
+  "id": "dig_dirt",
+  "name": "Dig Dirt",
+  "category": "intrigue",
+  "target": "character",
+  "order": 12,
+  "scheme": "investigate",
+  "desc": "Start asking around about them (multi-season plot).",
+  "valid": [
+   "and",
+   [
+    "is_adult",
+    "target"
+   ],
+   [
+    "not",
+    [
+     "scheme_against",
+     "actor",
+     "target",
+     "investigate"
+    ]
+   ]
+  ],
+  "cost": {
+   "ap": 1,
+   "money": 20
+  },
+  "ai_weight": [
+   "if",
+   [
+    "is_leader",
+    "target"
+   ],
+   0.8,
+   0.2
+  ]
+ },
+ {
+  "id": "order_hit",
+  "name": "Order a Hit",
+  "category": "intrigue",
+  "target": "character",
+  "order": 13,
+  "scheme": "hit",
+  "desc": "Have them killed. Takes time; may be discovered. Can't touch people lying low.",
+  "available": [
+   "is_leader",
+   "actor"
+  ],
+  "valid": [
+   "and",
+   [
+    "is_adult",
+    "target"
+   ],
+   [
+    "not",
+    [
+     "same_org",
+     "actor",
+     "target"
+    ]
+   ],
+   [
+    "not",
+    [
+     "has_flag",
+     "target",
+     "hiding"
+    ]
+   ],
+   [
+    "not",
+    [
+     "in_scheme",
+     "actor",
+     "hit"
+    ]
+   ]
+  ],
+  "cost": {
+   "ap": 2,
+   "money": 150
+  },
+  "ai_weight": [
+   "if",
+   [
+    "<",
+    [
+     "opinion",
+     "actor",
+     "target"
+    ],
+    -50
+   ],
+   [
+    "if",
+    [
+     "is_leader",
+     "target"
+    ],
+    0.5,
+    0.2
+   ],
+   0
+  ]
+ },
+ {
+  "id": "blackmail",
+  "name": "Blackmail",
+  "category": "intrigue",
+  "target": "character",
+  "order": 14,
+  "desc": "Use what you know to get a hold over them.",
+  "valid": [
+   "and",
+   [
+    "knows_secret",
+    "actor",
+    "target",
+    "any"
+   ],
+   [
+    "not",
+    [
+     "has_hook",
+     "actor",
+     "target"
+    ]
+   ]
+  ],
+  "cost": {
+   "ap": 1
+  },
+  "on_success": [
+   [
+    "add_hook",
+    "actor",
+    "target",
+    1,
+    48
+   ],
+   [
+    "add_opinion",
+    "target",
+    "actor",
+    -30,
+    32,
+    "Blackmailed me"
+   ],
+   [
+    "notify",
+    "You now have leverage over {target.name}."
+   ]
+  ],
+  "ai_weight": 1.5
+ },
+ {
+  "id": "call_in_favour",
+  "name": "Call In a Favour",
+  "category": "intrigue",
+  "target": "character",
+  "order": 15,
+  "desc": "Use leverage: they hand over a cut of their money. Weak leverage is used up.",
+  "valid": [
+   "has_hook",
+   "actor",
+   "target"
+  ],
+  "cost": {
+   "ap": 1
+  },
+  "on_success": [
+   [
+    "add_res",
+    "actor",
+    "money",
+    [
+     "min",
+     150,
+     [
+      "/",
+      [
+       "res",
+       "target",
+       "money"
+      ],
+      2
+     ]
+    ]
+   ],
+   [
+    "add_res",
+    "target",
+    "money",
+    [
+     "-",
+     [
+      "min",
+      150,
+      [
+       "/",
+       [
+        "res",
+        "target",
+        "money"
+       ],
+       2
+      ]
+     ]
+    ]
+   ],
+   [
+    "use_hook",
+    "actor",
+    "target"
+   ],
+   [
+    "log",
+    "{target.name} paid {actor.name} what was owed."
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    ">=",
+    [
+     "res",
+     "target",
+     "money"
+    ],
+    60
+   ],
+   2,
+   0
+  ]
+ },
+ {
+  "id": "expose",
+  "name": "Leak It",
+  "category": "intrigue",
+  "target": "character",
+  "order": 16,
+  "desc": "Let everyone know what you know about them. True or not.",
+  "valid": [
+   "knows_secret",
+   "actor",
+   "target",
+   "any"
+  ],
+  "cost": {
+   "ap": 1
+  },
+  "on_success": [
+   [
+    "expose_secret",
+    "target",
+    "any"
+   ],
+   [
+    "add_opinion",
+    "target",
+    "actor",
+    -40,
+    48,
+    "Leaked my business"
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    "<",
+    [
+     "opinion",
+     "actor",
+     "target"
+    ],
+    -30
+   ],
+   1,
+   0
+  ]
+ },
+ {
+  "id": "spread_rumour",
+  "name": "Whisper He's a Rat",
+  "category": "intrigue",
+  "target": "character",
+  "order": 17,
+  "desc": "Start a rumour that they talk to the cops. It doesn't have to be true.",
+  "valid": [
+   "and",
+   [
+    "is_adult",
+    "target"
+   ],
+   [
+    "has_org",
+    "target"
+   ],
+   [
+    "not",
+    [
+     "same_org",
+     "actor",
+     "target"
+    ]
+   ]
+  ],
+  "cost": {
+   "ap": 1
+  },
+  "success": [
+   "clamp",
+   [
+    "+",
+    40,
+    [
+     "*",
+     5,
+     [
+      "stat",
+      "actor",
+      "cunning"
+     ]
+    ]
+   ],
+   10,
+   90
+  ],
+  "on_success": [
+   [
+    "add_secret",
+    "target",
+    "rat",
+    false,
+    "actor"
+   ],
+   [
+    "notify",
+    "The whisper about {target.name} is out there."
+   ]
+  ],
+  "on_failure": [
+   [
+    "add_opinion",
+    "target",
+    "actor",
+    -30,
+    24,
+    "Spread lies about me"
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    "<",
+    [
+     "opinion",
+     "actor",
+     "target"
+    ],
+    -30
+   ],
+   0.5,
+   0
+  ]
+ }
+]

@@ -1,0 +1,8 @@
+{"ap_per_turn": 3, "start_year": 1931, "adult_age": 16,
+ "death_age_start": 55, "death_base_pct_per_year": 1.5, "death_pct_per_year_over": 0.6, "death_young_pct_per_year": 0.3,
+ "fertility_pct": 6, "max_children": 5,
+ "opinion_same_org": 10, "opinion_mod_default_turns": 16,
+ "hook_default_turns": 48, "scheme_default_max_turns": 16,
+ "heat_task_force": 60, "heat_raid": 40, "notoriety_arrest": 80,
+ "respect_opinion_div": 5, "dread_opinion_div": 8,
+ "ai_max_actions": 2, "ai_max_targets": 6}

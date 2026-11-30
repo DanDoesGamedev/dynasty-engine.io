@@ -1,0 +1,62 @@
+{
+ "ap_formula": [
+  "if",
+  [
+   "has_flag",
+   "actor",
+   "hiding"
+  ],
+  1,
+  [
+   "if",
+   [
+    "has_flag",
+    "actor",
+    "inside"
+   ],
+   0,
+   [
+    "tun",
+    "ap_per_turn"
+   ]
+  ]
+ ],
+ "ai_actor": [
+  "and",
+  [
+   "is_adult",
+   "actor"
+  ],
+  [
+   "has_org",
+   "actor"
+  ],
+  [
+   "not",
+   [
+    "has_flag",
+    "actor",
+    "inside"
+   ]
+  ],
+  [
+   "or",
+   [
+    "is_leader",
+    "actor"
+   ],
+   [
+    "has_office",
+    "actor",
+    "underboss"
+   ],
+   [
+    "has_office",
+    "actor",
+    "consigliere"
+   ]
+  ]
+ ],
+ "player_follows": "org",
+ "default_succession": "eldest_child"
+}

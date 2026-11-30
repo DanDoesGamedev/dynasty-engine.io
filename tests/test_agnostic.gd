@@ -13,7 +13,10 @@ func test_engine_has_no_theme_ids() -> void:
 	_scan("res://engine", files)
 	var source := ""
 	for f in files:
-		source += FileAccess.get_file_as_string(f) + "\n"
+		# Comments may show example data; only code counts.
+		for line in FileAccess.get_file_as_string(f).split("\n"):
+			if not line.strip_edges().begins_with("#"):
+				source += line + "\n"
 	var themes: Array = [MINI]
 	for t in DataDB.list_themes():
 		themes.append(t["id"])

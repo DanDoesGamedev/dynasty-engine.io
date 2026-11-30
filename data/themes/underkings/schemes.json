@@ -1,0 +1,205 @@
+[
+ {
+  "id": "hit",
+  "name": "Hit",
+  "desc": "Have someone whacked.",
+  "progress": [
+   "+",
+   12,
+   [
+    "*",
+    2,
+    [
+     "stat",
+     "actor",
+     "muscle"
+    ]
+   ],
+   [
+    "stat",
+    "actor",
+    "cunning"
+   ],
+   [
+    "*",
+    3,
+    [
+     "count",
+     [
+      "office_holders",
+      "actor",
+      "enforcer"
+     ]
+    ]
+   ]
+  ],
+  "discovery": [
+   "clamp",
+   [
+    "-",
+    16,
+    [
+     "/",
+     [
+      "stat",
+      "actor",
+      "cunning"
+     ],
+     2
+    ],
+    [
+     "-",
+     0,
+     [
+      "/",
+      [
+       "stat",
+       "target",
+       "cunning"
+      ],
+      2
+     ]
+    ]
+   ],
+   4,
+   35
+  ],
+  "max_turns": 12,
+  "valid": [
+   "not",
+   [
+    "has_flag",
+    "target",
+    "hiding"
+   ]
+  ],
+  "on_success": [
+   [
+    "kill",
+    "target",
+    "whacked",
+    "actor"
+   ],
+   [
+    "add_res",
+    "actor",
+    "notoriety",
+    20
+   ],
+   [
+    "add_res",
+    "actor",
+    "dread",
+    10
+   ],
+   [
+    "add_res",
+    "actor",
+    "respect",
+    5
+   ],
+   [
+    "add_res",
+    "actor.org",
+    "heat",
+    15
+   ],
+   [
+    "add_secret",
+    "actor",
+    "ordered_hit",
+    true
+   ],
+   [
+    "log",
+    "{target.name} was found in the river. Word is {actor.name} ordered it."
+   ]
+  ],
+  "on_failure": [
+   [
+    "log",
+    "{actor.name}'s hit on {target.name} fell apart."
+   ]
+  ],
+  "on_discovered": [
+   [
+    "add_opinion",
+    "target",
+    "actor",
+    -60,
+    48,
+    "Tried to have me whacked"
+   ],
+   [
+    "add_hook",
+    "target",
+    "actor",
+    2,
+    48
+   ],
+   [
+    "notify",
+    "{target.name} found out about the hit."
+   ]
+  ]
+ },
+ {
+  "id": "investigate",
+  "name": "Dig Dirt",
+  "desc": "Have people ask around about someone.",
+  "progress": [
+   "+",
+   20,
+   [
+    "*",
+    3,
+    [
+     "stat",
+     "actor",
+     "cunning"
+    ]
+   ]
+  ],
+  "discovery": 3,
+  "max_turns": 8,
+  "on_success": [
+   [
+    "learn_secret",
+    "actor",
+    "target",
+    "any"
+   ],
+   [
+    "if",
+    [
+     "knows_secret",
+     "actor",
+     "target",
+     "any"
+    ],
+    [
+     [
+      "notify",
+      "You've dug up something on {target.name}."
+     ]
+    ],
+    [
+     [
+      "notify",
+      "Nothing on {target.name}. Clean, or careful."
+     ]
+    ]
+   ]
+  ],
+  "on_discovered": [
+   [
+    "add_opinion",
+    "target",
+    "actor",
+    -20,
+    24,
+    "Snooping"
+   ]
+  ]
+ }
+]

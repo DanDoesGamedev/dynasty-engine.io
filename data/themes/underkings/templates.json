@@ -1,0 +1,6 @@
+[{"id": "soldier", "gender": "man", "age": [18, 34], "random_traits": 2, "house": "new",
+  "stats": {"muscle": [3, 9], "cunning": [2, 6], "charm": [1, 6], "business": [1, 5]}},
+ {"id": "earner", "gender": "random", "age": [20, 40], "random_traits": 2, "house": "new",
+  "stats": {"muscle": [1, 4], "cunning": [3, 7], "charm": [2, 6], "business": [4, 9]}},
+ {"id": "civilian", "gender": "random", "age": [17, 28], "random_traits": 2, "house": "new",
+  "stats": {"muscle": [1, 6], "cunning": [1, 6], "charm": [2, 8], "business": [1, 6]}}]

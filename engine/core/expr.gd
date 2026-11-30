@@ -617,7 +617,9 @@ static func _effect(x: Array, ctx: Dictionary) -> void:
 			world.add_log(txt, _involved(ctx), kind)
 			return
 		"notify":
-			if _involved(ctx).has(world.player_id):
+			# Second-person message for the acting player only.
+			var na = ctx.get("actor")
+			if na is Character and na.id == world.player_id and not world.autoplay:
 				world.add_log(Sys.text().render(str(x[1]), ctx), _involved(ctx), "notify")
 			return
 		"trigger_event":

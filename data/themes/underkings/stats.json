@@ -1,0 +1,4 @@
+[{"id": "muscle", "name": "Muscle", "short": "Mus", "min": 0, "max": 20, "desc": "Violence, nerve, physical presence."},
+ {"id": "cunning", "name": "Cunning", "short": "Cun", "min": 0, "max": 20, "desc": "Scheming, reading people, staying a step ahead."},
+ {"id": "charm", "name": "Charm", "short": "Cha", "min": 0, "max": 20, "desc": "Talking, persuading, keeping friends."},
+ {"id": "business", "name": "Business", "short": "Bus", "min": 0, "max": 20, "desc": "Running rackets, books and money."}]
