@@ -12,6 +12,8 @@ class ErrorCounter extends Logger:
 		errors.append("%s:%d %s %s" % [file, line, code, rationale])
 
 func _initialize() -> void:
+	# Let the tree start so nodes added by UI tests get _ready immediately.
+	await process_frame
 	var filter := ""
 	var args := OS.get_cmdline_user_args()
 	if args.size() > 0:
@@ -41,6 +43,8 @@ func _initialize() -> void:
 				continue
 			total += 1
 			var inst = script.new()
+			if "tree" in inst:
+				inst.tree = self
 			logger.errors.clear()
 			var start := Time.get_ticks_msec()
 			inst.call(mn)
