@@ -60,7 +60,14 @@ def table(rows, width):
     return tb
 
 def build():
-    lines = open(SRC, encoding="utf-8").read().splitlines()
+    lines = []
+    for ln in open(SRC, encoding="utf-8").read().splitlines():
+        if ln.startswith("INCLUDE:"):
+            inc = os.path.join(ROOT, ln[8:].strip())
+            if os.path.exists(inc):
+                lines += open(inc, encoding="utf-8").read().splitlines()
+            continue
+        lines.append(ln)
     doc = SimpleDocTemplate(OUT, pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm, topMargin=1.8 * cm,
                             bottomMargin=1.8 * cm, title="Dynasty Engine — Guide", author="Dynasty Engine")
     width = A4[0] - 4 * cm
