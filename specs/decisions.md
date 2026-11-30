@@ -92,3 +92,11 @@
   phase), and `AI._gate` skips target-independent failing actions after target sampling.
 - Proof of no behaviour change: 60-turn autoplay save hashes identical before/after for
   Underkings and Crowns (seed 4). Underkings 60 turns: 7.2 s → 5.6 s.
+
+## 2026-11-30 — save precision + export
+- **Saves use `JSON.stringify(..., full_precision=true)`.** Default stringify keeps ~15 significant
+  digits, so fractional resources (heat 42.8333…) changed in the last bits on load and an
+  Underkings game drifted after save/load. Found by a new real-content determinism test.
+- `export_presets.cfg` (Windows, Linux) includes `*.json`: Godot exports only resources by
+  default and would ship a build with no game data. Export templates are not in the repo.
+- Transient `event_depth` is reset every turn as a safety net.
