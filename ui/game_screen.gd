@@ -8,6 +8,7 @@ const MapView = preload("res://ui/map_view.gd")
 const Sys = preload("res://engine/sys.gd")
 const Expr = preload("res://engine/core/expr.gd")
 const Text = preload("res://engine/core/text.gd")
+const Portrait = preload("res://ui/portrait.gd")
 
 signal back_to_menu
 
@@ -16,6 +17,7 @@ var selected_char := ""
 var selected_terr := ""
 var people_filter := "org"
 var spectate := false
+var help_open := false
 var _spectate_accum := 0.0
 
 var top: HBoxContainer
@@ -71,6 +73,7 @@ func _ready() -> void:
 	log_view.scroll_following = true
 	log_view.selection_enabled = true
 	log_view.meta_clicked.connect(_on_meta)
+	log_view.meta_underlined = false
 	lgp.add_child(log_view)
 	centre.add_child(lgp)
 	right_tabs = TabContainer.new()
@@ -178,6 +181,7 @@ func _build_top() -> void:
 	top.add_child(Style.button("Spectate" if not spectate else "Stop", _on_spectate, "Let the AI play your character"))
 	top.add_child(Style.button("Save", _on_save))
 	top.add_child(Style.button("Load", _on_load))
+	top.add_child(Style.button("Help", func(): help_open = true; refresh(), "How this game works"))
 	top.add_child(Style.button("Reload data", _on_reload, "Re-read all JSON for this theme (hot reload)"))
 	top.add_child(Style.button("Menu", func(): back_to_menu.emit()))
 
@@ -227,12 +231,12 @@ func _intel_panel(box: VBoxContainer, p) -> void:
 		var subj = w.get_char(s["subject"])
 		var sd = game.db.get_def("secrets", s["type"])
 		if subj != null and subj.alive:
-			rows.append(["🔑 %s: %s" % [subj.name, sd.get("name", s["type"]) if sd != null else s["type"]], subj.id])
+			rows.append(["◆ %s: %s" % [subj.name, sd.get("name", s["type"]) if sd != null else s["type"]], subj.id])
 	for h in w.hooks:
 		if h["holder"] == p.id:
 			var t = w.get_char(h["target"])
 			if t != null:
-				rows.append(["⛓ %s %s (%d)" % [term("hook_on"), t.name, int(h["strength"])], t.id])
+				rows.append(["» %s %s (%d)" % [term("hook_on"), t.name, int(h["strength"])], t.id])
 		elif h["target"] == p.id:
 			var o = w.get_char(h["holder"])
 			if o != null:
@@ -268,7 +272,15 @@ func _char_sheet(box: VBoxContainer, c) -> void:
 	var head := "%s, %d" % [c.full_name(w), c.age(w)]
 	if not c.alive:
 		head += " (dead: %s)" % c.death_cause
-	box.add_child(Style.para(head, "text"))
+	var top_row := Style.hbox()
+	var pic = Portrait.new()
+	pic.setup(w, c.id)
+	top_row.add_child(pic)
+	var name_col := Style.vbox()
+	name_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	name_col.add_child(Style.para(head, "text"))
+	top_row.add_child(name_col)
+	box.add_child(top_row)
 	var org = w.org_of(c)
 	var od = game.db.get_def("offices", c.office_id)
 	var role := ""
@@ -349,10 +361,11 @@ func _build_selected() -> void:
 		l.tooltip_text = tip if tip != "" else "—"
 		l.mouse_filter = Control.MOUSE_FILTER_PASS
 		sel_box.add_child(l)
+		_relations(sel_box, c)
 		var known: Array = Sys.knowledge().known_about(w, p, c)
 		for s in known:
 			var sd = game.db.get_def("secrets", s["type"])
-			sel_box.add_child(Style.label("🔑 %s: %s" % [term("you_know"), sd.get("name", s["type"]) if sd != null else s["type"]], "accent", "small_font_size"))
+			sel_box.add_child(Style.label("◆ %s: %s" % [term("you_know"), sd.get("name", s["type"]) if sd != null else s["type"]], "accent", "small_font_size"))
 		var hs: int = Sys.knowledge().hook_strength(w, p, c)
 		if hs > 0:
 			sel_box.add_child(Style.label("%s (%d)" % [term("hook"), hs], "accent", "small_font_size"))
@@ -361,6 +374,30 @@ func _build_selected() -> void:
 		_actions_panel(sel_box, "none", null, null)
 	if p != null and c != p and c.alive and c.org_id == p.org_id and w.is_leader(p):
 		_appoint_panel(sel_box, c)
+
+## Closest friends and worst enemies of `c` among the people around them.
+func _relations(box: VBoxContainer, c) -> void:
+	var w = game.world
+	var pool: Array = Sys.ai().neighbourhood_plain(w, c)
+	var scored: Array = []
+	for o in pool:
+		scored.append([Sys.opinion().get_opinion(w, c, o), o])
+	if scored.is_empty():
+		return
+	scored.sort_custom(func(a, b): return a[0] > b[0])
+	var n: int = Style.n("relations_shown")
+	var flow := HFlowContainer.new()
+	for r in scored.slice(0, n):
+		if r[0] > 0:
+			flow.add_child(_char_link("♥ %s %+d" % [r[1].name, r[0]], r[1].id))
+	var worst: Array = scored.slice(max(0, scored.size() - n))
+	worst.reverse()
+	for r in worst:
+		if r[0] < 0:
+			flow.add_child(_char_link("✕ %s %+d" % [r[1].name, r[0]], r[1].id))
+	if flow.get_child_count() > 0:
+		box.add_child(Style.label(term("relations"), "muted", "small_font_size"))
+		box.add_child(flow)
 
 func _territory_panel(t) -> void:
 	var w = game.world
@@ -513,7 +550,12 @@ func _build_log() -> void:
 			"death": col = "#d0584b" if e.get("who", []).has(w.player_id) else "#a06a64"
 			"gameover": col = "#d0584b"
 			"player", "succession": col = "#d4a64a"
-		log_view.append_text("[color=%s]T%d  %s[/color]\n" % [col, int(e["turn"]), str(e["text"]).replace("[", "[lb]")])
+		var who: Array = e.get("who", [])
+		var body := str(e["text"]).replace("[", "[lb]")
+		if not who.is_empty():
+			# Click a line to select the first character it involves.
+			body = "[url=%s]%s[/url]" % [str(who[0]), body]
+		log_view.append_text("[color=%s]T%d  %s[/color]\n" % [col, int(e["turn"]), body])
 	_log_shown = w.logbook.size()
 
 func _build_modal() -> void:
@@ -525,6 +567,18 @@ func _build_modal() -> void:
 		v.add_child(Style.para(w.game_over_reason))
 		v.add_child(Style.button("Menu", func(): back_to_menu.emit()))
 		modal.add_child(v)
+		modal_layer.visible = true
+		return
+	if help_open:
+		var hv := Style.vbox()
+		hv.add_child(Style.title(str(game.db.theme.get("name", "Help"))))
+		var lines: Array = game.db.theme.get("help", [])
+		if lines.is_empty():
+			lines = [str(game.db.theme.get("description", ""))]
+		for ln in lines:
+			hv.add_child(Style.para(str(ln), "text", "small_font_size"))
+		hv.add_child(Style.button(term("close"), func(): help_open = false; refresh()))
+		modal.add_child(hv)
 		modal_layer.visible = true
 		return
 	if w.pending_events.is_empty():
@@ -585,7 +639,13 @@ func _choose(option_index: int) -> void:
 func _on_end_turn() -> void:
 	if not game.end_turn():
 		flash(term("resolve_events_first"))
+	else:
+		game.save_to(autosave_path())
 	refresh()
+
+func autosave_path() -> String:
+	DirAccess.make_dir_recursive_absolute("user://saves")
+	return "user://saves/%s_auto.json" % str(game.db.theme_id).get_file()
 
 func _on_spectate() -> void:
 	spectate = not spectate

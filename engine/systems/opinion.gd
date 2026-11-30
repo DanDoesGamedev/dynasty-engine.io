@@ -4,7 +4,30 @@ extends RefCounted
 
 const Expr = preload("res://engine/core/expr.gd")
 
+## Optional memo, enabled only while the AI scores options (a pure phase: no effects run
+## between scoring and acting), so cached values can't go stale. See AI.act_once.
+static var memo_on := false
+static var _memo := {}
+
+static func memo_begin() -> void:
+	memo_on = true
+	_memo.clear()
+
+static func memo_end() -> void:
+	memo_on = false
+	_memo.clear()
+
 static func get_opinion(world, holder, other) -> int:
+	if memo_on and holder != null and other != null:
+		var key: String = holder.id + ">" + other.id
+		if _memo.has(key):
+			return _memo[key]
+		var v := _compute(world, holder, other)
+		_memo[key] = v
+		return v
+	return _compute(world, holder, other)
+
+static func _compute(world, holder, other) -> int:
 	var total := 0.0
 	for part in breakdown(world, holder, other):
 		total += float(part[1])

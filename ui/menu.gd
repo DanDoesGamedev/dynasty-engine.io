@@ -118,8 +118,20 @@ func _on_new() -> void:
 	start_game.emit(t, str(scenario_opt.get_item_metadata(scenario_opt.selected)), seed_value, pid)
 
 func _on_load() -> void:
-	var t := current_theme()
-	load_game.emit("user://saves/%s.json" % t.get_file())
+	## Continue from the newest of the manual save and the per-turn autosave.
+	var t := current_theme().get_file()
+	var best := ""
+	var best_time := -1
+	for p in ["user://saves/%s.json" % t, "user://saves/%s_auto.json" % t]:
+		if FileAccess.file_exists(p):
+			var m := FileAccess.get_modified_time(p)
+			if m > best_time:
+				best_time = m
+				best = p
+	if best == "":
+		show_error("No save for this game yet.")
+		return
+	load_game.emit(best)
 
 func show_error(msg: String) -> void:
 	err.text = msg

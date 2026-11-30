@@ -50,6 +50,16 @@ static func neighbourhood(world, c) -> Array:
 		add.call(world.pick(all))
 	return out
 
+## Same neighbourhood without the random extras (no RNG use; safe for the UI).
+static func neighbourhood_plain(world, c) -> Array:
+	var seen := {}
+	var out: Array = []
+	for x in world.members(c.org_id) + world.relatives(c) + Expr.pool(["rival_leaders", "actor"], Expr.make_ctx(world, c, null)):
+		if x != null and x.alive and x != c and not seen.has(x.id):
+			seen[x.id] = true
+			out.append(x)
+	return out
+
 static func sample(world, arr: Array, n: int) -> Array:
 	if arr.size() <= n:
 		return arr
@@ -77,6 +87,7 @@ static func act_once(world, c) -> bool:
 	var near: Array = []
 	var choices: Array = []
 	var weights: Array = []
+	Sys.opinion().memo_begin()
 	for kind in ["none", "character", "territory"]:
 		for act in A.list_for(world, c, kind):
 			if not act.has("ai_weight"):
@@ -93,6 +104,9 @@ static func act_once(world, c) -> bool:
 				var terrs: Array = Expr.pool(["adjacent", "actor"], Expr.make_ctx(world, c, null))
 				terrs.append_array(world.territories_of(c.org_id))
 				cands = sample(world, terrs, max_t)
+			# Target-independent gates once per action (after sampling, so RNG use is unchanged).
+			if not _gate(world, A, c, act):
+				continue
 			for t in cands:
 				var tc = t if kind == "character" else null
 				var tt = t if kind == "territory" else null
@@ -107,11 +121,44 @@ static func act_once(world, c) -> bool:
 				if w >= min_w:
 					choices.append([act["id"], tc, tt])
 					weights.append(w)
+	Sys.opinion().memo_end()
 	var pick = world.pick_weighted(choices, weights)
 	if pick == null:
 		return false
 	var r: Dictionary = A.perform(world, c, pick[0], pick[1], pick[2])
 	return r.get("ok", false)
+
+## Cheap pre-check of an action's parts that can't depend on the target: cooldown,
+## `available`, AP and resource costs. Parts whose JSON mentions target/territory are left to
+## the full per-target check, so this can only skip work, never change a decision.
+static func _gate(world, A, c, act: Dictionary) -> bool:
+	if int(c.cooldowns.get(act["id"], 0)) > world.turn:
+		return false
+	var ctx: Dictionary = A.ctx_for(world, c, act, null, null)
+	if act.has("available") and not _mentions_target(act["available"]):
+		if not Expr.cond(act["available"], ctx):
+			return false
+	var cost: Dictionary = act.get("cost", {})
+	for k in cost:
+		if _mentions_target(cost[k]):
+			continue
+		var need := Expr.num(cost[k], ctx)
+		if k == "ap":
+			if c.ap < int(need):
+				return false
+		elif Expr.get_res(world, c, k) < need:
+			return false
+	return true
+
+static var _mention_cache := {}
+
+static func _mentions_target(x) -> bool:
+	if typeof(x) != TYPE_ARRAY:
+		return false
+	var key := str(x)
+	if not _mention_cache.has(key):
+		_mention_cache[key] = key.find("target") >= 0 or key.find("territory") >= 0 or key.find("\"it") >= 0
+	return _mention_cache[key]
 
 ## Autoplay: resolve player events by AI weights (used in soak tests / spectate).
 static func resolve_pending(world) -> void:

@@ -91,3 +91,24 @@ func test_menu_builds() -> void:
 	tree.root.add_child(m)
 	check(m.theme_list != null, "menu built")
 	m.queue_free()
+
+func test_help_modal() -> void:
+	var gs = _screen()
+	_find(gs.top, "Help").pressed.emit()
+	check(gs.modal_layer.visible, "help shown")
+	_find(gs.modal, "Close").pressed.emit()
+	check(not gs.modal_layer.visible, "help closed")
+	gs.queue_free()
+
+func test_end_turn_autosaves() -> void:
+	var gs = _screen()
+	_find(gs.top, "End Turn").pressed.emit()
+	check(FileAccess.file_exists(gs.autosave_path()), "autosave written")
+	DirAccess.remove_absolute(gs.autosave_path())
+	gs.queue_free()
+
+func test_log_line_click_selects_character() -> void:
+	var gs = _screen()
+	gs._on_meta("cal")
+	eq(gs.selected_char, "cal", "log link selects")
+	gs.queue_free()
