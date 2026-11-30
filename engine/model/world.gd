@@ -180,7 +180,11 @@ func date_string() -> String:
 	var sub_name := ""
 	if sub < names.size():
 		sub_name = str(names[sub]) + " "
-	return "%s%s %d" % [sub_name, db.term("year"), year]
+	var parts: Array = []
+	for p in [sub_name.strip_edges(), db.term("year"), str(year)]:
+		if str(p) != "":
+			parts.append(str(p))
+	return " ".join(parts)
 
 # ------------------------------------------------------------ serialisation
 

@@ -1,0 +1,901 @@
+[
+ {
+  "id": "task_force",
+  "title": "The Task Force",
+  "trigger": "on_turn",
+  "scope": "org_leaders",
+  "kind": "law",
+  "text": "The papers are calling the {actor.org.name} a menace. City Hall has put a special task force on you, {actor.name}.",
+  "condition": [
+   ">=",
+   [
+    "res",
+    "actor",
+    "heat"
+   ],
+   [
+    "tun",
+    "heat_task_force"
+   ]
+  ],
+  "chance": 30,
+  "cooldown": 8,
+  "options": [
+   {
+    "text": "Pay off the commissioner ($200)",
+    "condition": [
+     ">=",
+     [
+      "res",
+      "actor",
+      "money"
+     ],
+     200
+    ],
+    "effects": [
+     [
+      "add_res",
+      "actor",
+      "money",
+      -200
+     ],
+     [
+      "add_res",
+      "actor.org",
+      "heat",
+      -35
+     ]
+    ],
+    "ai_weight": 3
+   },
+   {
+    "text": "Give them someone (a soldier takes the fall)",
+    "condition": [
+     ">",
+     [
+      "count",
+      [
+       "org_members",
+       "actor"
+      ],
+      [
+       "and",
+       [
+        "not",
+        [
+         "is",
+         "it",
+         "actor"
+        ]
+       ],
+       [
+        "not",
+        [
+         "has_office",
+         "it",
+         "any"
+        ]
+       ]
+      ]
+     ],
+     0
+    ],
+    "effects": [
+     [
+      "pick",
+      "patsy",
+      [
+       "org_members",
+       "actor"
+      ],
+      [
+       "and",
+       [
+        "not",
+        [
+         "is",
+         "it",
+         "actor"
+        ]
+       ],
+       [
+        "not",
+        [
+         "has_office",
+         "it",
+         "any"
+        ]
+       ]
+      ]
+     ],
+     [
+      "leave_org",
+      "scope:patsy"
+     ],
+     [
+      "set_flag",
+      "scope:patsy",
+      "inside",
+      16
+     ],
+     [
+      "add_opinion",
+      "scope:patsy",
+      "actor",
+      -80,
+      -1,
+      "Gave me up"
+     ],
+     [
+      "add_res",
+      "actor.org",
+      "heat",
+      -30
+     ],
+     [
+      "add_res",
+      "actor",
+      "respect",
+      -5
+     ],
+     [
+      "log",
+      "{scope:patsy.name} took the fall for the {actor.org.name}."
+     ]
+    ],
+    "ai_weight": 2
+   },
+   {
+    "text": "Ride it out",
+    "effects": [
+     [
+      "add_res",
+      "actor",
+      "notoriety",
+      20
+     ],
+     [
+      "add_res",
+      "actor.org",
+      "heat",
+      -10
+     ],
+     [
+      "add_res",
+      "actor",
+      "money",
+      [
+       "-",
+       [
+        "/",
+        [
+         "res",
+         "actor",
+         "money"
+        ],
+        3
+       ]
+      ]
+     ]
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "raid",
+  "title": "Raid!",
+  "trigger": "on_turn",
+  "scope": "org_leaders",
+  "kind": "law",
+  "text": "Cops kicked in the doors of a {actor.org.name} joint last night.",
+  "condition": [
+   ">=",
+   [
+    "res",
+    "actor",
+    "heat"
+   ],
+   [
+    "tun",
+    "heat_raid"
+   ]
+  ],
+  "chance": 15,
+  "cooldown": 4,
+  "immediate": [
+   [
+    "add_res",
+    "actor",
+    "money",
+    [
+     "-",
+     [
+      "/",
+      [
+       "res",
+       "actor",
+       "money"
+      ],
+      4
+     ]
+    ]
+   ],
+   [
+    "add_res",
+    "actor.org",
+    "heat",
+    -8
+   ]
+  ],
+  "log": true
+ },
+ {
+  "id": "arrest",
+  "title": "Pinched",
+  "trigger": "on_turn",
+  "scope": "characters",
+  "kind": "law",
+  "max_per_turn": 3,
+  "text": "Detectives picked up {actor.name}. The DA wants a trial.",
+  "condition": [
+   "and",
+   [
+    ">=",
+    [
+     "res",
+     "actor",
+     "notoriety"
+    ],
+    [
+     "tun",
+     "notoriety_arrest"
+    ]
+   ],
+   [
+    "not",
+    [
+     "has_flag",
+     "actor",
+     "inside"
+    ]
+   ]
+  ],
+  "chance": 12,
+  "cooldown": 8,
+  "options": [
+   {
+    "text": "Hire the best lawyer in town ($150)",
+    "condition": [
+     ">=",
+     [
+      "res",
+      "actor",
+      "money"
+     ],
+     150
+    ],
+    "effects": [
+     [
+      "add_res",
+      "actor",
+      "money",
+      -150
+     ],
+     [
+      "add_res",
+      "actor",
+      "notoriety",
+      -35
+     ]
+    ],
+    "ai_weight": 3
+   },
+   {
+    "text": "Do the time (out of action for two years, comes back respected)",
+    "effects": [
+     [
+      "set_flag",
+      "actor",
+      "inside",
+      8
+     ],
+     [
+      "set_res",
+      "actor",
+      "notoriety",
+      0
+     ],
+     [
+      "add_res",
+      "actor",
+      "respect",
+      15
+     ]
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "turns_rat",
+  "title": "A Quiet Word",
+  "trigger": "on_turn",
+  "scope": "characters",
+  "condition": [
+   "and",
+   [
+    "has_org",
+    "actor"
+   ],
+   [
+    "not",
+    [
+     "is_leader",
+     "actor"
+    ]
+   ],
+   [
+    "not",
+    [
+     "is_player",
+     "actor"
+    ]
+   ],
+   [
+    "<",
+    [
+     "opinion",
+     "actor",
+     "actor.leader"
+    ],
+    -25
+   ],
+   [
+    "not",
+    [
+     "has_secret",
+     "actor",
+     "rat"
+    ]
+   ]
+  ],
+  "chance": 4,
+  "max_per_turn": 2,
+  "immediate": [
+   [
+    "add_secret",
+    "actor",
+    "rat",
+    true
+   ]
+  ]
+ },
+ {
+  "id": "rat_tips_off",
+  "title": "Leak",
+  "trigger": "on_turn",
+  "scope": "characters",
+  "condition": [
+   "has_secret",
+   "actor",
+   "rat"
+  ],
+  "chance": 25,
+  "max_per_turn": 5,
+  "immediate": [
+   [
+    "add_res",
+    "actor.org",
+    "heat",
+    6
+   ]
+  ]
+ },
+ {
+  "id": "suspect_rat",
+  "title": "Something Doesn't Add Up",
+  "trigger": "on_turn",
+  "scope": "org_leaders",
+  "text": "Raids keep hitting exactly where they shouldn't. {target.name} has been seen near the precinct.",
+  "target": {
+   "pool": [
+    "org_members",
+    "actor"
+   ],
+   "filter": [
+    "has_secret",
+    "it",
+    "rat"
+   ]
+  },
+  "chance": 20,
+  "cooldown": 6,
+  "options": [
+   {
+    "text": "Have it looked into",
+    "effects": [
+     [
+      "learn_secret",
+      "actor",
+      "target",
+      "rat"
+     ]
+    ],
+    "ai_weight": 2
+   },
+   {
+    "text": "No one in my Family would talk",
+    "effects": [
+     [
+      "add_res",
+      "actor.org",
+      "heat",
+      5
+     ]
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "rival_insult",
+  "title": "Disrespect",
+  "trigger": "on_turn",
+  "scope": "org_leaders",
+  "text": "{target.name} has been running his mouth about you in every bar on the west side.",
+  "target": {
+   "pool": [
+    "rival_leaders",
+    "actor"
+   ],
+   "filter": [
+    "<",
+    [
+     "opinion",
+     "it",
+     "actor"
+    ],
+    -20
+   ]
+  },
+  "chance": 6,
+  "cooldown": 8,
+  "options": [
+   {
+    "text": "Let it slide",
+    "effects": [
+     [
+      "add_res",
+      "actor",
+      "respect",
+      -5
+     ]
+    ],
+    "ai_weight": [
+     "if",
+     [
+      "has_trait",
+      "actor",
+      "content"
+     ],
+     3,
+     1
+    ]
+   },
+   {
+    "text": "Send a message (Muscle)",
+    "effects": [
+     [
+      "if",
+      [
+       ">=",
+       [
+        "stat",
+        "actor",
+        "muscle"
+       ],
+       [
+        "stat",
+        "target",
+        "muscle"
+       ]
+      ],
+      [
+       [
+        "add_res",
+        "actor",
+        "dread",
+        5
+       ],
+       [
+        "add_res",
+        "target",
+        "respect",
+        -5
+       ],
+       [
+        "log",
+        "{actor.name} answered {target.name}'s insult."
+       ]
+      ],
+      [
+       [
+        "add_res",
+        "actor",
+        "respect",
+        -8
+       ],
+       [
+        "log",
+        "{target.name} laughed off {actor.name}'s message."
+       ]
+      ]
+     ],
+     [
+      "add_opinion",
+      "target",
+      "actor",
+      -20,
+      24,
+      "Sent a message"
+     ],
+     [
+      "add_res",
+      "actor",
+      "notoriety",
+      5
+     ]
+    ],
+    "ai_weight": [
+     "if",
+     [
+      "has_trait",
+      "actor",
+      "hothead"
+     ],
+     4,
+     1
+    ]
+   },
+   {
+    "text": "Offer a sit-down (Charm)",
+    "effects": [
+     [
+      "add_opinion",
+      "target",
+      "actor",
+      [
+       "*",
+       3,
+       [
+        "stat",
+        "actor",
+        "charm"
+       ]
+      ],
+      24,
+      "Sit-down"
+     ]
+    ],
+    "ai_weight": [
+     "if",
+     [
+      "has_trait",
+      "actor",
+      "cool_headed"
+     ],
+     3,
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "id": "whiskey_truck",
+  "title": "A Truck Full of Whiskey",
+  "trigger": "on_turn",
+  "scope": "org_leaders",
+  "text": "A Canadian truck is coming through tonight, lightly guarded.",
+  "chance": 5,
+  "cooldown": 6,
+  "options": [
+   {
+    "text": "Hijack it",
+    "effects": [
+     [
+      "chance",
+      [
+       "clamp",
+       [
+        "+",
+        40,
+        [
+         "*",
+         4,
+         [
+          "stat",
+          "actor",
+          "muscle"
+         ]
+        ]
+       ],
+       10,
+       90
+      ],
+      [
+       [
+        "add_res",
+        "actor",
+        "money",
+        150
+       ],
+       [
+        "add_res",
+        "actor.org",
+        "heat",
+        8
+       ],
+       [
+        "log",
+        "{actor.name}'s boys hijacked a whiskey truck."
+       ]
+      ],
+      [
+       [
+        "add_res",
+        "actor",
+        "notoriety",
+        10
+       ],
+       [
+        "log",
+        "{actor.name}'s hijacking went wrong."
+       ]
+      ]
+     ]
+    ],
+    "ai_weight": 2
+   },
+   {
+    "text": "Not worth it",
+    "effects": [],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "street_tribute",
+  "title": "Tribute",
+  "trigger": "on_turn",
+  "scope": "org_leaders",
+  "text": "Shopkeepers on your turf bring envelopes, as is proper.",
+  "condition": [
+   ">=",
+   [
+    "territories",
+    "actor"
+   ],
+   3
+  ],
+  "chance": 8,
+  "cooldown": 8,
+  "immediate": [
+   [
+    "add_res",
+    "actor",
+    "money",
+    [
+     "*",
+     10,
+     [
+      "territories",
+      "actor"
+     ]
+    ]
+   ],
+   [
+    "add_res",
+    "actor",
+    "respect",
+    3
+   ]
+  ],
+  "log": false
+ },
+ {
+  "id": "civilians_arrive",
+  "title": "New Faces",
+  "trigger": "on_turn",
+  "scope": "none",
+  "condition": [
+   "<",
+   [
+    "count",
+    [
+     "unaffiliated"
+    ],
+    [
+     "is_adult",
+     "it"
+    ]
+   ],
+   6
+  ],
+  "chance": 35,
+  "immediate": [
+   [
+    "spawn",
+    "civilian",
+    {
+     "save_as": "newcomer"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "funeral",
+  "title": "Funeral",
+  "trigger": "on_death",
+  "scope": "none",
+  "condition": [
+   "and",
+   [
+    "has_org",
+    "actor.spouse"
+   ],
+   [
+    "exists",
+    "actor.killer"
+   ]
+  ],
+  "immediate": [
+   [
+    "add_opinion",
+    "actor.spouse",
+    "actor.killer",
+    -60,
+    120,
+    "Killed my spouse"
+   ]
+  ]
+ },
+ {
+  "id": "vendetta",
+  "title": "Vendetta",
+  "trigger": "on_death",
+  "scope": "none",
+  "condition": [
+   "exists",
+   "actor.killer"
+  ],
+  "immediate": [
+   [
+    "for_each",
+    [
+     "children",
+     "actor"
+    ],
+    [
+     "true"
+    ],
+    [
+     [
+      "add_opinion",
+      "it",
+      "actor.killer",
+      -80,
+      -1,
+      "Killed my parent"
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "coming_of_age",
+  "title": "Coming of Age",
+  "trigger": "on_adult",
+  "scope": "none",
+  "text": "{actor.name} is old enough to choose a path.",
+  "condition": [
+   "has_org",
+   "actor"
+  ],
+  "options": [
+   {
+    "text": "The street (Muscle)",
+    "effects": [
+     [
+      "add_stat",
+      "actor",
+      "muscle",
+      2
+     ]
+    ],
+    "ai_weight": 2
+   },
+   {
+    "text": "The books (Business)",
+    "effects": [
+     [
+      "add_stat",
+      "actor",
+      "business",
+      2
+     ]
+    ],
+    "ai_weight": 1
+   },
+   {
+    "text": "The back rooms (Cunning)",
+    "effects": [
+     [
+      "add_stat",
+      "actor",
+      "cunning",
+      2
+     ]
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "wedding",
+  "title": "Wedding",
+  "trigger": "on_marriage",
+  "scope": "none",
+  "immediate": [
+   [
+    "add_res",
+    "actor",
+    "respect",
+    2
+   ],
+   [
+    "add_res",
+    "target",
+    "respect",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "succession_unrest",
+  "title": "New Boss",
+  "trigger": "on_succession",
+  "scope": "none",
+  "immediate": [
+   [
+    "for_each",
+    [
+     "org_members",
+     "actor"
+    ],
+    [
+     "not",
+     [
+      "is",
+      "it",
+      "actor"
+     ]
+    ],
+    [
+     [
+      "add_opinion",
+      "it",
+      "actor",
+      -10,
+      16,
+      "Untested boss"
+     ]
+    ]
+   ],
+   [
+    "log",
+    "{actor.name} takes the chair of the {actor.org.name}."
+   ]
+  ]
+ }
+]

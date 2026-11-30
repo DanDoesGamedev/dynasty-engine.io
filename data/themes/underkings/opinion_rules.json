@@ -1,0 +1,6 @@
+[{"id": "respected", "label": "Respected", "value": ["min", 25, ["/", ["res", "target", "respect"], ["tun", "respect_opinion_div"]]]},
+ {"id": "feared", "label": "Feared", "value": ["-", ["min", 25, ["/", ["res", "target", "dread"], ["tun", "dread_opinion_div"]]]],
+  "when": ["not", ["same_org", "actor", "target"]]},
+ {"id": "rival_boss", "label": "Rival boss", "value": -15,
+  "when": ["and", ["has_org", "actor"], ["has_org", "target"], ["not", ["same_org", "actor", "target"]], ["is_leader", "target"]]},
+ {"id": "my_boss", "label": "My boss", "value": 10, "when": ["and", ["same_org", "actor", "target"], ["is_leader", "target"]]}]

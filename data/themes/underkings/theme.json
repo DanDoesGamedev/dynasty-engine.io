@@ -1,0 +1,4 @@
+{"id": "underkings", "name": "Underkings",
+ "description": "Empire City, 1931. Run a crime family across generations: rackets and turf, favours and fear, secrets that may not even be true. Stay too loud and the law comes for you; let the bloodline die and it's over.",
+ "version": "0.5.0", "requires": [],
+ "turn_names": ["Spring", "Summer", "Autumn", "Winter"]}

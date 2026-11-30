@@ -1,0 +1,6 @@
+[{"id": "strongest", "name": "Strongest Hand", "desc": "The made man with the most Muscle + Respect takes the chair.",
+  "pools": ["org_members", "children", "house"], "filter": ["is_adult", "actor"],
+  "score": ["+", ["stat", "actor", "muscle"], ["/", ["res", "actor", "respect"], 10]]},
+ {"id": "underboss_first", "name": "Underboss Steps Up", "desc": "The underboss inherits; failing that, the eldest child.",
+  "pools": ["org_members", "children", "house"], "filter": ["is_adult", "actor"],
+  "score": ["+", ["if", ["has_office", "actor", "underboss"], 1000, 0], ["if", ["is_child_of", "actor", "target"], 100, 0], ["age", "actor"]]}]

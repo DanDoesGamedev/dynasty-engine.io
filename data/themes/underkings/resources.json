@@ -1,0 +1,5 @@
+[{"id": "money", "name": "Money", "short": "$", "start": 60, "min": 0, "desc": "Cash in hand."},
+ {"id": "respect", "name": "Respect", "short": "Resp", "start": 10, "min": 0, "max": 200, "desc": "How much the street looks up to you. Raises others' opinion of you."},
+ {"id": "dread", "name": "Dread", "short": "Dread", "start": 0, "min": 0, "max": 200, "desc": "How much the street fears you. Makes people comply, but they like you less."},
+ {"id": "notoriety", "name": "Notoriety", "short": "Noto", "start": 0, "min": 0, "max": 100, "desc": "Police attention on YOU personally. High notoriety gets you arrested."},
+ {"id": "heat", "name": "Heat", "short": "Heat", "scope": "org", "start": 0, "min": 0, "max": 100, "desc": "Police attention on the whole Family. High heat brings raids and a task force."}]

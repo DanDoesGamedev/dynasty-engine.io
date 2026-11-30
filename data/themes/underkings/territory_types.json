@@ -1,0 +1,12 @@
+[{"id": "docks", "name": "Docks", "color": "#6aa0c8", "desc": "Smuggling and the unions. Steady money, steady heat.",
+  "per_turn": [["add_res", "territory.leader", "money", 14], ["add_res", "territory.owner", "heat", 2]]},
+ {"id": "speakeasy", "name": "Speakeasy Row", "color": "#c87a3c", "desc": "Prohibition gold. Loud.",
+  "per_turn": [["add_res", "territory.leader", "money", 16], ["add_res", "territory.owner", "heat", 3]]},
+ {"id": "casino", "name": "Card Rooms", "color": "#3cc88a", "desc": "Gambling. Good money, quieter.",
+  "per_turn": [["add_res", "territory.leader", "money", 12], ["add_res", "territory.owner", "heat", 1]]},
+ {"id": "market", "name": "Market", "color": "#c8b43c", "desc": "Protection from every stall.",
+  "per_turn": [["add_res", "territory.leader", "money", 8], ["add_res", "territory.leader", "respect", 0.5]]},
+ {"id": "tenements", "name": "Tenements", "color": "#9a8f86", "desc": "Not much money, but the boys come from here.",
+  "per_turn": [["add_res", "territory.leader", "money", 4], ["add_res", "territory.leader", "respect", 1]]},
+ {"id": "uptown", "name": "Uptown", "color": "#b48ad8", "desc": "Politicians and judges. Being here cools things down.",
+  "per_turn": [["add_res", "territory.leader", "money", 6], ["add_res", "territory.owner", "heat", -2]]}]

@@ -40,3 +40,13 @@
 ## 2026-11-30 — user guide
 - Added `docs/guide.md` → `docs/guide.pdf` (`tools/build_guide.py`, reportlab). User-facing
   product doc like the README, not a status doc; it's regenerated, not hand-edited as PDF.
+
+## 2026-11-30 — v0.5 Underkings
+- **Underkings uses `player_follows: org`**: you play the Family, not only the bloodline. With
+  `house`, autoplay lost the line in 58–179 turns (daughters' children take the husband's house).
+- Balance from soak telemetry: hits cost 150 and are rarer; Lean On no longer grants hooks
+  (742 hooks / 179 turns was noise). 3 seeds × 300 turns: no violations, 4 Families survive,
+  24–71 turf changes, ~105 ms/turn at 55–95 living characters.
+- `notify` now logs only for the acting player (it showed "You've dug up…" for rivals' schemes).
+- Secret field `blackmail` renamed `leverage` (it collided with an action id in the agnostic guard);
+  the guard now ignores comment lines.

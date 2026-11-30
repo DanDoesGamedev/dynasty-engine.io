@@ -50,7 +50,7 @@ Key observation: CK3's own modding layer already separates *triggers* (condition
 | v0.2.0 | simulation core: world model, WorldFactory, opinion, offices, actions, lifecycle, succession, events, schemes, knowledge, AI, turn loop, save/load | world/turn tests; save→load→continue deterministic | ✅ done |
 | v0.3.0 | system depth tests + soak/validate tools + invariants + agnostic guard | 300-turn soak clean | ✅ done |
 | v0.4.0 | playable UI (menu, map, panels, actions, events, log, save/load) | UI smoke tests + screenshot | ✅ done |
-| v0.5.0 | Underkings theme (lean, playable) | validates, soak clean, screenshot | ⏳ in progress (`feat/v0.5-underkings`) |
+| v0.5.0 | Underkings theme (lean, playable) | validates, soak clean, screenshot | ✅ done |
 | v0.5.1 | independent review fixes (Sonnet reviewer, branch `review/fable-1`) | suite green after merge | ⏳ reviewer running |
 | v0.6.0 | Underkings depth + small medieval theme proving agnosticism; stress/laws as pure data | both themes soak clean | ☐ |
 | v0.7.0 | nice-to-haves: relations view, balance pass, polish | full suite | ☐ |
@@ -120,7 +120,7 @@ Text: `{actor.name} {target.full_name} {actor.spouse.name} {territory.name} {org
 - `opinion_rules` — id, label, value, when
 - `schemes` — id, name, progress, discovery, max_turns, valid, on_success, on_failure,
   on_discovered
-- `secrets` — id, name, level (`public`|`restricted`|`secret`), blackmail, spread_chance,
+- `secrets` — id, name, level (`public`|`restricted`|`secret`), leverage, spread_chance,
   on_expose, on_expose_false
 - `templates` — id, gender, age[min,max], stats{stat:[min,max]}, traits[], random_traits,
   resources{}, house (`new`|`none`|scope), office, on_spawn

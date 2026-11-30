@@ -1,0 +1,708 @@
+[
+ {
+  "id": "empire_city_1931",
+  "name": "Empire City, 1931",
+  "desc": "Four Families split the city. Prohibition money is everywhere and City Hall is starting to notice.",
+  "player": "vito",
+  "playable": [
+   "vito",
+   "sean",
+   "meyer",
+   "stan"
+  ],
+  "houses": [
+   {
+    "id": "h_vitale",
+    "name": "Vitale",
+    "color": "#b03a2e"
+   },
+   {
+    "id": "h_ohara",
+    "name": "O'Hara",
+    "color": "#2e8b57"
+   },
+   {
+    "id": "h_rosen",
+    "name": "Rosen",
+    "color": "#3a6fb0"
+   },
+   {
+    "id": "h_kowalski",
+    "name": "Kowalski",
+    "color": "#c09a2e"
+   }
+  ],
+  "orgs": [
+   {
+    "id": "o_vitale",
+    "name": "Vitale Family",
+    "leader": "vito",
+    "color": "#b03a2e",
+    "succession": "eldest_child"
+   },
+   {
+    "id": "o_ohara",
+    "name": "O'Hara Gang",
+    "leader": "sean",
+    "color": "#2e8b57",
+    "succession": "strongest"
+   },
+   {
+    "id": "o_rosen",
+    "name": "Rosen Outfit",
+    "leader": "meyer",
+    "color": "#3a6fb0",
+    "succession": "underboss_first"
+   },
+   {
+    "id": "o_kowalski",
+    "name": "Kowalski Crew",
+    "leader": "stan",
+    "color": "#c09a2e",
+    "succession": "eldest_child"
+   }
+  ],
+  "territories": [
+   {
+    "id": "t_docks",
+    "name": "Red Hook Docks",
+    "type": "docks",
+    "owner": "o_vitale",
+    "pos": [
+     100,
+     350
+    ],
+    "adj": [
+     "t_mulberry",
+     "t_little_italy",
+     "t_west_piers"
+    ]
+   },
+   {
+    "id": "t_mulberry",
+    "name": "Mulberry Market",
+    "type": "market",
+    "owner": "o_vitale",
+    "pos": [
+     230,
+     330
+    ],
+    "adj": [
+     "t_little_italy",
+     "t_bowery",
+     "t_docks"
+    ]
+   },
+   {
+    "id": "t_little_italy",
+    "name": "Little Italy",
+    "type": "tenements",
+    "owner": "o_vitale",
+    "pos": [
+     160,
+     250
+    ],
+    "adj": [
+     "t_tenth_ave",
+     "t_midtown",
+     "t_west_piers",
+     "t_docks",
+     "t_mulberry"
+    ]
+   },
+   {
+    "id": "t_west_piers",
+    "name": "West Side Piers",
+    "type": "docks",
+    "owner": "o_ohara",
+    "pos": [
+     40,
+     230
+    ],
+    "adj": [
+     "t_hells",
+     "t_docks",
+     "t_little_italy"
+    ]
+   },
+   {
+    "id": "t_hells",
+    "name": "Hell's Kitchen",
+    "type": "tenements",
+    "owner": "o_ohara",
+    "pos": [
+     60,
+     110
+    ],
+    "adj": [
+     "t_tenth_ave",
+     "t_uptown",
+     "t_west_piers"
+    ]
+   },
+   {
+    "id": "t_tenth_ave",
+    "name": "Tenth Avenue",
+    "type": "speakeasy",
+    "owner": "o_ohara",
+    "pos": [
+     170,
+     150
+    ],
+    "adj": [
+     "t_midtown",
+     "t_uptown",
+     "t_little_italy",
+     "t_hells"
+    ]
+   },
+   {
+    "id": "t_midtown",
+    "name": "Midtown Card Rooms",
+    "type": "casino",
+    "owner": "",
+    "pos": [
+     300,
+     200
+    ],
+    "adj": [
+     "t_bowery",
+     "t_warehouses",
+     "t_uptown",
+     "t_delancey",
+     "t_little_italy",
+     "t_tenth_ave"
+    ]
+   },
+   {
+    "id": "t_bowery",
+    "name": "The Bowery",
+    "type": "speakeasy",
+    "owner": "o_rosen",
+    "pos": [
+     340,
+     320
+    ],
+    "adj": [
+     "t_delancey",
+     "t_mulberry",
+     "t_midtown"
+    ]
+   },
+   {
+    "id": "t_delancey",
+    "name": "Delancey Street",
+    "type": "casino",
+    "owner": "o_rosen",
+    "pos": [
+     440,
+     290
+    ],
+    "adj": [
+     "t_orchard",
+     "t_warehouses",
+     "t_midtown",
+     "t_bowery"
+    ]
+   },
+   {
+    "id": "t_orchard",
+    "name": "Orchard Street",
+    "type": "market",
+    "owner": "o_rosen",
+    "pos": [
+     540,
+     260
+    ],
+    "adj": [
+     "t_navy_yard",
+     "t_delancey"
+    ]
+   },
+   {
+    "id": "t_warehouses",
+    "name": "Warehouse District",
+    "type": "speakeasy",
+    "owner": "o_kowalski",
+    "pos": [
+     420,
+     140
+    ],
+    "adj": [
+     "t_greenpoint",
+     "t_uptown",
+     "t_midtown",
+     "t_delancey"
+    ]
+   },
+   {
+    "id": "t_greenpoint",
+    "name": "Greenpoint",
+    "type": "tenements",
+    "owner": "o_kowalski",
+    "pos": [
+     500,
+     70
+    ],
+    "adj": [
+     "t_navy_yard",
+     "t_uptown",
+     "t_warehouses"
+    ]
+   },
+   {
+    "id": "t_navy_yard",
+    "name": "Navy Yard",
+    "type": "docks",
+    "owner": "o_kowalski",
+    "pos": [
+     600,
+     150
+    ],
+    "adj": [
+     "t_orchard",
+     "t_greenpoint"
+    ]
+   },
+   {
+    "id": "t_uptown",
+    "name": "Uptown",
+    "type": "uptown",
+    "owner": "",
+    "pos": [
+     300,
+     40
+    ],
+    "adj": [
+     "t_hells",
+     "t_tenth_ave",
+     "t_midtown",
+     "t_warehouses",
+     "t_greenpoint"
+    ]
+   }
+  ],
+  "characters": [
+   {
+    "id": "vito",
+    "name": "Vito",
+    "gender": "man",
+    "house": "h_vitale",
+    "org": "o_vitale",
+    "age": 58,
+    "stats": {
+     "muscle": 6,
+     "cunning": 7,
+     "charm": 6,
+     "business": 5
+    },
+    "traits": [
+     "ruthless",
+     "family_man"
+    ],
+    "spouse": "maria",
+    "resources": {
+     "money": 300,
+     "respect": 40,
+     "dread": 15
+    }
+   },
+   {
+    "id": "maria",
+    "name": "Maria",
+    "gender": "woman",
+    "house": "h_vitale",
+    "org": "o_vitale",
+    "age": 52,
+    "stats": {
+     "muscle": 2,
+     "cunning": 6,
+     "charm": 7,
+     "business": 5
+    },
+    "traits": [
+     "generous"
+    ],
+    "spouse": "vito"
+   },
+   {
+    "id": "sal",
+    "name": "Sal",
+    "gender": "man",
+    "house": "h_vitale",
+    "org": "o_vitale",
+    "age": 30,
+    "stats": {
+     "muscle": 7,
+     "cunning": 4,
+     "charm": 4,
+     "business": 3
+    },
+    "traits": [
+     "hothead",
+     "brute"
+    ],
+    "father": "vito",
+    "mother": "maria",
+    "office": "underboss",
+    "resources": {
+     "respect": 15
+    }
+   },
+   {
+    "id": "connie",
+    "name": "Connie",
+    "gender": "woman",
+    "house": "h_vitale",
+    "org": "o_vitale",
+    "age": 24,
+    "stats": {
+     "muscle": 2,
+     "cunning": 6,
+     "charm": 7,
+     "business": 4
+    },
+    "traits": [
+     "trusting"
+    ],
+    "father": "vito",
+    "mother": "maria"
+   },
+   {
+    "id": "tommy",
+    "name": "Tommy",
+    "gender": "man",
+    "house": "h_vitale",
+    "org": "o_vitale",
+    "age": 14,
+    "stats": {
+     "muscle": 3,
+     "cunning": 6,
+     "charm": 4,
+     "business": 4
+    },
+    "traits": [
+     "sharp"
+    ],
+    "father": "vito",
+    "mother": "maria"
+   },
+   {
+    "id": "sean",
+    "name": "Sean",
+    "gender": "man",
+    "house": "h_ohara",
+    "org": "o_ohara",
+    "age": 49,
+    "stats": {
+     "muscle": 8,
+     "cunning": 4,
+     "charm": 6,
+     "business": 4
+    },
+    "traits": [
+     "hothead",
+     "drinker"
+    ],
+    "spouse": "bridget",
+    "resources": {
+     "money": 220,
+     "respect": 35,
+     "dread": 20
+    }
+   },
+   {
+    "id": "bridget",
+    "name": "Bridget",
+    "gender": "woman",
+    "house": "h_ohara",
+    "org": "o_ohara",
+    "age": 45,
+    "stats": {
+     "muscle": 3,
+     "cunning": 5,
+     "charm": 6,
+     "business": 5
+    },
+    "traits": [
+     "paranoid"
+    ],
+    "spouse": "sean"
+   },
+   {
+    "id": "liam",
+    "name": "Liam",
+    "gender": "man",
+    "house": "h_ohara",
+    "org": "o_ohara",
+    "age": 25,
+    "stats": {
+     "muscle": 7,
+     "cunning": 5,
+     "charm": 5,
+     "business": 3
+    },
+    "traits": [
+     "ambitious"
+    ],
+    "father": "sean",
+    "mother": "bridget",
+    "office": "underboss",
+    "resources": {
+     "respect": 12
+    }
+   },
+   {
+    "id": "nora",
+    "name": "Nora",
+    "gender": "woman",
+    "house": "h_ohara",
+    "org": "o_ohara",
+    "age": 19,
+    "stats": {
+     "muscle": 3,
+     "cunning": 5,
+     "charm": 8,
+     "business": 4
+    },
+    "traits": [
+     "silver_tongue"
+    ],
+    "father": "sean",
+    "mother": "bridget"
+   },
+   {
+    "id": "meyer",
+    "name": "Meyer",
+    "gender": "man",
+    "house": "h_rosen",
+    "org": "o_rosen",
+    "age": 54,
+    "stats": {
+     "muscle": 3,
+     "cunning": 9,
+     "charm": 6,
+     "business": 9
+    },
+    "traits": [
+     "cool_headed",
+     "bookkeeper"
+    ],
+    "spouse": "ruth",
+    "resources": {
+     "money": 350,
+     "respect": 35
+    }
+   },
+   {
+    "id": "ruth",
+    "name": "Ruth",
+    "gender": "woman",
+    "house": "h_rosen",
+    "org": "o_rosen",
+    "age": 50,
+    "stats": {
+     "muscle": 2,
+     "cunning": 7,
+     "charm": 6,
+     "business": 6
+    },
+    "traits": [
+     "merciful"
+    ],
+    "spouse": "meyer"
+   },
+   {
+    "id": "benny",
+    "name": "Benny",
+    "gender": "man",
+    "house": "h_rosen",
+    "org": "o_rosen",
+    "age": 27,
+    "stats": {
+     "muscle": 5,
+     "cunning": 6,
+     "charm": 5,
+     "business": 6
+    },
+    "traits": [
+     "greedy"
+    ],
+    "father": "meyer",
+    "mother": "ruth",
+    "office": "underboss",
+    "resources": {
+     "respect": 10
+    }
+   },
+   {
+    "id": "esther",
+    "name": "Esther",
+    "gender": "woman",
+    "house": "h_rosen",
+    "org": "o_rosen",
+    "age": 22,
+    "stats": {
+     "muscle": 2,
+     "cunning": 7,
+     "charm": 6,
+     "business": 7
+    },
+    "traits": [
+     "sharp"
+    ],
+    "father": "meyer",
+    "mother": "ruth"
+   },
+   {
+    "id": "stan",
+    "name": "Stan",
+    "gender": "man",
+    "house": "h_kowalski",
+    "org": "o_kowalski",
+    "age": 45,
+    "stats": {
+     "muscle": 7,
+     "cunning": 6,
+     "charm": 4,
+     "business": 5
+    },
+    "traits": [
+     "ambitious",
+     "paranoid"
+    ],
+    "spouse": "helen",
+    "resources": {
+     "money": 250,
+     "respect": 30,
+     "dread": 10
+    }
+   },
+   {
+    "id": "helen",
+    "name": "Helen",
+    "gender": "woman",
+    "house": "h_kowalski",
+    "org": "o_kowalski",
+    "age": 41,
+    "stats": {
+     "muscle": 3,
+     "cunning": 5,
+     "charm": 6,
+     "business": 6
+    },
+    "traits": [
+     "content"
+    ],
+    "spouse": "stan"
+   },
+   {
+    "id": "jerzy",
+    "name": "Jerzy",
+    "gender": "man",
+    "house": "h_kowalski",
+    "org": "o_kowalski",
+    "age": 20,
+    "stats": {
+     "muscle": 6,
+     "cunning": 5,
+     "charm": 4,
+     "business": 4
+    },
+    "traits": [
+     "brute"
+    ],
+    "father": "stan",
+    "mother": "helen",
+    "office": "underboss"
+   },
+   {
+    "id": "anna",
+    "name": "Anna",
+    "gender": "woman",
+    "house": "h_kowalski",
+    "org": "o_kowalski",
+    "age": 17,
+    "stats": {
+     "muscle": 2,
+     "cunning": 6,
+     "charm": 6,
+     "business": 5
+    },
+    "traits": [
+     "cool_headed"
+    ],
+    "father": "stan",
+    "mother": "helen"
+   }
+  ],
+  "generate": [
+   {
+    "template": "soldier",
+    "org": "o_vitale",
+    "count": 3
+   },
+   {
+    "template": "earner",
+    "org": "o_vitale",
+    "count": 1
+   },
+   {
+    "template": "soldier",
+    "org": "o_ohara",
+    "count": 3
+   },
+   {
+    "template": "earner",
+    "org": "o_ohara",
+    "count": 1
+   },
+   {
+    "template": "soldier",
+    "org": "o_rosen",
+    "count": 3
+   },
+   {
+    "template": "earner",
+    "org": "o_rosen",
+    "count": 1
+   },
+   {
+    "template": "soldier",
+    "org": "o_kowalski",
+    "count": 3
+   },
+   {
+    "template": "earner",
+    "org": "o_kowalski",
+    "count": 1
+   },
+   {
+    "template": "civilian",
+    "count": 6,
+    "house": "new"
+   }
+  ],
+  "secrets": [
+   {
+    "type": "debts",
+    "subject": "benny",
+    "known_by": []
+   },
+   {
+    "type": "affair",
+    "subject": "sean",
+    "known_by": [
+     "meyer"
+    ]
+   },
+   {
+    "type": "ordered_hit",
+    "subject": "vito",
+    "known_by": [
+     "stan"
+    ]
+   }
+  ]
+ }
+]
