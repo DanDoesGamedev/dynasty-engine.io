@@ -100,3 +100,17 @@
 - `export_presets.cfg` (Windows, Linux) includes `*.json`: Godot exports only resources by
   default and would ship a build with no game data. Export templates are not in the repo.
 - Transient `event_depth` is reset every turn as a safety net.
+
+## 2026-11-30 — binary saves; second review merged
+- **Save files are Godot binary Variant (`store_var`, `.sav`).** Even `full_precision` JSON
+  didn't round-trip: Godot's JSON parser reads long float strings back inexactly
+  (…757096 → …757025), so Underkings drifted after load. Binary is bit-exact and keeps
+  int/float types. Legacy JSON saves still load; `Game.export_json` writes a readable copy.
+- Merged `review/sonnet-2` (Underkings balance, Sonnet): rubber-banding against the one-Family
+  map monopoly seen in every seed, a lifeline for landless Families, heat/notoriety with teeth
+  (grand jury, surveillance, raids pinch members), Respect/Dread decay and sinks (pull strings,
+  tribute, banquet), less AI spam, more real rats. Data-only, as `_patch` files.
+- Engine fix from that review: a landless AI now considers every territory (it previously had
+  an empty candidate list and could never retake land).
+- Open design questions from the review (need Dan): elimination rule for landless Families;
+  should AI face arrests like the player; can the player verify intel; cap on Family size.

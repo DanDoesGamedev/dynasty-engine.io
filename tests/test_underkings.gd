@@ -42,7 +42,7 @@ func test_save_load_continue_is_deterministic() -> void:
 	a.new_game("underkings", "", 13)
 	a.autoplay(8)
 	var b = load("res://engine/game.gd").new()
-	check(b.load_dict(JSON.parse_string(JSON.stringify(a.save_dict(), "", true, true))), "load")
+	check(b.load_dict(bytes_to_var(var_to_bytes(a.save_dict()))), "load")
 	a.autoplay(6)
 	b.autoplay(6)
 	eq(JSON.stringify(b.save_dict(), "", true, true).md5_text(), JSON.stringify(a.save_dict(), "", true, true).md5_text(), "identical continuation")
@@ -74,3 +74,16 @@ func test_ai_marriage_offer_asks_player() -> void:
 	sean.ap = 3
 	var r: Dictionary = load("res://engine/systems/actions.gd").perform(w, sean, "sit_down", w.player())
 	eq(r.get("outcome", r.get("reason", "")), "asked", "sit-down asks the player")
+
+func test_save_file_load_continue_is_deterministic() -> void:
+	var a = load("res://engine/game.gd").new()
+	a.new_game("underkings", "", 21)
+	a.autoplay(10)
+	var path := "user://test_det.sav"
+	check(a.save_to(path), "saved")
+	var b = load("res://engine/game.gd").new()
+	check(b.load_from(path), "loaded")
+	a.autoplay(8)
+	b.autoplay(8)
+	eq(JSON.stringify(b.save_dict(), "", true, true).md5_text(), JSON.stringify(a.save_dict(), "", true, true).md5_text(), "file save -> load -> continue identical")
+	DirAccess.remove_absolute(path)

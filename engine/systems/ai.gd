@@ -103,6 +103,10 @@ static func act_once(world, c) -> bool:
 			elif kind == "territory":
 				var terrs: Array = Expr.pool(["adjacent", "actor"], Expr.make_ctx(world, c, null))
 				terrs.append_array(world.territories_of(c.org_id))
+				if terrs.is_empty():
+					# Landless: nothing is "adjacent", so consider every territory; the
+					# action's own `valid` decides what's reachable (review/sonnet-2 #1).
+					terrs = world.territories.values()
 				cands = sample(world, terrs, max_t)
 			# Target-independent gates once per action (after sampling, so RNG use is unchanged).
 			if not _gate(world, A, c, act):
