@@ -52,7 +52,11 @@ IMG:docs/img/underkings.png
 - **Log:** click any line to select the character it involves.
 - **Action buttons** show their cost. Hover for the success chance, whether the target will
   accept, and why a greyed-out action is unavailable.
-- **Events** pop up as a modal. You must choose before ending the turn.
+- **Events** pop up as a modal, with portraits of who's involved. You must choose before
+  ending the turn.
+
+IMG:docs/img/underkings_event.png|10
+
 - **Offices:** as leader, select one of your members to see **Appoint** buttons for council seats
   and territory jobs. AI factions fill their own offices.
 - **Death:** when your character dies, you continue as the heir if the theme's rule allows
@@ -83,9 +87,13 @@ rats. **Cool it with** a Consigliere, paying off a captain, cops on the payroll,
 Take the Turf next to yours; Buy a Drink / Envelope to keep your own people loyal (disloyal
 members can turn rat); Dig Dirt then Blackmail / Call In a Favour / Leak It; Order a Hit (multi-season,
 can be discovered); Plan a Heist on a rival boss; Arrange a Marriage to tie Families together;
-Call a Sit-down when a war is costing you.
+Call a Sit-down when a war is costing you. Spend Respect to **Pull Strings** (cools heat) or
+**Demand Tribute** from a weaker boss; throw a **Banquet** to keep your people loyal.
 
-**Secrets can be lies.** "Whisper He's a Rat" plants a false rumour that spreads like a real one.
+**Optional win:** hold 11 of the 14 turfs and you can retire as **Boss of Bosses**. Otherwise play on.
+AI families can offer you marriages and sit-downs; you accept or decline in a popup.
+
+**Secrets can be lies.** "Whisper 'Rat'" plants a false rumour that spreads like a real one.
 What you "know" about someone is only what you believe.
 
 ## 4. Crowns (medieval sample)
@@ -209,20 +217,43 @@ Save, press **Reload data** in game, and the button appears. Then run `validate.
 | v0.6.0 | Crowns medieval theme (agnosticism proof) | done |
 | v0.6.1 | independent review: 14 fixes (second model) | done |
 | v0.7.0 | Underkings depth, Intel panel, polish | done |
-| v0.8.0 | prune dead characters from hot paths, relations graph, portraits, content pass from playtest | next |
+| v0.8.0 | AI perf, portraits, dynasty tree, help, autosave, exact binary saves, export presets, tools; second review: Underkings balance | done |
+| v0.9.0 | resource decay field, auto-resolve single-option events, design decisions below | next |
 
-**Evidence at v0.7.0:** 65 headless tests (470 checks) green; Underkings, Crowns and the test theme
-each soaked 300 turns on several seeds with zero invariant violations or engine errors
-(Underkings ~110 ms/turn at 55–95 living characters).
+**Evidence at v0.8.0:** 88 headless tests (552 checks) green. Underkings, Crowns and the test theme
+soak 300 turns on several seeds with zero invariant violations or engine errors. Save -> load ->
+continue is bit-identical (binary saves). Underkings balance report (200 turns × 3 seeds, means
+of the four bosses; heat is per Family):
 
-**Known gaps:** balance is tuned from AI-vs-AI telemetry only (no human playtest yet); dead
-characters stay in memory (fine for a few hundred turns); on-death events run before succession;
-same-named characters still possible once a name pool is exhausted.
+| turn | alive | orgs | money | respect | dread | notoriety | heat |
+|---|---|---|---|---|---|---|---|
+| 50 | 66.0 | 4.0 | 136.5 | 13.1 | 54.2 | 21.0 | 11.4 |
+| 100 | 73.0 | 4.0 | 133.3 | 25.6 | 56.7 | 20.8 | 17.6 |
+| 150 | 72.0 | 4.0 | 158.5 | 29.3 | 60.0 | 21.0 | 15.2 |
+| 200 | 64.7 | 4.0 | 106.9 | 24.8 | 50.3 | 27.1 | 17.4 |
+
+All four Families survive every seed; turf changes hands ~66 times per game.
+
+**Open design questions (need a decision, not tuning):**
+- **Elimination:** a Family with no turf stays alive and gets a "foothold" lifeline. Should
+  landless Families be dissolved after N seasons instead?
+- **Law pressure symmetry:** AI bosses mostly dodge arrests (surveillance, lawyers, hiding).
+  Should the AI face arrests and task forces as often as the player does?
+- **Intel you can't verify:** you can't tell a true secret from a planted rumour. Add
+  counter-intelligence, or is being fooled the point?
+- **Family size:** births and marriages grow Families to 30–39 members; recruiting is capped
+  at 14. Should "made men" be a limited roster?
+
+**Known gaps:** balance is tuned from AI-vs-AI telemetry (no human playtest yet); dead
+characters stay in memory (fine for a few hundred turns); same-named characters are possible
+once a name pool runs out.
 
 ## 8. Troubleshooting
 - **Menu shows a theme with "Data errors":** run `validate.gd` on it; each line names the file and entry.
 - **A test fails with "engine error":** something called `push_error` or a script errored; the
   file and line follow.
+- **Saves** live in Godot's user folder (`user://saves/<theme>.sav`, binary; `<theme>_auto.sav` is
+  the per-turn autosave).
 - **Tags missing on GitHub:** fetch them from the delivered `.bundle` file:
   `git fetch dynasty-engine.bundle "refs/tags/*:refs/tags/*"` then `git push origin --tags`.
 - **Nothing renders on a headless server:** use `xvfb-run` and `--rendering-driver opengl3`.
