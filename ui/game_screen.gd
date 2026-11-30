@@ -16,6 +16,7 @@ var game
 var selected_char := ""
 var selected_terr := ""
 var people_filter := "org"
+var people_query := ""
 var spectate := false
 var help_open := false
 var _spectate_accum := 0.0
@@ -492,6 +493,13 @@ func _build_people() -> void:
 		b.button_pressed = people_filter == f[0]
 		bar.add_child(b)
 	people_box.add_child(bar)
+	var search := LineEdit.new()
+	search.placeholder_text = term("search")
+	search.text = people_query
+	search.clear_button_enabled = true
+	search.text_submitted.connect(func(q): people_query = q; refresh())
+	search.text_changed.connect(func(q): if q == "": people_query = ""; refresh())
+	people_box.add_child(search)
 	var list: Array = []
 	match people_filter:
 		"org":
@@ -506,8 +514,11 @@ func _build_people() -> void:
 			list = Expr.pool(["org_leaders"], Expr.make_ctx(w))
 		_:
 			list = w.alive_chars()
+	var q := people_query.to_lower()
 	for c in list:
 		if c == p:
+			continue
+		if q != "" and c.full_name(w).to_lower().find(q) < 0:
 			continue
 		var op := ""
 		if p != null:
