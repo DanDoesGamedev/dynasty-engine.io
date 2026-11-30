@@ -34,16 +34,22 @@ IMG:docs/img/menu.png|10
 
 IMG:docs/img/underkings.png
 
-- **Top bar:** date, your resources, remaining action points (AP), then **End Turn** (Space),
-  **Spectate** (the AI plays you), **Save / Load** (one slot per theme), **Reload data**
-  (re-reads every JSON file without restarting), **Menu**.
-- **Left:** your character sheet, family links (click to select), your faction, its offices,
-  and any schemes you run or that have been discovered against you.
+- **Top bar:** date, your resources (hover for what they mean), remaining action points, then
+  **End Turn** (Space; also autosaves), **Spectate** (the AI plays you), **Save / Load**,
+  **Help** (the theme's own how-to-play text), **Reload data** (re-reads every JSON file
+  without restarting), **Menu**. The menu's **Continue** loads the newest save or autosave.
+- **Left:** your portrait and sheet, family links (click to select), your faction and its
+  offices, **Intel** (secrets you believe, leverage you hold, leverage over you), and schemes.
+  Portraits are generated from data: house colour, trait dots, greying with age, a gold ring
+  for leaders.
 - **Centre:** the map. Circles are territories coloured by owner; a white ring marks yours.
   Click one to see it and its actions. The log sits underneath.
 - **Right:** **Selected** (the character/territory you clicked, their opinion of you with a
   hover breakdown, secrets you know, and every action you can take on them), **People**
-  (filters: your faction / family / leaders / everyone), **Factions**.
+  (filters: your faction / family / leaders / everyone, plus name search), **Factions**, and
+  **Dynasty** (your house as a family tree, the dead marked †). The Selected view also lists
+  that character's **Feelings**: their closest friends and worst enemies.
+- **Log:** click any line to select the character it involves.
 - **Action buttons** show their cost. Hover for the success chance, whether the target will
   accept, and why a greyed-out action is unavailable.
 - **Events** pop up as a modal. You must choose before ending the turn.
