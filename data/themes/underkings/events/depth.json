@@ -1,0 +1,477 @@
+[
+ {
+  "id": "payroll_upkeep",
+  "title": "Payroll",
+  "trigger": "on_turn",
+  "scope": "org_leaders",
+  "condition": [
+   ">",
+   [
+    "var",
+    "org",
+    "cops",
+    0
+   ],
+   0
+  ],
+  "chance": 100,
+  "immediate": [
+   [
+    "add_res",
+    "actor",
+    "money",
+    [
+     "-",
+     [
+      "*",
+      15,
+      [
+       "var",
+       "org",
+       "cops",
+       0
+      ]
+     ]
+    ]
+   ],
+   [
+    "add_res",
+    "actor.org",
+    "heat",
+    [
+     "-",
+     [
+      "*",
+      3,
+      [
+       "var",
+       "org",
+       "cops",
+       0
+      ]
+     ]
+    ]
+   ],
+   [
+    "if",
+    [
+     "<",
+     [
+      "res",
+      "actor",
+      "money"
+     ],
+     1
+    ],
+    [
+     [
+      "set_var",
+      "org",
+      "cops",
+      0
+     ],
+     [
+      "notify",
+      "The cops on your payroll walked when the money stopped."
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "dock_strike",
+  "title": "Strike at the Docks",
+  "trigger": "on_turn",
+  "scope": "org_leaders",
+  "chance": 6,
+  "cooldown": 10,
+  "territory": {
+   "pool": [
+    "owned",
+    "actor"
+   ],
+   "filter": [
+    "ttype",
+    "it",
+    "docks"
+   ]
+  },
+  "text": "The longshoremen at {territory.name} have walked out. Nothing moves.",
+  "options": [
+   {
+    "text": "Pay the union off ($80)",
+    "condition": [
+     ">=",
+     [
+      "res",
+      "actor",
+      "money"
+     ],
+     80
+    ],
+    "effects": [
+     [
+      "add_res",
+      "actor",
+      "money",
+      -80
+     ],
+     [
+      "add_res",
+      "actor",
+      "respect",
+      2
+     ]
+    ],
+    "ai_weight": 2
+   },
+   {
+    "text": "Break the strike (Muscle)",
+    "effects": [
+     [
+      "add_res",
+      "actor",
+      "dread",
+      6
+     ],
+     [
+      "add_res",
+      "actor",
+      "notoriety",
+      8
+     ],
+     [
+      "add_res",
+      "actor.org",
+      "heat",
+      6
+     ]
+    ],
+    "ai_weight": [
+     "if",
+     [
+      "has_trait",
+      "actor",
+      "ruthless"
+     ],
+     3,
+     1
+    ]
+   },
+   {
+    "text": "Wait them out",
+    "effects": [
+     [
+      "add_res",
+      "actor",
+      "money",
+      -30
+     ],
+     [
+      "add_res",
+      "actor",
+      "respect",
+      -3
+     ]
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "kid_wants_in",
+  "title": "A Kid From the Neighbourhood",
+  "trigger": "on_turn",
+  "scope": "player",
+  "chance": 4,
+  "cooldown": 12,
+  "target": {
+   "pool": [
+    "unaffiliated"
+   ],
+   "filter": [
+    "is_adult",
+    "it"
+   ]
+  },
+  "text": "{target.name} has been hanging round your social club, asking for work.",
+  "options": [
+   {
+    "text": "Give the kid a chance",
+    "effects": [
+     [
+      "join_org",
+      "target",
+      "actor"
+     ],
+     [
+      "add_opinion",
+      "target",
+      "actor",
+      25,
+      40,
+      "Gave me a chance"
+     ]
+    ]
+   },
+   {
+    "text": "Send them home",
+    "effects": [
+     [
+      "add_opinion",
+      "target",
+      "actor",
+      -5,
+      16,
+      "Turned me away"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "widow_plea",
+  "title": "A Widow's Plea",
+  "trigger": "on_turn",
+  "scope": "org_leaders",
+  "chance": 3,
+  "cooldown": 16,
+  "text": "A widow from your turf begs for help: her landlord is throwing her out.",
+  "condition": [
+   ">=",
+   [
+    "territories",
+    "actor"
+   ],
+   2
+  ],
+  "options": [
+   {
+    "text": "Pay her rent",
+    "condition": [
+     ">=",
+     [
+      "res",
+      "actor",
+      "money"
+     ],
+     25
+    ],
+    "effects": [
+     [
+      "add_res",
+      "actor",
+      "money",
+      -25
+     ],
+     [
+      "add_res",
+      "actor",
+      "respect",
+      5
+     ]
+    ],
+    "ai_weight": [
+     "if",
+     [
+      "has_trait",
+      "actor",
+      "generous"
+     ],
+     3,
+     1
+    ]
+   },
+   {
+    "text": "Have a word with the landlord",
+    "effects": [
+     [
+      "add_res",
+      "actor",
+      "respect",
+      3
+     ],
+     [
+      "add_res",
+      "actor",
+      "dread",
+      3
+     ],
+     [
+      "add_res",
+      "actor",
+      "notoriety",
+      2
+     ]
+    ],
+    "ai_weight": [
+     "if",
+     [
+      "has_trait",
+      "actor",
+      "ruthless"
+     ],
+     2,
+     1
+    ]
+   },
+   {
+    "text": "Not my problem",
+    "effects": [
+     [
+      "add_res",
+      "actor",
+      "respect",
+      -4
+     ]
+    ],
+    "ai_weight": [
+     "if",
+     [
+      "has_trait",
+      "actor",
+      "greedy"
+     ],
+     3,
+     0.5
+    ]
+   }
+  ]
+ },
+ {
+  "id": "feast_day",
+  "title": "Feast of San Gennaro",
+  "trigger": "on_turn",
+  "scope": "org_leaders",
+  "chance": 100,
+  "cooldown": 4,
+  "condition": [
+   "==",
+   [
+    "-",
+    [
+     "turn"
+    ],
+    [
+     "*",
+     4,
+     [
+      "floor",
+      [
+       "/",
+       [
+        "turn"
+       ],
+       4
+      ]
+     ]
+    ]
+   ],
+   2
+  ],
+  "text": "The street festival fills your turf. Everyone expects the Boss to be seen.",
+  "options": [
+   {
+    "text": "Sponsor the festival ($60)",
+    "condition": [
+     ">=",
+     [
+      "res",
+      "actor",
+      "money"
+     ],
+     60
+    ],
+    "effects": [
+     [
+      "add_res",
+      "actor",
+      "money",
+      -60
+     ],
+     [
+      "add_res",
+      "actor",
+      "respect",
+      8
+     ]
+    ],
+    "ai_weight": 2
+   },
+   {
+    "text": "Make an appearance",
+    "effects": [
+     [
+      "add_res",
+      "actor",
+      "respect",
+      2
+     ]
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "heir_question",
+  "title": "Who Comes Next?",
+  "trigger": "on_turn",
+  "scope": "player",
+  "chance": 3,
+  "cooldown": 20,
+  "condition": [
+   ">=",
+   [
+    "age",
+    "actor"
+   ],
+   55
+  ],
+  "text": "Your capos want to know who takes the chair when you're gone.",
+  "options": [
+   {
+    "text": "Name the strongest",
+    "effects": [
+     [
+      "set_var",
+      "org",
+      "succession_note",
+      1
+     ],
+     [
+      "add_res",
+      "actor",
+      "respect",
+      2
+     ]
+    ]
+   },
+   {
+    "text": "Blood decides",
+    "effects": [
+     [
+      "for_each",
+      [
+       "children",
+       "actor"
+      ],
+      [
+       "is_adult",
+       "it"
+      ],
+      [
+       [
+        "add_opinion",
+        "it",
+        "actor",
+        15,
+        40,
+        "Named heir"
+       ]
+      ]
+     ]
+    ]
+   }
+  ]
+ }
+]
