@@ -108,9 +108,16 @@ func _ready() -> void:
 	toast.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	add_child(toast)
 	if game != null:
+		_take_control()
 		map_view.set_world(game.world)
 		selected_char = game.world.player_id
 	refresh()
+
+## A save made while spectating carries autoplay=true; the player must always get
+## their character back when a game is opened or loaded.
+func _take_control() -> void:
+	spectate = false
+	game.world.autoplay = false
 
 func _process(delta: float) -> void:
 	if not spectate or game == null or game.world.game_over:
@@ -561,6 +568,7 @@ func _on_save() -> void:
 
 func _on_load() -> void:
 	if game.load_from(save_path()):
+		_take_control()
 		_log_shown = 0
 		log_view.clear()
 		flash("Loaded")

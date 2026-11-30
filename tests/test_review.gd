@@ -156,6 +156,20 @@ func test_core_tunables_cover_every_engine_lookup() -> void:
 
 # -------------------------------------------------------------------------- UI
 
+func test_ui_load_after_spectate_save_does_not_stay_in_autoplay() -> void:
+	var g = mini_game(4)
+	var gs = load("res://ui/game_screen.gd").new()
+	gs.game = g
+	tree.root.add_child(gs)
+	gs._on_spectate()
+	g.autoplay(1)          # what the spectate timer does
+	gs._on_save()
+	gs._on_load()
+	check(not gs.game.world.autoplay, "loaded game is not silently auto-played")
+	check(not gs.spectate, "spectate toggle reset")
+	DirAccess.remove_absolute(gs.save_path())
+	gs.queue_free()
+
 func test_ui_family_filter_ignores_houseless_players() -> void:
 	var g = mini_game(4)
 	var w = g.world
