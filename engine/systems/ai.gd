@@ -50,6 +50,16 @@ static func neighbourhood(world, c) -> Array:
 		add.call(world.pick(all))
 	return out
 
+## Same neighbourhood without the random extras (no RNG use; safe for the UI).
+static func neighbourhood_plain(world, c) -> Array:
+	var seen := {}
+	var out: Array = []
+	for x in world.members(c.org_id) + world.relatives(c) + Expr.pool(["rival_leaders", "actor"], Expr.make_ctx(world, c, null)):
+		if x != null and x.alive and x != c and not seen.has(x.id):
+			seen[x.id] = true
+			out.append(x)
+	return out
+
 static func sample(world, arr: Array, n: int) -> Array:
 	if arr.size() <= n:
 		return arr
