@@ -44,15 +44,20 @@ Key observation: CK3's own modding layer already separates *triggers* (condition
 - `Game` facade: `new_game`, `perform`, `end_turn`, `choose_event`, `save`, `load`.
 
 ## Versions (branch → merge → tag)
-| Tag | Scope | Gate |
-|---|---|---|
-| v0.1.0 | scaffold, test runner, DataDB, Validator, Expr, Text, factory basics | data + expr tests |
-| v0.2.0 | simulation core: world model, WorldFactory, opinion, offices, actions, lifecycle, succession, events, schemes, knowledge, AI, turn loop, save/load | world/turn tests; save→load→continue deterministic |
-| v0.3.0 | system depth tests (events, offices, AI, schemes, secrets, hooks) + soak tool + validate tool + agnostic guard | 300-turn soak clean |
-| v0.4.0 | playable UI (menu, map, panels, actions, events, log, save/load) | UI smoke + screenshot |
-| v0.5.0 | Underkings theme | validates, soak clean, playable |
-| v0.6.0 | second theme (medieval) proving agnosticism; stress/laws as pure data | both themes soak clean |
-| v0.7.0 | nice-to-haves: hot reload in UI, relations view, polish, balance pass | full suite |
+| Tag | Scope | Gate | Status |
+|---|---|---|---|
+| v0.1.0 | scaffold, test runner, DataDB, Validator, Expr, Text, factory basics | data + expr tests | ✅ done |
+| v0.2.0 | simulation core: world model, WorldFactory, opinion, offices, actions, lifecycle, succession, events, schemes, knowledge, AI, turn loop, save/load | world/turn tests; save→load→continue deterministic | ✅ done |
+| v0.3.0 | system depth tests + soak/validate tools + invariants + agnostic guard | 300-turn soak clean | ✅ done |
+| v0.4.0 | playable UI (menu, map, panels, actions, events, log, save/load) | UI smoke tests + screenshot | ✅ done |
+| v0.5.0 | Underkings theme (lean, playable) | validates, soak clean, screenshot | ⏳ in progress (`feat/v0.5-underkings`) |
+| v0.5.1 | independent review fixes (Sonnet reviewer, branch `review/fable-1`) | suite green after merge | ⏳ reviewer running |
+| v0.6.0 | Underkings depth + small medieval theme proving agnosticism; stress/laws as pure data | both themes soak clean | ☐ |
+| v0.7.0 | nice-to-haves: relations view, balance pass, polish | full suite | ☐ |
+
+**Resume rule:** the first row not marked ✅ is the next job. Unfinished work lives on its
+`feat/*` branch; `main` only ever holds finished, green stages. Tags may be missing on the
+remote (the session proxy refused tag pushes) — recreate from the `Merge feat/...` commits.
 
 Later candidates: character portraits (procedural), relations UI graph, mod browser,
 balance telemetry dashboard, Underkings content depth (jobs/heists as event chains).
