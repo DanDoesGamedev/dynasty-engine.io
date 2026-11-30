@@ -3,6 +3,6 @@
  "fertility_pct": 6, "max_children": 5,
  "opinion_same_org": 10, "opinion_mod_default_turns": 16,
  "hook_default_turns": 48, "scheme_default_max_turns": 16,
- "heat_task_force": 60, "heat_raid": 40, "notoriety_arrest": 80,
+ "heat_task_force": 60, "heat_raid": 40, "notoriety_arrest": 70,
  "respect_opinion_div": 5, "dread_opinion_div": 8,
  "ai_max_actions": 2, "ai_max_targets": 6}

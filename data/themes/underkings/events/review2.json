@@ -1,0 +1,614 @@
+[
+ {
+  "id": "city_forgets",
+  "title": "The City Forgets",
+  "trigger": "on_turn",
+  "scope": "org_leaders",
+  "chance": 100,
+  "immediate": [
+   [
+    "add_res",
+    "actor.org",
+    "heat",
+    -1
+   ],
+   [
+    "add_res",
+    "actor",
+    "respect",
+    [
+     "-",
+     [
+      "/",
+      [
+       "res",
+       "actor",
+       "respect"
+      ],
+      60
+     ]
+    ]
+   ],
+   [
+    "add_res",
+    "actor",
+    "dread",
+    [
+     "-",
+     [
+      "/",
+      [
+       "res",
+       "actor",
+       "dread"
+      ],
+      30
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "raid",
+  "_patch": true,
+  "chance": 25,
+  "text": "Cops kicked in the doors of a {actor.org.name} joint last night. They took the till and a few bodies.",
+  "immediate": [
+   [
+    "add_res",
+    "actor",
+    "money",
+    [
+     "-",
+     [
+      "/",
+      [
+       "res",
+       "actor",
+       "money"
+      ],
+      4
+     ]
+    ]
+   ],
+   [
+    "add_res",
+    "actor.org",
+    "heat",
+    -8
+   ],
+   [
+    "pick",
+    "taken",
+    [
+     "org_members",
+     "actor"
+    ],
+    [
+     "and",
+     [
+      "not",
+      [
+       "is",
+       "it",
+       "actor"
+      ]
+     ],
+     [
+      "not",
+      [
+       "has_flag",
+       "it",
+       "inside"
+      ]
+     ]
+    ]
+   ],
+   [
+    "if",
+    [
+     "exists",
+     "scope:taken"
+    ],
+    [
+     [
+      "set_flag",
+      "scope:taken",
+      "inside",
+      6
+     ],
+     [
+      "log",
+      "{scope:taken.name} was pinched in the raid and is out of action for a year and a half."
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "task_force",
+  "_patch": true,
+  "chance": 40
+ },
+ {
+  "id": "arrest",
+  "_patch": true,
+  "chance": 20
+ },
+ {
+  "id": "grand_jury",
+  "title": "Grand Jury",
+  "trigger": "on_turn",
+  "scope": "org_leaders",
+  "kind": "law",
+  "condition": [
+   ">=",
+   [
+    "res",
+    "actor",
+    "heat"
+   ],
+   85
+  ],
+  "chance": 35,
+  "cooldown": 10,
+  "territory": {
+   "pool": [
+    "owned",
+    "actor"
+   ],
+   "filter": [
+    "true"
+   ]
+  },
+  "text": "A grand jury hands down indictments and the city moves to padlock {territory.name} as a nuisance property. The {actor.org.name} has become too loud to ignore.",
+  "options": [
+   {
+    "text": "Bury it with lawyers and cash ($250)",
+    "condition": [
+     ">=",
+     [
+      "res",
+      "actor",
+      "money"
+     ],
+     250
+    ],
+    "effects": [
+     [
+      "add_res",
+      "actor",
+      "money",
+      -250
+     ],
+     [
+      "add_res",
+      "actor.org",
+      "heat",
+      -30
+     ]
+    ],
+    "ai_weight": 4
+   },
+   {
+    "text": "Let them have the turf",
+    "effects": [
+     [
+      "transfer_territory",
+      "territory",
+      "scope:nobody"
+     ],
+     [
+      "add_res",
+      "actor.org",
+      "heat",
+      -35
+     ],
+     [
+      "add_res",
+      "actor",
+      "respect",
+      -6
+     ],
+     [
+      "log",
+      "City Hall padlocked {territory.name}."
+     ]
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "overextended",
+  "title": "Spread Too Thin",
+  "trigger": "on_turn",
+  "scope": "org_leaders",
+  "condition": [
+   ">=",
+   [
+    "territories",
+    "actor"
+   ],
+   8
+  ],
+  "chance": 14,
+  "cooldown": 4,
+  "target": {
+   "pool": [
+    "rival_leaders",
+    "actor"
+   ],
+   "filter": [
+    "<=",
+    [
+     "territories",
+     "it"
+    ],
+    2
+   ]
+  },
+  "territory": {
+   "pool": [
+    "owned",
+    "actor"
+   ],
+   "filter": [
+    "true"
+   ]
+  },
+  "text": "{actor.name}'s collectors can't be everywhere. Shopkeepers on {territory.name} stop paying, and {target.name}'s people are happy to take their envelopes.",
+  "immediate": [
+   [
+    "transfer_territory",
+    "territory",
+    "target"
+   ],
+   [
+    "add_res",
+    "actor",
+    "respect",
+    -3
+   ],
+   [
+    "add_res",
+    "target",
+    "respect",
+    3
+   ]
+  ]
+ },
+ {
+  "id": "foothold",
+  "title": "The Street Calls You Back",
+  "trigger": "on_turn",
+  "scope": "org_leaders",
+  "condition": [
+   "==",
+   [
+    "territories",
+    "actor"
+   ],
+   0
+  ],
+  "chance": 20,
+  "cooldown": 6,
+  "territory": {
+   "pool": [
+    "territories"
+   ],
+   "filter": [
+    "not",
+    [
+     "owns",
+     "actor",
+     "it"
+    ]
+   ],
+   "score": [
+    "territories",
+    "it.owner"
+   ]
+  },
+  "text": "The shopkeepers on {territory.name} are sick of paying the biggest outfit in the city. A delegation finds {actor.name} and offers the turf back, along with a little cash to get started.",
+  "immediate": [
+   [
+    "transfer_territory",
+    "territory",
+    "actor"
+   ],
+   [
+    "add_res",
+    "actor",
+    "money",
+    60
+   ],
+   [
+    "add_res",
+    "actor",
+    "respect",
+    5
+   ]
+  ]
+ },
+ {
+  "id": "wall_of_silence",
+  "title": "Wall of Silence",
+  "trigger": "on_turn",
+  "scope": "org_leaders",
+  "kind": "law",
+  "condition": [
+   "and",
+   [
+    ">=",
+    [
+     "res",
+     "actor",
+     "dread"
+    ],
+    70
+   ],
+   [
+    ">=",
+    [
+     "res",
+     "actor.org",
+     "heat"
+    ],
+    30
+   ]
+  ],
+  "chance": 15,
+  "cooldown": 8,
+  "text": "Every witness the DA calls has suddenly forgotten what they saw. Nobody wants to cross {actor.name}.",
+  "immediate": [
+   [
+    "add_res",
+    "actor.org",
+    "heat",
+    -12
+   ],
+   [
+    "add_res",
+    "actor",
+    "notoriety",
+    3
+   ]
+  ]
+ },
+ {
+  "id": "good_name",
+  "title": "A Good Name",
+  "trigger": "on_turn",
+  "scope": "org_leaders",
+  "kind": "law",
+  "condition": [
+   "and",
+   [
+    ">=",
+    [
+     "res",
+     "actor",
+     "respect"
+    ],
+    80
+   ],
+   [
+    ">=",
+    [
+     "res",
+     "actor",
+     "notoriety"
+    ],
+    35
+   ]
+  ],
+  "chance": 15,
+  "cooldown": 8,
+  "text": "A judge {actor.name} once did a favour for lets it be known that the file on {actor.him} is going to get lost.",
+  "immediate": [
+   [
+    "add_res",
+    "actor",
+    "notoriety",
+    -15
+   ],
+   [
+    "add_res",
+    "actor",
+    "respect",
+    -4
+   ]
+  ]
+ },
+ {
+  "id": "surveillance",
+  "title": "Detectives Asking Questions",
+  "trigger": "on_turn",
+  "scope": "characters",
+  "kind": "law",
+  "condition": [
+   "and",
+   [
+    "is_adult",
+    "actor"
+   ],
+   [
+    "has_org",
+    "actor"
+   ],
+   [
+    ">=",
+    [
+     "res",
+     "actor",
+     "notoriety"
+    ],
+    50
+   ],
+   [
+    "not",
+    [
+     "has_flag",
+     "actor",
+     "hiding"
+    ]
+   ],
+   [
+    "not",
+    [
+     "has_flag",
+     "actor",
+     "inside"
+    ]
+   ]
+  ],
+  "chance": 30,
+  "cooldown": 6,
+  "max_per_turn": 2,
+  "text": "Plain-clothes men have been outside {actor.name}'s door for a week. A pinch is coming if this goes on.",
+  "options": [
+   {
+    "text": "Go to the mattresses for a year",
+    "effects": [
+     [
+      "set_flag",
+      "actor",
+      "hiding",
+      4
+     ],
+     [
+      "add_res",
+      "actor",
+      "notoriety",
+      -25
+     ]
+    ],
+    "ai_weight": [
+     "if",
+     [
+      "has_trait",
+      "actor",
+      "hothead"
+     ],
+     0.5,
+     2
+    ]
+   },
+   {
+    "text": "Have a lawyer bury the file ($80)",
+    "condition": [
+     ">=",
+     [
+      "res",
+      "actor",
+      "money"
+     ],
+     80
+    ],
+    "effects": [
+     [
+      "add_res",
+      "actor",
+      "money",
+      -80
+     ],
+     [
+      "add_res",
+      "actor",
+      "notoriety",
+      -18
+     ]
+    ],
+    "ai_weight": 3
+   },
+   {
+    "text": "Carry on as normal",
+    "effects": [
+     [
+      "add_res",
+      "actor",
+      "notoriety",
+      6
+     ]
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "feast_day",
+  "_patch": true,
+  "title": "Street Festival",
+  "chance": 35,
+  "cooldown": 12,
+  "text": "The saint's day festival fills your turf. Everyone expects the Boss to be seen."
+ },
+ {
+  "id": "rival_insult",
+  "_patch": true,
+  "text": "{target.name} has been running {target.his} mouth about you in every bar on the west side."
+ },
+ {
+  "id": "turns_rat",
+  "_patch": true,
+  "chance": 5,
+  "condition": [
+   "and",
+   [
+    "has_org",
+    "actor"
+   ],
+   [
+    "not",
+    [
+     "is_leader",
+     "actor"
+    ]
+   ],
+   [
+    "not",
+    [
+     "is_player",
+     "actor"
+    ]
+   ],
+   [
+    "<",
+    [
+     "opinion",
+     "actor",
+     "actor.leader"
+    ],
+    -15
+   ],
+   [
+    "<",
+    [
+     "opinion",
+     "actor",
+     "actor.leader"
+    ],
+    -20
+   ]
+  ]
+ },
+ {
+  "id": "rat_tips_off",
+  "_patch": true,
+  "chance": 12,
+  "immediate": [
+   [
+    "add_res",
+    "actor.org",
+    "heat",
+    5
+   ]
+  ]
+ },
+ {
+  "id": "suspect_rat",
+  "_patch": true,
+  "chance": 35
+ }
+]

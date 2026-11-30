@@ -1,0 +1,113 @@
+[
+ {
+  "id": "docks",
+  "_patch": true,
+  "per_turn": [
+   [
+    "add_res",
+    "territory.leader",
+    "money",
+    14
+   ],
+   [
+    "add_res",
+    "territory.owner",
+    "heat",
+    [
+     "+",
+     2,
+     [
+      "*",
+      0.12,
+      [
+       "max",
+       0,
+       [
+        "-",
+        [
+         "territories",
+         "territory.owner"
+        ],
+        4
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "speakeasy",
+  "_patch": true,
+  "per_turn": [
+   [
+    "add_res",
+    "territory.leader",
+    "money",
+    16
+   ],
+   [
+    "add_res",
+    "territory.owner",
+    "heat",
+    [
+     "+",
+     3,
+     [
+      "*",
+      0.12,
+      [
+       "max",
+       0,
+       [
+        "-",
+        [
+         "territories",
+         "territory.owner"
+        ],
+        4
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "casino",
+  "_patch": true,
+  "per_turn": [
+   [
+    "add_res",
+    "territory.leader",
+    "money",
+    12
+   ],
+   [
+    "add_res",
+    "territory.owner",
+    "heat",
+    [
+     "+",
+     1,
+     [
+      "*",
+      0.12,
+      [
+       "max",
+       0,
+       [
+        "-",
+        [
+         "territories",
+         "territory.owner"
+        ],
+        4
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ }
+]
