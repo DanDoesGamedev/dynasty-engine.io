@@ -42,10 +42,10 @@ func test_save_load_roundtrip() -> void:
 	var g = mini_game(42)
 	g.autoplay(20)
 	var d1: Dictionary = g.save_dict()
-	var json1 := JSON.stringify(d1)
+	var json1 := JSON.stringify(d1, "", true, true)
 	var g2 = load("res://engine/game.gd").new()
 	check(g2.load_dict(JSON.parse_string(json1)), "load ok")
-	var json2 := JSON.stringify(g2.save_dict())
+	var json2 := JSON.stringify(g2.save_dict(), "", true, true)
 	eq(json2, json1, "save -> load -> save is identical")
 	# Determinism after load: both continue identically.
 	g.autoplay(10)
@@ -67,3 +67,13 @@ func test_same_seed_same_game() -> void:
 	a.autoplay(30)
 	b.autoplay(30)
 	eq(JSON.stringify(a.save_dict()), JSON.stringify(b.save_dict()), "seeded runs match")
+
+func test_save_file_preserves_full_float_precision() -> void:
+	var g = mini_game(3)
+	g.world.player().resources["coin"] = 42.83333333333334
+	var path := "user://test_precision.json"
+	g.save_to(path)
+	var g2 = load("res://engine/game.gd").new()
+	g2.load_from(path)
+	check(g2.world.player().resources["coin"] == 42.83333333333334, "float survives save file bit-exact: %s" % str(g2.world.player().resources["coin"]))
+	DirAccess.remove_absolute(path)

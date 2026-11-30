@@ -103,7 +103,7 @@ func save_to(path: String) -> bool:
 	if f == null:
 		errors = ["cannot write %s" % path]
 		return false
-	f.store_string(JSON.stringify(save_dict(), "\t"))
+	f.store_string(JSON.stringify(save_dict(), "\t", true, true))
 	return true
 
 func load_from(path: String) -> bool:

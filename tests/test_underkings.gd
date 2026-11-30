@@ -36,3 +36,13 @@ func test_player_follows_org() -> void:
 	load("res://engine/systems/lifecycle.gd").kill(w, w.get_char("vito"), "test")
 	check(not w.game_over, "continues")
 	eq(w.player_id, "sal", "eldest adult child takes the chair")
+
+func test_save_load_continue_is_deterministic() -> void:
+	var a = load("res://engine/game.gd").new()
+	a.new_game("underkings", "", 13)
+	a.autoplay(8)
+	var b = load("res://engine/game.gd").new()
+	check(b.load_dict(JSON.parse_string(JSON.stringify(a.save_dict(), "", true, true))), "load")
+	a.autoplay(6)
+	b.autoplay(6)
+	eq(JSON.stringify(b.save_dict(), "", true, true).md5_text(), JSON.stringify(a.save_dict(), "", true, true).md5_text(), "identical continuation")
