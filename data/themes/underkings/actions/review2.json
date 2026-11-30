@@ -1,0 +1,697 @@
+[
+ {
+  "id": "befriend",
+  "_patch": true,
+  "ai_weight": [
+   "if",
+   [
+    "<",
+    [
+     "opinion",
+     "target",
+     "actor"
+    ],
+    20
+   ],
+   [
+    "if",
+    [
+     "same_org",
+     "actor",
+     "target"
+    ],
+    2,
+    [
+     "if",
+     [
+      "is_leader",
+      "target"
+     ],
+     0.6,
+     0
+    ]
+   ],
+   0
+  ]
+ },
+ {
+  "id": "intimidate",
+  "_patch": true,
+  "ai_weight": [
+   "if",
+   [
+    "or",
+    [
+     "is_leader",
+     "target"
+    ],
+    [
+     ">=",
+     [
+      "res",
+      "actor",
+      "dread"
+     ],
+     100
+    ]
+   ],
+   0,
+   0.6
+  ]
+ },
+ {
+  "id": "take_turf",
+  "_patch": true,
+  "desc": "Move in on a neighbouring turf (a Family with no turf left can strike anywhere). Loud: Family heat rises either way. The bigger you are, the harder it gets; a Family on its knees gets help from the street.",
+  "valid": [
+   "and",
+   [
+    "not",
+    [
+     "owns",
+     "actor",
+     "territory"
+    ]
+   ],
+   [
+    "or",
+    [
+     "adjacent_to_owned",
+     "territory",
+     "actor"
+    ],
+    [
+     "==",
+     [
+      "territories",
+      "actor"
+     ],
+     0
+    ]
+   ]
+  ],
+  "success": [
+   "clamp",
+   [
+    "+",
+    42,
+    [
+     "*",
+     4,
+     [
+      "-",
+      [
+       "stat",
+       "actor",
+       "muscle"
+      ],
+      [
+       "stat",
+       "target",
+       "muscle"
+      ]
+     ]
+    ],
+    [
+     "*",
+     3,
+     [
+      "-",
+      [
+       "min",
+       [
+        "members",
+        "actor"
+       ],
+       10
+      ],
+      [
+       "min",
+       [
+        "members",
+        "target"
+       ],
+       10
+      ]
+     ]
+    ],
+    [
+     "if",
+     [
+      "exists",
+      "target"
+     ],
+     [
+      "+",
+      -5,
+      [
+       "*",
+       3,
+       [
+        "-",
+        [
+         "territories",
+         "target"
+        ],
+        [
+         "territories",
+         "actor"
+        ]
+       ]
+      ]
+     ],
+     25
+    ]
+   ],
+   5,
+   92
+  ],
+  "on_success": [
+   [
+    "transfer_territory",
+    "territory",
+    "actor"
+   ],
+   [
+    "add_res",
+    "actor",
+    "respect",
+    8
+   ],
+   [
+    "add_res",
+    "actor.org",
+    "heat",
+    8
+   ],
+   [
+    "add_opinion",
+    "target",
+    "actor",
+    -40,
+    60,
+    "Took my turf"
+   ],
+   [
+    "log",
+    "{actor.name}'s people took {territory.name}."
+   ]
+  ],
+  "on_failure": [
+   [
+    "add_res",
+    "actor",
+    "respect",
+    -5
+   ],
+   [
+    "add_res",
+    "actor.org",
+    "heat",
+    3
+   ],
+   [
+    "log",
+    "{actor.name}'s move on {territory.name} was beaten back."
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    ">=",
+    [
+     "res",
+     "actor",
+     "money"
+    ],
+    50
+   ],
+   [
+    "*",
+    [
+     "if",
+     [
+      "exists",
+      "target"
+     ],
+     1.5,
+     4
+    ],
+    [
+     "max",
+     0.1,
+     [
+      "-",
+      1.4,
+      [
+       "*",
+       0.1,
+       [
+        "territories",
+        "actor"
+       ]
+      ]
+     ]
+    ]
+   ],
+   0
+  ]
+ },
+ {
+  "id": "spread_rumour",
+  "_patch": true,
+  "name": "Whisper 'Rat'",
+  "cost": {
+   "ap": 1,
+   "money": 15
+  },
+  "ai_weight": [
+   "if",
+   [
+    "<",
+    [
+     "opinion",
+     "actor",
+     "target"
+    ],
+    -30
+   ],
+   0.6,
+   0
+  ]
+ },
+ {
+  "id": "sit_down",
+  "_patch": true,
+  "desc": "Bosses meet on neutral ground. If they come, old grudges cool and both Bosses are seen as men of their word.",
+  "on_success": [
+   [
+    "add_opinion",
+    "target",
+    "actor",
+    [
+     "+",
+     15,
+     [
+      "*",
+      2,
+      [
+       "stat",
+       "actor",
+       "charm"
+      ]
+     ]
+    ],
+    32,
+    "Sit-down"
+   ],
+   [
+    "add_opinion",
+    "actor",
+    "target",
+    15,
+    32,
+    "Sit-down"
+   ],
+   [
+    "add_res",
+    "actor",
+    "respect",
+    3
+   ],
+   [
+    "add_res",
+    "target",
+    "respect",
+    2
+   ],
+   [
+    "log",
+    "{actor.name} and {target.name} sat down together."
+   ]
+  ]
+ },
+ {
+  "id": "banquet",
+  "name": "Throw a Banquet",
+  "category": "social",
+  "target": "none",
+  "order": 24,
+  "desc": "Open the doors to the whole Family and half the neighbourhood. Costs a fortune; buys Respect and loyalty.",
+  "available": [
+   "is_leader",
+   "actor"
+  ],
+  "cost": {
+   "ap": 1,
+   "money": 120
+  },
+  "cooldown": 6,
+  "valid": [
+   "<",
+   [
+    "res",
+    "actor",
+    "respect"
+   ],
+   160
+  ],
+  "on_success": [
+   [
+    "add_res",
+    "actor",
+    "respect",
+    14
+   ],
+   [
+    "for_each",
+    [
+     "org_members",
+     "actor"
+    ],
+    [
+     "not",
+     [
+      "is",
+      "it",
+      "actor"
+     ]
+    ],
+    [
+     [
+      "add_opinion",
+      "it",
+      "actor",
+      8,
+      16,
+      "Fine banquet"
+     ]
+    ]
+   ],
+   [
+    "log",
+    "{actor.name} threw a banquet that people will talk about all winter."
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    ">=",
+    [
+     "res",
+     "actor",
+     "money"
+    ],
+    400
+   ],
+   [
+    "if",
+    [
+     "<",
+     [
+      "res",
+      "actor",
+      "respect"
+     ],
+     100
+    ],
+    2,
+    0.7
+   ],
+   0
+  ]
+ },
+ {
+  "id": "pull_strings",
+  "name": "Call In Your Standing",
+  "category": "law",
+  "target": "none",
+  "order": 25,
+  "desc": "Spend Respect on judges and aldermen who owe you their seats. Cuts Family heat and your notoriety.",
+  "available": [
+   "is_leader",
+   "actor"
+  ],
+  "cost": {
+   "ap": 1,
+   "respect": 25
+  },
+  "cooldown": 3,
+  "valid": [
+   "or",
+   [
+    ">",
+    [
+     "res",
+     "actor",
+     "heat"
+    ],
+    10
+   ],
+   [
+    ">",
+    [
+     "res",
+     "actor",
+     "notoriety"
+    ],
+    10
+   ]
+  ],
+  "on_success": [
+   [
+    "add_res",
+    "actor.org",
+    "heat",
+    -18
+   ],
+   [
+    "add_res",
+    "actor",
+    "notoriety",
+    -8
+   ],
+   [
+    "log",
+    "{actor.name} made a few calls and the heat eased."
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    "and",
+    [
+     ">=",
+     [
+      "res",
+      "actor",
+      "respect"
+     ],
+     70
+    ],
+    [
+     ">=",
+     [
+      "res",
+      "actor",
+      "heat"
+     ],
+     25
+    ]
+   ],
+   2.5,
+   0
+  ]
+ },
+ {
+  "id": "demand_tribute",
+  "name": "Demand Tribute",
+  "category": "muscle",
+  "target": "character",
+  "order": 26,
+  "desc": "Tell a rival Boss what they owe you. Whether they pay depends on how much they respect and fear you, and on how well you talk. They will remember it.",
+  "available": [
+   "is_leader",
+   "actor"
+  ],
+  "valid": [
+   "and",
+   [
+    "is_leader",
+    "target"
+   ],
+   [
+    "not",
+    [
+     "same_org",
+     "actor",
+     "target"
+    ]
+   ],
+   [
+    ">=",
+    [
+     "res",
+     "target",
+     "money"
+    ],
+    60
+   ]
+  ],
+  "cost": {
+   "ap": 1
+  },
+  "cooldown": 6,
+  "accept": [
+   "+",
+   -45,
+   [
+    "/",
+    [
+     "res",
+     "actor",
+     "respect"
+    ],
+    3
+   ],
+   [
+    "/",
+    [
+     "res",
+     "actor",
+     "dread"
+    ],
+    3
+   ],
+   [
+    "opinion",
+    "target",
+    "actor"
+   ],
+   [
+    "*",
+    2,
+    [
+     "-",
+     [
+      "stat",
+      "actor",
+      "charm"
+     ],
+     [
+      "stat",
+      "target",
+      "charm"
+     ]
+    ]
+   ]
+  ],
+  "on_success": [
+   [
+    "add_res",
+    "actor",
+    "money",
+    [
+     "min",
+     120,
+     [
+      "/",
+      [
+       "res",
+       "target",
+       "money"
+      ],
+      4
+     ]
+    ]
+   ],
+   [
+    "add_res",
+    "target",
+    "money",
+    [
+     "-",
+     [
+      "min",
+      120,
+      [
+       "/",
+       [
+        "res",
+        "target",
+        "money"
+       ],
+       4
+      ]
+     ]
+    ]
+   ],
+   [
+    "add_res",
+    "actor",
+    "dread",
+    3
+   ],
+   [
+    "add_res",
+    "target",
+    "respect",
+    -4
+   ],
+   [
+    "add_opinion",
+    "target",
+    "actor",
+    -12,
+    24,
+    "Made me pay"
+   ],
+   [
+    "log",
+    "{target.name} paid {actor.name} tribute."
+   ]
+  ],
+  "on_decline": [
+   [
+    "add_res",
+    "actor",
+    "respect",
+    -3
+   ],
+   [
+    "add_opinion",
+    "target",
+    "actor",
+    -8,
+    16,
+    "Cheek of it"
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    "and",
+    [
+     ">=",
+     [
+      "res",
+      "actor",
+      "dread"
+     ],
+     40
+    ],
+    [
+     ">=",
+     [
+      "res",
+      "target",
+      "money"
+     ],
+     150
+    ]
+   ],
+   1.2,
+   0
+  ]
+ }
+]
