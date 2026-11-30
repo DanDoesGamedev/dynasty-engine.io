@@ -1,0 +1,44 @@
+[
+ {
+  "id": "boss_of_bosses",
+  "title": "Boss of Bosses",
+  "trigger": "on_turn",
+  "scope": "player",
+  "kind": "player",
+  "text": "Eleven of the city's turfs answer to the {actor.org.name}. Every other Family pays you tribute. You could retire now, a legend.",
+  "condition": [
+   ">=",
+   [
+    "territories",
+    "actor"
+   ],
+   11
+  ],
+  "chance": 100,
+  "cooldown": 16,
+  "options": [
+   {
+    "text": "Retire as Boss of Bosses (win)",
+    "effects": [
+     [
+      "victory",
+      "{actor.name} retired as Boss of Bosses of Empire City."
+     ]
+    ],
+    "ai_weight": 0.1
+   },
+   {
+    "text": "Keep going",
+    "effects": [
+     [
+      "add_res",
+      "actor",
+      "respect",
+      10
+     ]
+    ],
+    "ai_weight": 5
+   }
+  ]
+ }
+]
