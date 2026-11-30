@@ -24,7 +24,8 @@
       "victory",
       "{actor.name} retired as Boss of Bosses of Empire City."
      ]
-    ]
+    ],
+    "ai_weight": 0.1
    },
    {
     "text": "Keep going",
@@ -35,7 +36,8 @@
       "respect",
       10
      ]
-    ]
+    ],
+    "ai_weight": 5
    }
   ]
  }
