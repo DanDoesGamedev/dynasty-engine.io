@@ -200,6 +200,7 @@ func _build_left() -> void:
 			if str(r.get("scope", "")) == "org" and not r.get("hidden", false):
 				left_box.add_child(Style.label("%s: %d" % [r["name"], int(Expr.get_res(w, org, r["id"]))], "text", "small_font_size"))
 		_offices_panel(left_box, org, w.is_leader(p))
+	_intel_panel(left_box, p)
 	var mine: Array = Sys.schemes().of_char(w, p)
 	var against: Array = Sys.schemes().against_char(w, p)
 	if not mine.is_empty() or not against.is_empty():
@@ -214,6 +215,35 @@ func _build_left() -> void:
 			var sd2 = game.db.get_def("schemes", s["type"])
 			var o = w.get_char(s["owner"])
 			left_box.add_child(Style.label("⚠ %s plots %s against you" % [o.name if o else "?", sd2.get("name", s["type"])], "bad", "small_font_size"))
+
+func _intel_panel(box: VBoxContainer, p) -> void:
+	## What the player knows (which may be false) and who has leverage over whom.
+	var w = game.world
+	var rows: Array = []
+	for sid in p.known_secrets:
+		var s = w.secrets.get(sid)
+		if s == null or s["subject"] == p.id or s["exposed"]:
+			continue
+		var subj = w.get_char(s["subject"])
+		var sd = game.db.get_def("secrets", s["type"])
+		if subj != null and subj.alive:
+			rows.append(["🔑 %s: %s" % [subj.name, sd.get("name", s["type"]) if sd != null else s["type"]], subj.id])
+	for h in w.hooks:
+		if h["holder"] == p.id:
+			var t = w.get_char(h["target"])
+			if t != null:
+				rows.append(["⛓ %s %s (%d)" % [term("hook_on"), t.name, int(h["strength"])], t.id])
+		elif h["target"] == p.id:
+			var o = w.get_char(h["holder"])
+			if o != null:
+				rows.append(["⚠ %s %s" % [o.name, term("hook_over_you")], o.id])
+	if rows.is_empty():
+		return
+	box.add_child(HSeparator.new())
+	box.add_child(Style.title(term("intel")))
+	for r in rows:
+		var b := _char_link(r[0], r[1])
+		box.add_child(b)
 
 func _offices_panel(box: VBoxContainer, org, is_leader: bool) -> void:
 	var w = game.world
@@ -595,4 +625,5 @@ func flash(msg: String) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.keycode == KEY_SPACE:
-		_on_end_turn()
+		if game != null and not game.world.game_over:
+			_on_end_turn()

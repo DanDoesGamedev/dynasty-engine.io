@@ -73,3 +73,15 @@
 - **Validator** now rejects: scheme actions without a character target, unknown succession pools,
   unknown event triggers/scopes/references, orgs without a leader or whose leader is not a member,
   duplicate scenario ids, empty `-`/`min`/`max`.
+
+## 2026-11-30 — v0.7 polish (incl. review leftovers)
+- Merged independent review (`review/fable-1`, Sonnet): 14 fixes incl. save snapshot aliasing,
+  atomic load, event recursion bound (`event_max_depth`), player-heir fallback, UI refresh no
+  longer consumes game RNG. Tagged v0.6.1.
+- Secrets about dead subjects are pruned in `Knowledge.expire` (unbounded growth, review item).
+- New names prefer ones no living character uses.
+- Events with no text log only when `log: true` (bookkeeping events were spamming "Payroll").
+- Intel panel: secrets you know, leverage you hold, leverage held over you.
+- Still open (review): dead characters never leave `characters{}` (O(all-ever) scans; fine at
+  ~170 total after 300 turns); on_death events run before succession; heirs from other orgs
+  are possible if a law's pools allow it (data should filter with `same_org`).

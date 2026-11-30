@@ -165,3 +165,29 @@ func test_notify_only_for_acting_player() -> void:
 	Expr.run(["notify", "y"], Expr.make_ctx(w, w.player(), w.get_char("cal")))
 	eq(w.logbook.size(), n0 + 1, "player's own notify shown")
 	eq(w.date_string(), "Spring Year 1", "date has single spaces")
+
+func test_secrets_about_dead_are_pruned() -> void:
+	var g = mini_game()
+	var w = g.world
+	eq(w.secrets.size(), 1, "cal's debt")
+	load("res://engine/systems/lifecycle.gd").kill(w, w.get_char("cal"), "test")
+	Kn.expire(w)
+	eq(w.secrets.size(), 0, "pruned")
+	eq(w.get_char("eve").known_secrets.size(), 0, "knower's list cleaned")
+
+func test_names_prefer_unused() -> void:
+	var g = mini_game()
+	var w = g.world
+	var F = load("res://engine/factories/character_factory.gd")
+	w.db.singles["names"]["f"] = ["Dee", "Eve", "Zed"]
+	for i in 10:
+		eq(F.random_name(w, "f"), "Zed", "only unused name is chosen")
+	w.db.singles["names"]["f"] = ["Dee"]
+	eq(F.random_name(w, "f"), "Dee", "falls back when every name is taken")
+
+func test_textless_events_dont_spam_log() -> void:
+	var g = mini_game()
+	var w = g.world
+	var n0: int = w.logbook.size()
+	Ev.fire(w, "on_gift", Expr.make_ctx(w, w.get_char("cal"), w.player()))
+	eq(w.logbook.size(), n0, "no-text event involving the player stays silent")

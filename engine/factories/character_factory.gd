@@ -56,7 +56,15 @@ static func random_name(world, gender: String) -> String:
 	var pool: Array = names.get(gender, names.get("any", []))
 	if pool.is_empty():
 		return "#%d" % world.next_uid
-	return str(world.pick(pool))
+	# Prefer a name no living character already uses (fewer "two Matildas").
+	var used := {}
+	for c in world.alive_chars():
+		used[c.name] = true
+	var fresh: Array = []
+	for n in pool:
+		if not used.has(str(n)):
+			fresh.append(n)
+	return str(world.pick(fresh if not fresh.is_empty() else pool))
 
 static func random_surname(world) -> String:
 	var pool: Array = world.db.single("names").get("surnames", [])

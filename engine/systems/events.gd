@@ -116,7 +116,8 @@ static func _fire(world, event_id: String, ctx: Dictionary) -> bool:
 			visible.append(i)
 	var involved: Array = Expr._involved(ctx)
 	if visible.is_empty():
-		if e.get("log", false) or involved.has(world.player_id):
+		# Silent bookkeeping events (no text) only log when asked to.
+		if e.get("log", false) or (involved.has(world.player_id) and text != ""):
 			world.add_log("%s — %s" % [title, text] if text != "" else title, involved, str(e.get("kind", "event")))
 		return true
 	if actor != null and world.is_player(actor):
