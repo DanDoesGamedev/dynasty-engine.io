@@ -51,9 +51,10 @@ Key observation: CK3's own modding layer already separates *triggers* (condition
 | v0.3.0 | system depth tests + soak/validate tools + invariants + agnostic guard | 300-turn soak clean | ✅ done |
 | v0.4.0 | playable UI (menu, map, panels, actions, events, log, save/load) | UI smoke tests + screenshot | ✅ done |
 | v0.5.0 | Underkings theme (lean, playable) | validates, soak clean, screenshot | ✅ done |
-| v0.5.1 | independent review fixes (Sonnet reviewer, branch `review/fable-1`) | suite green after merge | ⏳ reviewer running |
+| v0.6.1 | independent review fixes (Sonnet reviewer, branch `review/fable-1`) | suite green after merge | ✅ done |
 | v0.6.0 | small medieval theme (Crowns) proving agnosticism; stress/laws as pure data | both themes soak clean | ✅ done (Underkings depth moved to v0.7) |
-| v0.7.0 | Underkings depth, relations view, balance pass, polish | full suite | ☐ |
+| v0.7.0 | Underkings depth (heists, payroll, sit-downs), Intel panel, review leftovers, log polish | full suite + soaks | ✅ done |
+| v0.8.0 | next: prune dead characters from hot paths, relations graph view, portraits, Underkings content pass with playtest notes | — | ☐ |
 
 **Resume rule:** the first row not marked ✅ is the next job. Unfinished work lives on its
 `feat/*` branch; `main` only ever holds finished, green stages. Tags may be missing on the

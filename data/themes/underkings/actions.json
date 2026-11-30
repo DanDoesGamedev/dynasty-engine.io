@@ -290,7 +290,8 @@
    ],
    0,
    0.5
-  ]
+  ],
+  "log_failure": "{target.name} didn't flinch when {actor.name} leaned on them."
  },
  {
   "id": "recruit",
@@ -685,7 +686,8 @@
    ],
    2,
    0.5
-  ]
+  ],
+  "log_failure": "{actor.name} tried to shake down {territory.name} and got run off."
  },
  {
   "id": "bribe_cop",

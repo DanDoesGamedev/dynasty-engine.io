@@ -142,6 +142,15 @@ static func use_hook(world, holder, target) -> void:
 			return
 
 static func expire(world) -> void:
+	# Secrets about the dead stop mattering; drop them so spread/tick cost stays bounded.
+	for sid in world.secrets.keys():
+		var subj = world.characters.get(world.secrets[sid]["subject"])
+		if subj == null or not subj.alive:
+			for kid in world.secrets[sid]["known_by"]:
+				var k = world.characters.get(kid)
+				if k != null:
+					k.known_secrets.erase(sid)
+			world.secrets.erase(sid)
 	var keep: Array = []
 	for h in world.hooks:
 		var e := int(h["expires"])

@@ -16,7 +16,9 @@ func _ready() -> void:
 	if i >= 0 and i + 1 < args.size():
 		var s := args.find("--seed")
 		var sc := args.find("--scenario")
-		_on_start(args[i + 1], args[sc + 1] if sc >= 0 else "", int(args[s + 1]) if s >= 0 else 0, "")
+		var scenario: String = args[sc + 1] if sc >= 0 and sc + 1 < args.size() else ""
+		var seed_value: int = int(args[s + 1]) if s >= 0 and s + 1 < args.size() else 0
+		_on_start(args[i + 1], scenario, seed_value, "")
 	else:
 		show_menu()
 
