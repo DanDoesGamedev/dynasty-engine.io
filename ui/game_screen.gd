@@ -108,9 +108,16 @@ func _ready() -> void:
 	toast.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	add_child(toast)
 	if game != null:
+		_take_control()
 		map_view.set_world(game.world)
 		selected_char = game.world.player_id
 	refresh()
+
+## A save made while spectating carries autoplay=true; the player must always get
+## their character back when a game is opened or loaded.
+func _take_control() -> void:
+	spectate = false
+	game.world.autoplay = false
 
 func _process(delta: float) -> void:
 	if not spectate or game == null or game.world.game_over:
@@ -129,6 +136,9 @@ func refresh() -> void:
 	var w = game.world
 	if not w.characters.has(selected_char) or not w.characters[selected_char].alive:
 		selected_char = w.player_id
+	# Tooltips evaluate data expressions that may roll dice (chance/rand). Showing
+	# them must not advance the simulation's random stream.
+	var rng_state: int = w.rng.state
 	_build_top()
 	_build_left()
 	_build_selected()
@@ -138,6 +148,7 @@ func refresh() -> void:
 	map_view.world = w
 	map_view.queue_redraw()
 	_build_modal()
+	w.rng.state = rng_state
 
 func term(k: String) -> String:
 	return game.db.term(k)
@@ -420,7 +431,7 @@ func _build_people() -> void:
 			list = w.members(p.org_id) if p != null else []
 		"family":
 			list = w.relatives(p) if p != null else []
-			if p != null:
+			if p != null and p.house_id != "":
 				for c in w.alive_chars():
 					if c.house_id == p.house_id and c != p and not list.has(c):
 						list.append(c)
@@ -561,6 +572,7 @@ func _on_save() -> void:
 
 func _on_load() -> void:
 	if game.load_from(save_path()):
+		_take_control()
 		_log_shown = 0
 		log_view.clear()
 		flash("Loaded")

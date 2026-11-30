@@ -58,3 +58,18 @@
   ~40 ms/turn.
 - Agnostic guard treats engine field names (`kind`, `type`, `level`) as generic words.
 - Known cosmetic issue: small name pools produce same-named characters ("two Matildas").
+## 2026-11-30 — review fixes (behaviour changes)
+- **Player continuation searches the whole eligible set.** If the first-choice heir fails
+  `player_follows` (e.g. a child in another house), the player now continues as the eldest living
+  adult of family/house/org who satisfies it; game over only when nobody does. Choices queued for the
+  dead character are dropped at once.
+- **Only a dead player is replaced.** A living leader who leaves or is promoted out of an org keeps
+  playing their own character; the org still gets an heir.
+- **Dead characters and dissolved orgs are not valid targets** of `set_leader`, `join_org`,
+  `set_office`, `transfer_territory`.
+- **Event nesting is capped** by tunable `event_max_depth` (data cycles end instead of overflowing).
+- **UI refresh restores the RNG state** (tooltips may evaluate `chance`/`rand`); duplicate unanswered
+  `ask_player` requests from one actor are refused; loading a save always returns control to the player.
+- **Validator** now rejects: scheme actions without a character target, unknown succession pools,
+  unknown event triggers/scopes/references, orgs without a leader or whose leader is not a member,
+  duplicate scenario ids, empty `-`/`min`/`max`.

@@ -52,6 +52,8 @@ static func can_appoint(world, c, office_id: String, territory = null) -> String
 	return ""
 
 static func appoint(world, c, office_id: String, territory = null, force: bool = false) -> String:
+	if c == null or not c.alive:
+		return "Not available"
 	var why := "" if force else can_appoint(world, c, office_id, territory)
 	if why != "":
 		return why
@@ -74,8 +76,12 @@ static func vacate(world, c) -> void:
 	c.office_target = ""
 
 static func change_org(world, c, org_id: String) -> void:
-	if c.org_id == org_id:
+	if c.org_id == org_id or not c.alive:
 		return
+	if org_id != "":
+		var dest = world.orgs.get(org_id)
+		if dest == null or not dest.alive:
+			return
 	var old = world.orgs.get(c.org_id)
 	vacate(world, c)
 	c.org_id = org_id

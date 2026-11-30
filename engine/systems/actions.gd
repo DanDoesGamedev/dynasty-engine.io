@@ -59,6 +59,10 @@ static func check(world, actor, act_id: String, target = null, territory = null)
 	if kind == "character" and target == actor:
 		return "Cannot target yourself"
 	var ctx := ctx_for(world, actor, act, target, territory)
+	if act.has("scheme") and not (ctx.get("target") is Character):
+		return "Needs a character"
+	if act.get("ask_player", false) and ctx.get("target") != null and _already_asked(world, actor, act_id, ctx["target"]):
+		return "Already asked"
 	if int(actor.cooldowns.get(act_id, 0)) > world.turn:
 		return "Available in %d turns" % (int(actor.cooldowns[act_id]) - world.turn)
 	if act.has("available") and not Expr.cond(act["available"], ctx):
@@ -74,6 +78,16 @@ static func check(world, actor, act_id: String, target = null, territory = null)
 	if act.has("valid") and not Expr.cond(act["valid"], ctx):
 		return "Not possible"
 	return ""
+
+## True if this actor already has an unanswered request of this kind queued for the player.
+static func _already_asked(world, actor, act_id: String, target) -> bool:
+	if not world.is_player(target):
+		return false
+	for p in world.pending_events:
+		if str(p.get("event_id", "")) == "_ask" and str(p.get("action", "")) == act_id \
+				and str(p.get("scopes", {}).get("actor", "")) == actor.id:
+			return true
+	return false
 
 static func acceptance(world, actor, act: Dictionary, target, territory) -> float:
 	if not act.has("accept"):

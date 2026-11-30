@@ -28,6 +28,7 @@
 	"ai_min_weight": 0.5,
 	"ai_max_actions": 3,
 	"event_max_fires_per_turn": 1,
+	"event_max_depth": 8,
 	"hook_default_turns": 40,
 	"secret_spread_public": 10,
 	"secret_spread_restricted": 3,

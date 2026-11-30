@@ -10,6 +10,8 @@ static func start(world, type: String, owner, target) -> Dictionary:
 	if world.db.get_def("schemes", type) == null:
 		push_error("unknown scheme '%s'" % type)
 		return {}
+	if owner == null or target == null or owner == target:
+		return {}
 	for s in world.schemes.values():
 		if s["owner"] == owner.id and s["target"] == target.id and s["type"] == type:
 			return s

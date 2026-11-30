@@ -22,8 +22,8 @@ const Territory = preload("res://engine/model/territory.gd")
 ## template secret scheme tunable gender ttype action;  "?" prefix = optional,
 ## "*" suffix = any number (incl. zero).
 const VALUE_OPS := {
-	"+": ["value*"], "-": ["value*"], "*": ["value*"], "/": ["value", "value"],
-	"min": ["value*"], "max": ["value*"], "clamp": ["value", "value", "value"],
+	"+": ["value*"], "-": ["value", "value*"], "*": ["value*"], "/": ["value", "value"],
+	"min": ["value", "value*"], "max": ["value", "value*"], "clamp": ["value", "value", "value"],
 	"round": ["value"], "floor": ["value"], "abs": ["value"],
 	"if": ["cond", "value", "value"],
 	"tun": ["tunable"], "turn": [], "rand": ["value", "value"],
@@ -308,6 +308,8 @@ static func _value_op(op: String, x: Array, ctx: Dictionary):
 				s += num(x[i], ctx)
 			return s
 		"-":
+			if x.size() < 2:
+				return 0.0
 			if x.size() == 2:
 				return -num(x[1], ctx)
 			var d := num(x[1], ctx)
@@ -323,11 +325,15 @@ static func _value_op(op: String, x: Array, ctx: Dictionary):
 			var b := num(x[2], ctx)
 			return 0.0 if b == 0.0 else num(x[1], ctx) / b
 		"min":
+			if x.size() < 2:
+				return 0.0
 			var m := INF
 			for i in range(1, x.size()):
 				m = min(m, num(x[i], ctx))
 			return m
 		"max":
+			if x.size() < 2:
+				return 0.0
 			var mx := -INF
 			for i in range(1, x.size()):
 				mx = max(mx, num(x[i], ctx))
@@ -686,6 +692,8 @@ static func _effect(x: Array, ctx: Dictionary) -> void:
 			s.vars[str(x[2])] = float(s.vars.get(str(x[2]), 0.0)) + num(x[3], ctx)
 		"transfer_territory":
 			var to = as_org(resolve(x[2], ctx), world)
+			if to != null and not to.alive:
+				return   # a dissolved org cannot hold land
 			if s is Territory:
 				var from: String = s.owner_id
 				s.owner_id = to.id if to != null else ""

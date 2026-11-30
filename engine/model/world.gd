@@ -30,13 +30,23 @@ var game_over := false
 var game_over_reason := ""
 var autoplay := false       # AI also drives the player (soak tests, spectating)
 var counters := {}          # telemetry for tests / balance
+var event_depth := 0        # transient (not saved): nesting of Events.fire
 
 # ------------------------------------------------------------ ids & lookup
 
 func uid(prefix: String) -> String:
+	## Skips ids already taken by scenario-authored entities (e.g. a scenario
+	## character called "c7"), so generated ids can never overwrite them.
 	var s := "%s%d" % [prefix, next_uid]
 	next_uid += 1
+	while _id_taken(s):
+		s = "%s%d" % [prefix, next_uid]
+		next_uid += 1
 	return s
+
+func _id_taken(id: String) -> bool:
+	return characters.has(id) or orgs.has(id) or territories.has(id) or houses.has(id) \
+		or schemes.has(id) or secrets.has(id)
 
 func get_char(id: String):
 	return characters.get(id)
@@ -200,6 +210,7 @@ func to_dict() -> Dictionary:
 	var ts: Array = []
 	for t in territories.values():
 		ts.append(t.to_dict())
+	## Deep copy: the dict is a snapshot, never a window onto live state.
 	return {
 		"save_version": SAVE_VERSION,
 		"theme_id": theme_id, "scenario_id": scenario_id,
@@ -210,7 +221,7 @@ func to_dict() -> Dictionary:
 		"event_history": event_history, "next_uid": next_uid,
 		"game_over": game_over, "game_over_reason": game_over_reason,
 		"autoplay": autoplay, "counters": counters,
-	}
+	}.duplicate(true)
 
 static func _as_list(v) -> Array:
 	if typeof(v) == TYPE_ARRAY:
@@ -219,7 +230,8 @@ static func _as_list(v) -> Array:
 		return v.values()
 	return []
 
-func from_dict(d: Dictionary) -> void:
+func from_dict(src: Dictionary) -> void:
+	var d: Dictionary = src.duplicate(true)   # never alias the caller's dict
 	theme_id = str(d.get("theme_id", ""))
 	scenario_id = str(d.get("scenario_id", ""))
 	turn = int(d.get("turn", 0))

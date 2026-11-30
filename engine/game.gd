@@ -85,13 +85,17 @@ func save_dict() -> Dictionary:
 
 func load_dict(d: Dictionary) -> bool:
 	errors = []
-	db = DataDB.new()
-	if not db.load_theme(str(d.get("theme_id", ""))):
-		errors = db.errors
+	# Build on the side and swap on success: a failed load must not leave the
+	# game holding a half-initialised db next to the old world.
+	var fresh_db = DataDB.new()
+	if not fresh_db.load_theme(str(d.get("theme_id", ""))):
+		errors = fresh_db.errors
 		return false
-	world = World.new()
-	world.db = db
-	world.from_dict(d)
+	var fresh_world = World.new()
+	fresh_world.db = fresh_db
+	fresh_world.from_dict(d)
+	db = fresh_db
+	world = fresh_world
 	return true
 
 func save_to(path: String) -> bool:

@@ -22,7 +22,8 @@ static func tick(world) -> void:
 			Sys.events().fire_trigger(world, "on_adult", Expr.make_ctx(world, c, null))
 	# Births: evaluated once per couple.
 	for c in world.alive_chars():
-		if c.spouse_id == "" or c.id > c.spouse_id:
+		# Events fired by an earlier birth may have killed someone in this snapshot.
+		if not c.alive or c.spouse_id == "" or c.id > c.spouse_id:
 			continue
 		var s = world.characters.get(c.spouse_id)
 		if s == null or not s.alive:
