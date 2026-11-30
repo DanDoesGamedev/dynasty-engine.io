@@ -36,3 +36,7 @@
 - Test runner awaits the first frame so UI nodes added by tests get `_ready` immediately;
   UI tests drive real buttons via `pressed.emit()`.
 - Screenshots: `xvfb-run ... --rendering-driver opengl3 -s res://tools/screenshot.gd`.
+
+## 2026-11-30 — user guide
+- Added `docs/guide.md` → `docs/guide.pdf` (`tools/build_guide.py`, reportlab). User-facing
+  product doc like the README, not a status doc; it's regenerated, not hand-edited as PDF.
