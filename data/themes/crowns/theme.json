@@ -8,5 +8,11 @@
   "Summer",
   "Autumn",
   "Winter"
+ ],
+ "help": [
+  "Rule your realm and keep your dynasty alive. You continue as your heir when you die; if your house has no adult heir, the game ends.",
+  "Gold comes from counties (more with High Taxes, but your court dislikes it and peasants may revolt). Prestige pays for invasions; Piety comes from abbeys and prayer.",
+  "Stress: acting against your nature (a Kind ruler raising taxes or invading, an Honest one murdering) builds Stress. At 80 you break. Feasts and prayer bring it down.",
+  "Fill your Council (select a courtier, then Appoint). The Marshal makes invasions likelier to succeed."
  ]
 }

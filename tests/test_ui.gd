@@ -91,3 +91,11 @@ func test_menu_builds() -> void:
 	tree.root.add_child(m)
 	check(m.theme_list != null, "menu built")
 	m.queue_free()
+
+func test_help_modal() -> void:
+	var gs = _screen()
+	_find(gs.top, "Help").pressed.emit()
+	check(gs.modal_layer.visible, "help shown")
+	_find(gs.modal, "Close").pressed.emit()
+	check(not gs.modal_layer.visible, "help closed")
+	gs.queue_free()

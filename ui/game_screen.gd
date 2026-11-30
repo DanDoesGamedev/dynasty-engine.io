@@ -17,6 +17,7 @@ var selected_char := ""
 var selected_terr := ""
 var people_filter := "org"
 var spectate := false
+var help_open := false
 var _spectate_accum := 0.0
 
 var top: HBoxContainer
@@ -179,6 +180,7 @@ func _build_top() -> void:
 	top.add_child(Style.button("Spectate" if not spectate else "Stop", _on_spectate, "Let the AI play your character"))
 	top.add_child(Style.button("Save", _on_save))
 	top.add_child(Style.button("Load", _on_load))
+	top.add_child(Style.button("Help", func(): help_open = true; refresh(), "How this game works"))
 	top.add_child(Style.button("Reload data", _on_reload, "Re-read all JSON for this theme (hot reload)"))
 	top.add_child(Style.button("Menu", func(): back_to_menu.emit()))
 
@@ -559,6 +561,18 @@ func _build_modal() -> void:
 		v.add_child(Style.para(w.game_over_reason))
 		v.add_child(Style.button("Menu", func(): back_to_menu.emit()))
 		modal.add_child(v)
+		modal_layer.visible = true
+		return
+	if help_open:
+		var hv := Style.vbox()
+		hv.add_child(Style.title(str(game.db.theme.get("name", "Help"))))
+		var lines: Array = game.db.theme.get("help", [])
+		if lines.is_empty():
+			lines = [str(game.db.theme.get("description", ""))]
+		for ln in lines:
+			hv.add_child(Style.para(str(ln), "text", "small_font_size"))
+		hv.add_child(Style.button(term("close"), func(): help_open = false; refresh()))
+		modal.add_child(hv)
 		modal_layer.visible = true
 		return
 	if w.pending_events.is_empty():
