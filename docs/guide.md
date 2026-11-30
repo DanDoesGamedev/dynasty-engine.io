@@ -15,7 +15,7 @@ Repo: `github.com/newwby/dynasty-engine`. Build this PDF with `python3 tools/bui
 | Jump straight into a theme | `./godot.sh --path . -- --theme underkings --seed 7` |
 | Run all tests | `./godot.sh --headless --path . -s res://tests/run_tests.gd` |
 | Check a theme's data | `./godot.sh --headless --path . -s res://tools/validate.gd -- underkings` |
-| Stress-test a theme | `./godot.sh --headless --path . -s res://tools/soak.gd -- underkings 300 1` |
+| Stress-test a theme | `./godot.sh --headless --path . -s res://tools/soak.gd -- underkings 300 1` (or `crowns`) |
 | Parse-check every script | `tools/check.sh` |
 | Screenshot (servers) | `xvfb-run -a ./godot.sh --path . --rendering-driver opengl3 -s res://tools/screenshot.gd -- <theme> out.png game` |
 
@@ -23,7 +23,13 @@ Repo: `github.com/newwby/dynasty-engine`. Build this PDF with `python3 tools/bui
 
 ## 2. Playing
 
-IMG:docs/img/game_screen.png
+The menu lists every playable theme (`data/themes` and `user://themes`). Pick a game, a scenario,
+who to play, and an optional seed (same seed = same game).
+
+IMG:docs/img/menu.png|10
+
+
+IMG:docs/img/underkings.png
 
 - **Top bar:** date, your resources, remaining action points (AP), then **End Turn** (Space),
   **Spectate** (the AI plays you), **Save / Load** (one slot per theme), **Reload data**
@@ -47,7 +53,40 @@ IMG:docs/img/game_screen.png
 You act -> AI factions act -> schemes progress -> offices pay out -> territories pay out ->
 births/deaths/coming of age -> random events -> secrets spread -> timers expire -> next turn.
 
-## 3. Making or extending a game (theme packs)
+## 3. Underkings: how to play
+
+**Goal:** keep your Family alive and on top across generations. There is no win screen; the game
+ends when your Family has no one left to take the chair (you continue as whoever leads it next).
+
+| Resource | Meaning |
+|---|---|
+| `$` Money | cash in hand: pays for envelopes, recruits, bribes, hits |
+| Respect | raises everyone's opinion of you; helps marriages and sit-downs |
+| Dread | rivals like you less but crack sooner; built by enforcers and violence |
+| Notoriety | police attention on **you**: at 80 you can be arrested (lawyer or prison) |
+| Heat | police attention on the **Family**: raids at 40, a task force at 60 |
+
+**Money comes from** turfs (docks, speakeasies, card rooms...), Rackets (members working a turf),
+your Bookkeeper, shakedowns, heists and hijackings. **Heat comes from** turfs, rackets, violence and
+rats. **Cool it with** a Consigliere, paying off a captain, cops on the payroll, owning Uptown, lying low.
+
+**Core moves:** Recruit soldiers and earners; put people to work (left panel: Posts and Rackets);
+Take the Turf next to yours; Buy a Drink / Envelope to keep your own people loyal (disloyal
+members can turn rat); Dig Dirt then Blackmail / Call In a Favour / Leak It; Order a Hit (multi-season,
+can be discovered); Plan a Heist on a rival boss; Arrange a Marriage to tie Families together;
+Call a Sit-down when a war is costing you.
+
+**Secrets can be lies.** "Whisper He's a Rat" plants a false rumour that spreads like a real one.
+What you "know" about someone is only what you believe.
+
+## 4. Crowns (medieval sample)
+A small second theme built with zero engine changes, to prove the engine is theme-agnostic.
+Stress (acting against your traits builds it; at 80 you break) and tax laws are done entirely
+in JSON.
+
+IMG:docs/img/crowns.png|12
+
+## 5. Making or extending a game (theme packs)
 
 A theme is a folder in `data/themes/<id>/` (or `user://themes/<id>/` for mods). Every category
 is either one file (`traits.json`) or a folder of files (`traits/*.json`), **so you add content
@@ -114,7 +153,7 @@ Save, press **Reload data** in game, and the button appears. Then run `validate.
 - **False information:** `["add_secret", subject, type, false, knower]` creates a rumour the
   knower believes; exposing it runs `on_expose_false` instead of `on_expose`.
 
-## 4. Working on the engine (agentic workflow)
+## 6. Working on the engine (agentic workflow)
 
 ### Invariants (enforced by tests where possible)
 - No theme content in `engine/` (`tests/test_agnostic.gd` fails if a theme id appears there).
@@ -149,7 +188,7 @@ Save, press **Reload data** in game, and the button appears. Then run `validate.
 - Godot's JSON sorts object keys, so saves store entity lists as arrays to keep iteration
   order (and therefore determinism) stable.
 
-## 5. Status and roadmap
+## 7. Status and roadmap
 
 | Version | Scope | Status |
 |---|---|---|
@@ -157,12 +196,21 @@ Save, press **Reload data** in game, and the button appears. Then run `validate.
 | v0.2.0 | simulation core + deterministic save/load | done |
 | v0.3.0 | invariants, soak/validate tools, agnostic guard | done |
 | v0.4.0 | playable UI | done |
-| v0.5.0 | Underkings theme (lean, playable) | in progress |
-| v0.5.1 | independent review fixes | in progress |
-| v0.6.0 | Underkings depth + medieval theme | planned |
-| v0.7.0 | relations view, balance, polish | planned |
+| v0.5.0 | Underkings theme (playable) | done |
+| v0.6.0 | Crowns medieval theme (agnosticism proof) | done |
+| v0.6.1 | independent review: 14 fixes (second model) | done |
+| v0.7.0 | Underkings depth, Intel panel, polish | done |
+| v0.8.0 | prune dead characters from hot paths, relations graph, portraits, content pass from playtest | next |
 
-## 6. Troubleshooting
+**Evidence at v0.7.0:** 65 headless tests (470 checks) green; Underkings, Crowns and the test theme
+each soaked 300 turns on several seeds with zero invariant violations or engine errors
+(Underkings ~110 ms/turn at 55–95 living characters).
+
+**Known gaps:** balance is tuned from AI-vs-AI telemetry only (no human playtest yet); dead
+characters stay in memory (fine for a few hundred turns); on-death events run before succession;
+same-named characters still possible once a name pool is exhausted.
+
+## 8. Troubleshooting
 - **Menu shows a theme with "Data errors":** run `validate.gd` on it; each line names the file and entry.
 - **A test fails with "engine error":** something called `push_error` or a script errored; the
   file and line follow.
