@@ -1,0 +1,38 @@
+{
+ "male": [
+  "Aldric",
+  "Bertram",
+  "Cedric",
+  "Edmund",
+  "Godfrey",
+  "Harold",
+  "Osric",
+  "Roland",
+  "Tristan",
+  "Wulfric",
+  "Hugh",
+  "Walter"
+ ],
+ "female": [
+  "Adela",
+  "Beatrice",
+  "Edith",
+  "Gisela",
+  "Isolde",
+  "Matilda",
+  "Rowena",
+  "Sybil",
+  "Agnes",
+  "Maud"
+ ],
+ "surnames": [
+  "Ashby",
+  "Blackmoor",
+  "Crane",
+  "Dunmere",
+  "Everard",
+  "Fairfax",
+  "Greystone",
+  "Hale"
+ ]
+}

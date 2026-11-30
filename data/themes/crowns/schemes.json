@@ -1,0 +1,100 @@
+[
+ {
+  "id": "murder",
+  "name": "Murder",
+  "progress": [
+   "+",
+   10,
+   [
+    "*",
+    2,
+    [
+     "stat",
+     "actor",
+     "intrigue"
+    ]
+   ]
+  ],
+  "discovery": [
+   "clamp",
+   [
+    "-",
+    15,
+    [
+     "/",
+     [
+      "stat",
+      "actor",
+      "intrigue"
+     ],
+     2
+    ]
+   ],
+   3,
+   30
+  ],
+  "max_turns": 16,
+  "on_success": [
+   [
+    "kill",
+    "target",
+    "murdered",
+    "actor"
+   ],
+   [
+    "if",
+    [
+     "has_trait",
+     "actor",
+     "kind"
+    ],
+    [
+     [
+      "add_res",
+      "actor",
+      "stress",
+      30
+     ]
+    ]
+   ],
+   [
+    "if",
+    [
+     "has_trait",
+     "actor",
+     "honest"
+    ],
+    [
+     [
+      "add_res",
+      "actor",
+      "stress",
+      20
+     ]
+    ]
+   ],
+   [
+    "add_secret",
+    "actor",
+    "murderer",
+    true
+   ]
+  ],
+  "on_discovered": [
+   [
+    "add_opinion",
+    "target",
+    "actor",
+    -60,
+    80,
+    "Plotted my murder"
+   ],
+   [
+    "add_res",
+    "actor",
+    "prestige",
+    -20
+   ]
+  ]
+ }
+]

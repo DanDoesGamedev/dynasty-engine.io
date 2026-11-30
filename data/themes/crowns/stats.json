@@ -1,0 +1,30 @@
+[
+ {
+  "id": "diplomacy",
+  "name": "Diplomacy",
+  "short": "Dip",
+  "min": 0,
+  "max": 30
+ },
+ {
+  "id": "martial",
+  "name": "Martial",
+  "short": "Mar",
+  "min": 0,
+  "max": 30
+ },
+ {
+  "id": "stewardship",
+  "name": "Stewardship",
+  "short": "Ste",
+  "min": 0,
+  "max": 30
+ },
+ {
+  "id": "intrigue",
+  "name": "Intrigue",
+  "short": "Int",
+  "min": 0,
+  "max": 30
+ }
+]

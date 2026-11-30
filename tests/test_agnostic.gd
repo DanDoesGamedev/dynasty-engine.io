@@ -20,7 +20,7 @@ func test_engine_has_no_theme_ids() -> void:
 	var themes: Array = [MINI]
 	for t in DataDB.list_themes():
 		themes.append(t["id"])
-	var generic := ["id", "name", "any", "none", "all", "org", "territory", "character", "player", "target", "actor", "leader", "spouse", "children", "house", "debt"]
+	var generic := ["id", "name", "any", "none", "all", "org", "territory", "character", "player", "target", "actor", "leader", "spouse", "children", "house", "debt", "kind", "type", "level"]
 	for th in themes:
 		var db = DataDB.new()
 		db.load_theme(str(th))

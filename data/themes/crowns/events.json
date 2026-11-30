@@ -1,0 +1,198 @@
+[
+ {
+  "id": "breakdown",
+  "title": "Mental Break",
+  "trigger": "on_turn",
+  "scope": "characters",
+  "condition": [
+   ">=",
+   [
+    "res",
+    "actor",
+    "stress"
+   ],
+   [
+    "tun",
+    "stress_break"
+   ]
+  ],
+  "chance": 50,
+  "text": "{actor.name} cannot bear it any longer.",
+  "max_per_turn": 3,
+  "options": [
+   {
+    "text": "Turn to drink",
+    "effects": [
+     [
+      "set_res",
+      "actor",
+      "stress",
+      30
+     ],
+     [
+      "add_stat",
+      "actor",
+      "stewardship",
+      -2
+     ]
+    ]
+   },
+   {
+    "text": "Lash out",
+    "effects": [
+     [
+      "set_res",
+      "actor",
+      "stress",
+      30
+     ],
+     [
+      "add_trait",
+      "actor",
+      "cruel"
+     ]
+    ]
+   },
+   {
+    "text": "Seek God",
+    "effects": [
+     [
+      "set_res",
+      "actor",
+      "stress",
+      40
+     ],
+     [
+      "add_trait",
+      "actor",
+      "zealous"
+     ],
+     [
+      "add_res",
+      "actor",
+      "piety",
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bountiful",
+  "title": "Bountiful Harvest",
+  "trigger": "on_turn",
+  "scope": "org_leaders",
+  "chance": 5,
+  "cooldown": 8,
+  "immediate": [
+   [
+    "add_res",
+    "actor",
+    "gold",
+    [
+     "*",
+     10,
+     [
+      "territories",
+      "actor"
+     ]
+    ]
+   ]
+  ],
+  "log": true
+ },
+ {
+  "id": "peasant_unrest",
+  "title": "Peasant Unrest",
+  "trigger": "on_turn",
+  "scope": "org_leaders",
+  "condition": [
+   ">=",
+   [
+    "var",
+    "org",
+    "tax",
+    1
+   ],
+   2
+  ],
+  "chance": 10,
+  "cooldown": 6,
+  "text": "The peasants of {actor.org.name} grumble about taxes.",
+  "options": [
+   {
+    "text": "Lower taxes",
+    "effects": [
+     [
+      "set_var",
+      "org",
+      "tax",
+      1
+     ]
+    ],
+    "ai_weight": 1
+   },
+   {
+    "text": "Crush them",
+    "effects": [
+     [
+      "add_res",
+      "actor",
+      "prestige",
+      -5
+     ],
+     [
+      "if",
+      [
+       "has_trait",
+       "actor",
+       "kind"
+      ],
+      [
+       [
+        "add_res",
+        "actor",
+        "stress",
+        20
+       ]
+      ]
+     ]
+    ],
+    "ai_weight": [
+     "if",
+     [
+      "has_trait",
+      "actor",
+      "cruel"
+     ],
+     3,
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "id": "new_courtier",
+  "title": "Courtier Arrives",
+  "trigger": "on_turn",
+  "scope": "org_leaders",
+  "condition": [
+   "<",
+   [
+    "members",
+    "actor"
+   ],
+   6
+  ],
+  "chance": 15,
+  "immediate": [
+   [
+    "spawn",
+    "courtier",
+    {
+     "org": "actor"
+    }
+   ]
+  ]
+ }
+]

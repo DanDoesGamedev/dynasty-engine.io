@@ -1,0 +1,15 @@
+{
+ "org": "Realm",
+ "territory": "County",
+ "territories": "counties",
+ "ap": "Actions",
+ "leader": "Ruler",
+ "leaders": "Rulers",
+ "members": "courtiers",
+ "offices": "Council",
+ "schemes": "Schemes",
+ "year": "AD",
+ "unclaimed": "Unheld",
+ "family": "Dynasty",
+ "everyone": "Known World"
+}

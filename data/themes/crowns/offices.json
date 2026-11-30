@@ -1,0 +1,77 @@
+[
+ {
+  "id": "chancellor",
+  "name": "Chancellor",
+  "slots": 1,
+  "score": [
+   "stat",
+   "actor",
+   "diplomacy"
+  ],
+  "per_turn": [
+   [
+    "add_res",
+    "org.leader",
+    "prestige",
+    [
+     "/",
+     [
+      "stat",
+      "actor",
+      "diplomacy"
+     ],
+     5
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "steward",
+  "name": "Steward",
+  "slots": 1,
+  "score": [
+   "stat",
+   "actor",
+   "stewardship"
+  ],
+  "per_turn": [
+   [
+    "add_res",
+    "org.leader",
+    "gold",
+    [
+     "/",
+     [
+      "stat",
+      "actor",
+      "stewardship"
+     ],
+     2
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "marshal",
+  "name": "Marshal",
+  "slots": 1,
+  "score": [
+   "stat",
+   "actor",
+   "martial"
+  ],
+  "stats": {
+   "martial": 2
+  }
+ },
+ {
+  "id": "spymaster",
+  "name": "Spymaster",
+  "slots": 1,
+  "score": [
+   "stat",
+   "actor",
+   "intrigue"
+  ]
+ }
+]

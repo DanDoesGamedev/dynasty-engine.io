@@ -1,0 +1,32 @@
+[
+ {
+  "id": "gold",
+  "name": "Gold",
+  "short": "Gold",
+  "start": 50,
+  "min": 0
+ },
+ {
+  "id": "prestige",
+  "name": "Prestige",
+  "short": "Pres",
+  "start": 20,
+  "min": 0
+ },
+ {
+  "id": "piety",
+  "name": "Piety",
+  "short": "Piety",
+  "start": 10,
+  "min": 0
+ },
+ {
+  "id": "stress",
+  "name": "Stress",
+  "short": "Stress",
+  "start": 0,
+  "min": 0,
+  "max": 100,
+  "desc": "Acting against your nature builds stress. At 80, something breaks."
+ }
+]

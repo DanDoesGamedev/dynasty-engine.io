@@ -50,3 +50,11 @@
 - `notify` now logs only for the acting player (it showed "You've dug up…" for rivals' schemes).
 - Secret field `blackmail` renamed `leverage` (it collided with an action id in the agnostic guard);
   the guard now ignores comment lines.
+
+## 2026-11-30 — v0.6 Crowns (agnosticism proof)
+- Second theme, medieval, built with **zero engine changes**: different stats/resources/actions.
+  Stress (CK3) = a resource + trait-conditional effects + a threshold event. Tax law = an org
+  `var` set by actions, read by territory yields and an unrest event. 3 seeds × 300 turns clean,
+  ~40 ms/turn.
+- Agnostic guard treats engine field names (`kind`, `type`, `level`) as generic words.
+- Known cosmetic issue: small name pools produce same-named characters ("two Matildas").
