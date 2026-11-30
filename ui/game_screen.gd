@@ -645,6 +645,16 @@ func _build_modal() -> void:
 	var e: Dictionary = w.pending_events[0]
 	var v2 := Style.vbox()
 	v2.add_child(Style.title(str(e["title"])))
+	var faces := Style.hbox()
+	for k in ["actor", "target"]:
+		var cid := str(e.get("scopes", {}).get(k, ""))
+		if cid != "" and w.characters.has(cid):
+			var pic = Portrait.new()
+			pic.setup(w, cid)
+			faces.add_child(pic)
+			faces.add_child(Style.label(w.characters[cid].name, "muted", "small_font_size"))
+	if faces.get_child_count() > 0:
+		v2.add_child(faces)
 	if str(e.get("text", "")) != "":
 		v2.add_child(Style.para(str(e["text"])))
 	for o in e["options"]:

@@ -76,6 +76,18 @@ func _draw() -> void:
 		var w := font.get_string_size(label, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
 		draw_string(font, pos + Vector2(-w / 2.0, float(Style.n("map_label_offset"))), label,
 			HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Style.c("text"))
+	_draw_legend(font, fs)
+
+func _draw_legend(font: Font, fs: int) -> void:
+	## Faction colour key, top-left.
+	var pad := float(Style.n("margin"))
+	var y := pad + fs
+	for o in world.alive_orgs():
+		var n: int = world.territories_of(o.id).size()
+		var label := "%s (%d)" % [o.name, n]
+		draw_rect(Rect2(Vector2(pad, y - fs), Vector2(fs, fs)), Color.from_string(o.color, Color.GRAY))
+		draw_string(font, Vector2(pad + fs * 1.6, y - 2.0), label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Style.c("muted"))
+		y += fs * 1.6
 
 func territory_at(local: Vector2) -> String:
 	var r := float(Style.n("map_node_radius"))
