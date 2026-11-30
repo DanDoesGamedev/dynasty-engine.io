@@ -633,7 +633,13 @@ func _choose(option_index: int) -> void:
 func _on_end_turn() -> void:
 	if not game.end_turn():
 		flash(term("resolve_events_first"))
+	else:
+		game.save_to(autosave_path())
 	refresh()
+
+func autosave_path() -> String:
+	DirAccess.make_dir_recursive_absolute("user://saves")
+	return "user://saves/%s_auto.json" % str(game.db.theme_id).get_file()
 
 func _on_spectate() -> void:
 	spectate = not spectate

@@ -99,3 +99,10 @@ func test_help_modal() -> void:
 	_find(gs.modal, "Close").pressed.emit()
 	check(not gs.modal_layer.visible, "help closed")
 	gs.queue_free()
+
+func test_end_turn_autosaves() -> void:
+	var gs = _screen()
+	_find(gs.top, "End Turn").pressed.emit()
+	check(FileAccess.file_exists(gs.autosave_path()), "autosave written")
+	DirAccess.remove_absolute(gs.autosave_path())
+	gs.queue_free()
