@@ -18,6 +18,7 @@ Repo: `github.com/newwby/dynasty-engine`. Build this PDF with `python3 tools/bui
 | Stress-test a theme | `./godot.sh --headless --path . -s res://tools/soak.gd -- underkings 300 1` (or `crowns`) |
 | Parse-check every script | `tools/check.sh` |
 | Start a new game (theme) | `./godot.sh --headless --path . -s res://tools/new_theme.gd -- my_game "My Game"` |
+| Balance report (curves + counters) | `./godot.sh --headless --path . -s res://tools/balance.gd -- underkings 200 4 25` |
 | Regenerate the op reference | `./godot.sh --headless --path . -s res://tools/ops_reference.gd` |
 | Screenshot (servers) | `xvfb-run -a ./godot.sh --path . --rendering-driver opengl3 -s res://tools/screenshot.gd -- <theme> out.png game` |
 
