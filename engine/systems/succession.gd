@@ -96,14 +96,46 @@ static func player_lost(world, old, heir) -> void:
 					heir = c
 					break
 	var rule := str(world.db.single("lifecycle").get("player_follows", "house"))
-	var ok: bool = heir != null and heir.alive
-	if ok and rule == "house":
-		ok = old.house_id != "" and heir.house_id == old.house_id
-	elif ok and rule == "org":
-		ok = heir.org_id != "" and heir.org_id == old.org_id
-	if ok:
+	if not _follows(rule, old, heir):
+		# The first-choice heir is outside what the theme allows the player to
+		# follow (e.g. another house). Look for anyone else who qualifies.
+		heir = _eligible_player_heir(world, old, rule)
+	if heir != null:
 		world.player_id = heir.id
+		# Choices queued for the character we just lost can no longer be made.
+		var keep: Array = []
+		for pe in world.pending_events:
+			if str(pe.get("scopes", {}).get("actor", "")) != old.id:
+				keep.append(pe)
+		world.pending_events = keep
 		world.add_log("You continue as %s." % heir.full_name(world), [heir.id], "player")
 		world.count("player_successions")
 	else:
 		Sys.turn().end_game(world, "%s died and no heir of the bloodline remains." % old.full_name(world), false)
+
+static func _follows(rule: String, old, heir) -> bool:
+	if heir == null or not heir.alive or heir == old:
+		return false
+	if rule == "house":
+		return old.house_id != "" and heir.house_id == old.house_id
+	if rule == "org":
+		return heir.org_id != "" and heir.org_id == old.org_id
+	return true
+
+## Eldest living adult among family, house and organisation who satisfies the rule.
+static func _eligible_player_heir(world, old, rule: String):
+	var cands := {}
+	for c in world.relatives(old):
+		cands[c.id] = c
+	for c in world.alive_chars():
+		if c.id == old.id:
+			continue
+		if (old.house_id != "" and c.house_id == old.house_id) or (old.org_id != "" and c.org_id == old.org_id):
+			cands[c.id] = c
+	var best = null
+	for c in cands.values():
+		if not c.is_adult(world) or not _follows(rule, old, c):
+			continue
+		if best == null or c.age(world) > best.age(world) or (c.age(world) == best.age(world) and c.id < best.id):
+			best = c
+	return best

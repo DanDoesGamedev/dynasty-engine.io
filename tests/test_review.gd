@@ -228,3 +228,34 @@ func test_ai_does_not_queue_duplicate_requests_to_player() -> void:
 	check(not r2.get("ok", false), "second identical request refused: %s" % str(r2))
 	eq(w.pending_events.size(), 1, "only one pending request")
 	eq(cal.ap, 2, "no AP burned on the refused duplicate")
+
+func test_player_continues_via_house_when_first_choice_heir_is_outside_it() -> void:
+	var g = mini_game()
+	var w = g.world
+	w.player_id = "dee"
+	# Dee's only adult child belongs to another house, but her husband Arn is Ash.
+	w.get_char("bo").house_id = "h_b"
+	L.kill(w, w.get_char("dee"), "test")
+	check(not w.game_over, "game continues: %s" % w.game_over_reason)
+	eq(w.player_id, "arn", "falls through to a same-house adult")
+
+func test_pending_events_of_a_dead_player_are_dropped_immediately() -> void:
+	var g = mini_game()
+	var w = g.world
+	w.pending_events.append({"event_id": "windfall", "title": "t", "text": "", "turn": 0,
+		"options": [{"index": 0, "text": "a"}], "scopes": {"actor": "arn", "scopes": {}}})
+	L.kill(w, w.get_char("arn"), "test")
+	eq(w.player_id, "bo", "bo continues")
+	eq(w.pending_events.size(), 0, "stale choice for the dead character removed")
+	check(g.end_turn(), "turn can end")
+
+func test_pending_event_survives_save_and_load() -> void:
+	var g = mini_game()
+	var w = g.world
+	Ev.fire(w, "windfall", Expr.make_ctx(w, w.player(), null))
+	var g2 = load("res://engine/game.gd").new()
+	check(g2.load_dict(JSON.parse_string(JSON.stringify(g.save_dict()))), "load")
+	eq(g2.world.pending_events.size(), 1, "pending restored")
+	var coin: float = g2.world.player().resources["coin"]
+	check(g2.choose(0, 0), "choose after load")
+	eq(g2.world.player().resources["coin"], coin + 10.0, "option effect ran")
