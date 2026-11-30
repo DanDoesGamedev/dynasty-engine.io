@@ -7,6 +7,7 @@ const Succ = preload("res://engine/systems/succession.gd")
 const CF = preload("res://engine/factories/character_factory.gd")
 const Inv = preload("res://engine/debug/invariants.gd")
 const V = preload("res://engine/core/validator.gd")
+const A = preload("res://engine/systems/actions.gd")
 
 var tree: SceneTree
 
@@ -197,3 +198,33 @@ func test_ui_family_filter_ignores_houseless_players() -> void:
 			houseless += 1
 	check(houseless > 0 and shown <= rel, "houseless strangers are not family (shown %d rel %d)" % [shown, rel])
 	gs.queue_free()
+
+func test_ui_refresh_does_not_consume_game_rng() -> void:
+	var g = mini_game(4)
+	var w = g.world
+	w.db.defs["actions"]["lucky"] = {"id": "lucky", "name": "Lucky", "target": "character",
+		"valid": ["chance", 50], "success": ["rand", 10, 90], "cost": {"ap": 1}}
+	var gs = load("res://ui/game_screen.gd").new()
+	gs.game = g
+	tree.root.add_child(gs)
+	gs._select_char("cal")
+	var st: int = w.rng.state
+	for i in 3:
+		gs.refresh()
+	eq(str(w.rng.state), str(st), "refresh leaves the rng stream untouched")
+	gs.queue_free()
+
+func test_ai_does_not_queue_duplicate_requests_to_player() -> void:
+	var g = mini_game()
+	var w = g.world
+	w.db.defs["actions"]["petition"] = {"id": "petition", "name": "Petition", "target": "character",
+		"ask_player": true, "accept": 1, "cost": {"ap": 1}, "on_success": [], "ai_weight": 1}
+	var cal = w.get_char("cal")
+	cal.ap = 3
+	var arn = w.player()
+	var r1: Dictionary = A.perform(w, cal, "petition", arn)
+	eq(r1["outcome"], "asked", "first request queued")
+	var r2: Dictionary = A.perform(w, cal, "petition", arn)
+	check(not r2.get("ok", false), "second identical request refused: %s" % str(r2))
+	eq(w.pending_events.size(), 1, "only one pending request")
+	eq(cal.ap, 2, "no AP burned on the refused duplicate")

@@ -136,6 +136,9 @@ func refresh() -> void:
 	var w = game.world
 	if not w.characters.has(selected_char) or not w.characters[selected_char].alive:
 		selected_char = w.player_id
+	# Tooltips evaluate data expressions that may roll dice (chance/rand). Showing
+	# them must not advance the simulation's random stream.
+	var rng_state: int = w.rng.state
 	_build_top()
 	_build_left()
 	_build_selected()
@@ -145,6 +148,7 @@ func refresh() -> void:
 	map_view.world = w
 	map_view.queue_redraw()
 	_build_modal()
+	w.rng.state = rng_state
 
 func term(k: String) -> String:
 	return game.db.term(k)
