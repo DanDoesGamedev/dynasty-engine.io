@@ -49,6 +49,27 @@ func test_uid_never_collides_with_scenario_ids() -> void:
 
 # --------------------------------------------------------------------- actions
 
+func test_scheme_action_without_character_target_is_safe() -> void:
+	var g = mini_game()
+	var w = g.world
+	w.db.defs["actions"]["bad_scheme"] = {"id": "bad_scheme", "name": "Bad", "target": "none",
+		"scheme": "murder", "cost": {"ap": 1}}
+	var r: Dictionary = g.perform("bad_scheme")
+	check(not r.get("ok", false) or r.get("outcome", "") != "scheme_started", "no scheme without a target")
+	check(w.schemes.is_empty(), "no scheme record created")
+
+func test_validator_rejects_scheme_action_without_character_target() -> void:
+	var db = mini_db()
+	db.defs["actions"]["bad_scheme"] = {"id": "bad_scheme", "name": "Bad", "target": "none", "scheme": "murder"}
+	var errs: Array = db.validate()
+	var found := false
+	for e in errs:
+		if str(e).find("bad_scheme") >= 0:
+			found = true
+	check(found, "validator flags it: %s" % str(errs))
+
+# ---------------------------------------------------------------------- events
+
 func test_event_trigger_recursion_is_bounded() -> void:
 	var g = mini_game()
 	var w = g.world
@@ -60,6 +81,64 @@ func test_event_trigger_recursion_is_bounded() -> void:
 	check(true, "returned without overflowing the stack")
 
 # ------------------------------------------------------------ org / leadership
+
+func test_set_leader_rejects_dead_character() -> void:
+	var g = mini_game()
+	var w = g.world
+	var cal = w.get_char("cal")
+	L.kill(w, w.get_char("bo"), "test")
+	Expr.run([["set_leader", "#o_a", "#bo"]], Expr.make_ctx(w))
+	eq(w.get_org("o_a").leader_id, "arn", "dead character cannot be installed")
+	check(Inv.check(w).is_empty(), "invariants: %s" % str(Inv.check(w)))
+	check(cal.alive, "sanity")
+
+func test_cannot_join_or_own_via_dissolved_org() -> void:
+	var g = mini_game()
+	var w = g.world
+	Succ.dissolve(w, w.get_org("o_b"))
+	Expr.run([["join_org", "#bo", "#o_b"], ["transfer_territory", "#t1", "#o_b"]], Expr.make_ctx(w))
+	eq(w.get_char("bo").org_id, "o_a", "cannot join a dissolved org")
+	eq(w.get_territory("t1").owner_id, "o_a", "cannot give land to a dissolved org")
+	check(Inv.check(w).is_empty(), "invariants: %s" % str(Inv.check(w)))
+
+func test_living_player_leaving_leadership_keeps_control() -> void:
+	var g = mini_game()
+	var w = g.world
+	Expr.run([["leave_org", "#arn"]], Expr.make_ctx(w))
+	eq(w.player_id, "arn", "player is alive and stays the player")
+	eq(w.get_org("o_a").leader_id, "bo", "heir leads the org")
+	check(not w.game_over, "game continues")
+
+# ------------------------------------------------------------------ validator
+
+func test_validator_checks_succession_pools_and_event_triggers() -> void:
+	var db = mini_db()
+	db.defs["succession"]["bad"] = {"id": "bad", "name": "Bad", "pools": ["not_a_pool"]}
+	db.defs["events"]["typo"] = {"id": "typo", "title": "T", "trigger": "on_trun"}
+	db.defs["events"]["ghost"] = {"id": "ghost", "title": "T", "trigger": "on_action:no_such_action"}
+	var errs := "\n".join(db.validate())
+	check(errs.find("not_a_pool") >= 0, "bad pool flagged")
+	check(errs.find("on_trun") >= 0, "bad trigger flagged")
+	check(errs.find("no_such_action") >= 0, "bad trigger ref flagged")
+
+func test_validator_checks_scenario_org_leader_membership() -> void:
+	var db = mini_db()
+	var sc = db.get_def("scenarios", "vale")
+	for c in sc["characters"]:
+		if c["id"] == "cal":
+			c["org"] = "o_a"   # leader of o_b now belongs to o_a
+	var errs := "\n".join(db.validate())
+	check(errs.find("o_b") >= 0 and errs.find("member") >= 0, "leader outside own org flagged: %s" % errs)
+
+func test_variadic_minus_min_max_need_an_argument() -> void:
+	var db = mini_db()
+	db.defs["opinion_rules"]["bad"] = {"id": "bad", "value": ["-"]}
+	var errs := "\n".join(db.validate())
+	check(errs.find("'-'") >= 0, "empty minus flagged: %s" % errs)
+	var w = mini_game().world
+	var ctx := Expr.make_ctx(w)
+	eq(Expr.num(["-"], ctx), 0.0, "empty minus is harmless at runtime")
+	eq(Expr.num(["min"], ctx), 0.0, "empty min is finite")
 
 func test_core_tunables_cover_every_engine_lookup() -> void:
 	var rx := RegEx.new()

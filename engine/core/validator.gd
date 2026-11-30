@@ -82,11 +82,48 @@ static func validate(db) -> Array:
 				db.warnings.append("traits.%s: opposite '%s' does not list it back" % [t["id"], o])
 	for s in db.all("scenarios"):
 		_check_scenario(db, s, errs)
+	_check_semantics(db, errs)
 	if db.ids("genders").is_empty():
 		errs.append("theme defines no genders (genders.json)")
 	if db.ids("scenarios").is_empty():
 		errs.append("theme defines no scenarios")
 	return errs
+
+const EVENT_TRIGGERS := ["on_turn", "on_death", "on_birth", "on_adult", "on_marriage",
+	"on_succession", "manual"]
+## prefix -> definition category the suffix must name
+const EVENT_TRIGGER_REFS := {"on_action:": "actions", "on_action_failed:": "actions",
+	"on_scheme:": "schemes", "on_scheme_discovered:": "schemes"}
+const EVENT_SCOPES := ["player", "characters", "org_leaders", "none"]
+const PLAYER_FOLLOWS := ["house", "org", "any"]
+
+## Rules that the per-field schema cannot express: data that loads and
+## type-checks but would error, or silently never work, at runtime.
+static func _check_semantics(db, errs: Array) -> void:
+	for a in db.all("actions"):
+		if a.has("scheme") and str(a.get("target", "none")) != "character":
+			errs.append("actions.%s: a scheme action needs target \"character\"" % a["id"])
+	for sd in db.all("succession"):
+		for p in sd.get("pools", []):
+			if not POOL_KINDS.has(str(p)):
+				errs.append("succession.%s: unknown pool '%s'" % [sd["id"], p])
+	for e in db.all("events"):
+		var trig := str(e.get("trigger", "manual"))
+		var ok: bool = EVENT_TRIGGERS.has(trig)
+		for prefix in EVENT_TRIGGER_REFS:
+			if trig.begins_with(prefix):
+				ok = true
+				var ref := trig.substr(prefix.length())
+				if not db.has_def(EVENT_TRIGGER_REFS[prefix], ref):
+					errs.append("events.%s: trigger '%s' names unknown %s '%s'" % [e["id"], trig,
+						str(EVENT_TRIGGER_REFS[prefix]).trim_suffix("s"), ref])
+		if not ok:
+			errs.append("events.%s: unknown trigger '%s'" % [e["id"], trig])
+		if e.has("scope") and not EVENT_SCOPES.has(str(e["scope"])):
+			errs.append("events.%s: unknown scope '%s'" % [e["id"], e["scope"]])
+	var lc: Dictionary = db.single("lifecycle")
+	if lc.has("player_follows") and not PLAYER_FOLLOWS.has(str(lc["player_follows"])):
+		errs.append("lifecycle.player_follows: must be one of %s" % str(PLAYER_FOLLOWS))
 
 static func _where(cat: String, def: Dictionary) -> String:
 	return "%s.%s" % [cat, def.get("id", "?")]
@@ -328,6 +365,8 @@ static func _check_scenario(db, s: Dictionary, errs: Array) -> void:
 		if typeof(o) != TYPE_DICTIONARY or not o.has("id") or not o.has("name"):
 			errs.append("%s.orgs: each org needs id and name" % w)
 			continue
+		if orgs.has(str(o["id"])):
+			errs.append("%s.orgs: duplicate id '%s'" % [w, o["id"]])
 		orgs[str(o["id"])] = o
 		if o.has("succession") and not db.has_def("succession", str(o["succession"])):
 			errs.append("%s.orgs.%s: unknown succession '%s'" % [w, o["id"], o["succession"]])
@@ -336,6 +375,8 @@ static func _check_scenario(db, s: Dictionary, errs: Array) -> void:
 		if typeof(c) != TYPE_DICTIONARY or not c.has("id"):
 			errs.append("%s.characters: each character needs an id" % w)
 			continue
+		if chars.has(str(c["id"])):
+			errs.append("%s.characters: duplicate id '%s'" % [w, c["id"]])
 		chars[str(c["id"])] = c
 	var terrs := {}
 	for t in s.get("territories", []):
@@ -344,8 +385,12 @@ static func _check_scenario(db, s: Dictionary, errs: Array) -> void:
 			continue
 		terrs[str(t["id"])] = t
 	for o in orgs.values():
-		if o.has("leader") and not chars.has(str(o["leader"])):
+		if not o.has("leader"):
+			errs.append("%s.orgs.%s: an organisation needs a leader" % [w, o["id"]])
+		elif not chars.has(str(o["leader"])):
 			errs.append("%s.orgs.%s: leader '%s' is not a scenario character" % [w, o["id"], o["leader"]])
+		elif str(chars[str(o["leader"])].get("org", "")) != str(o["id"]):
+			errs.append("%s.orgs.%s: leader '%s' must be a member of it (set the character's org)" % [w, o["id"], o["leader"]])
 		if o.has("parent") and not orgs.has(str(o["parent"])):
 			errs.append("%s.orgs.%s: unknown parent org '%s'" % [w, o["id"], o["parent"]])
 	for c in chars.values():
@@ -374,6 +419,8 @@ static func _check_scenario(db, s: Dictionary, errs: Array) -> void:
 			errs.append("%s: unknown template '%s'" % [cw, c["template"]])
 	for t in terrs.values():
 		var tw := "%s.territories.%s" % [w, t["id"]]
+		if t.has("pos") and (typeof(t["pos"]) != TYPE_ARRAY or t["pos"].size() < 2):
+			errs.append("%s: pos must be [x, y]" % tw)
 		if not db.has_def("territory_types", str(t.get("type", ""))):
 			errs.append("%s: unknown territory type '%s'" % [tw, t.get("type", "")])
 		if t.has("owner") and str(t["owner"]) != "" and not orgs.has(str(t["owner"])):

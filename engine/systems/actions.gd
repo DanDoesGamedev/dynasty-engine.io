@@ -59,6 +59,8 @@ static func check(world, actor, act_id: String, target = null, territory = null)
 	if kind == "character" and target == actor:
 		return "Cannot target yourself"
 	var ctx := ctx_for(world, actor, act, target, territory)
+	if act.has("scheme") and not (ctx.get("target") is Character):
+		return "Needs a character"
 	if int(actor.cooldowns.get(act_id, 0)) > world.turn:
 		return "Available in %d turns" % (int(actor.cooldowns[act_id]) - world.turn)
 	if act.has("available") and not Expr.cond(act["available"], ctx):

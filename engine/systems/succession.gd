@@ -45,7 +45,9 @@ static func find_heir(world, org, deceased):
 ## Called when an org's leader dies or leaves it.
 static func on_leader_lost(world, org, old_leader) -> void:
 	var heir = find_heir(world, org, old_leader)
-	var was_player: bool = old_leader.id == world.player_id
+	# Only a dead player is replaced. A living leader who merely walks away (or is
+	# promoted elsewhere) stays the player's character.
+	var was_player: bool = old_leader.id == world.player_id and not old_leader.alive
 	if heir == null:
 		dissolve(world, org)
 		if was_player:
@@ -58,6 +60,8 @@ static func on_leader_lost(world, org, old_leader) -> void:
 		player_lost(world, old_leader, heir)
 
 static func install_leader(world, org, c) -> void:
+	if c == null or not c.alive or org == null or not org.alive:
+		return
 	Sys.offices().vacate(world, c)
 	if c.org_id != org.id:
 		var prev = world.orgs.get(c.org_id)
