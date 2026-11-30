@@ -1,0 +1,311 @@
+[
+ {
+  "id": "plan_heist",
+  "name": "Plan a Heist",
+  "category": "money",
+  "target": "character",
+  "order": 20,
+  "scheme": "heist",
+  "desc": "A big job against a rival boss's money. Takes several seasons; strong crew members speed it up.",
+  "available": [
+   "is_leader",
+   "actor"
+  ],
+  "valid": [
+   "and",
+   [
+    "is_leader",
+    "target"
+   ],
+   [
+    "not",
+    [
+     "same_org",
+     "actor",
+     "target"
+    ]
+   ],
+   [
+    "not",
+    [
+     "in_scheme",
+     "actor",
+     "heist"
+    ]
+   ]
+  ],
+  "cost": {
+   "ap": 1,
+   "money": 60
+  },
+  "ai_weight": [
+   "if",
+   [
+    ">=",
+    [
+     "res",
+     "target",
+     "money"
+    ],
+    200
+   ],
+   1,
+   0.2
+  ]
+ },
+ {
+  "id": "cop_on_payroll",
+  "name": "Put a Cop on the Payroll",
+  "category": "law",
+  "target": "none",
+  "order": 21,
+  "desc": "Each cop on the payroll cuts Family heat every season but costs upkeep. Max 3.",
+  "available": [
+   "is_leader",
+   "actor"
+  ],
+  "valid": [
+   "<",
+   [
+    "var",
+    "org",
+    "cops",
+    0
+   ],
+   3
+  ],
+  "cost": {
+   "ap": 1,
+   "money": 120
+  },
+  "on_success": [
+   [
+    "add_var",
+    "org",
+    "cops",
+    1
+   ],
+   [
+    "log",
+    "{actor.name} has another cop on the payroll."
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    ">=",
+    [
+     "res",
+     "actor",
+     "heat"
+    ],
+    30
+   ],
+   1.5,
+   0.3
+  ]
+ },
+ {
+  "id": "sit_down",
+  "name": "Call a Sit-down",
+  "category": "social",
+  "target": "character",
+  "order": 22,
+  "desc": "Bosses meet on neutral ground. If they come, both sides cool off.",
+  "available": [
+   "is_leader",
+   "actor"
+  ],
+  "valid": [
+   "and",
+   [
+    "is_leader",
+    "target"
+   ],
+   [
+    "not",
+    [
+     "same_org",
+     "actor",
+     "target"
+    ]
+   ]
+  ],
+  "cost": {
+   "ap": 1,
+   "money": 20
+  },
+  "accept": [
+   "+",
+   15,
+   [
+    "opinion",
+    "target",
+    "actor"
+   ],
+   [
+    "/",
+    [
+     "stat",
+     "actor",
+     "charm"
+    ],
+    1
+   ],
+   [
+    "/",
+    [
+     "res",
+     "actor",
+     "respect"
+    ],
+    10
+   ]
+  ],
+  "on_success": [
+   [
+    "add_opinion",
+    "target",
+    "actor",
+    [
+     "+",
+     15,
+     [
+      "*",
+      2,
+      [
+       "stat",
+       "actor",
+       "charm"
+      ]
+     ]
+    ],
+    32,
+    "Sit-down"
+   ],
+   [
+    "add_opinion",
+    "actor",
+    "target",
+    15,
+    32,
+    "Sit-down"
+   ],
+   [
+    "log",
+    "{actor.name} and {target.name} sat down together."
+   ]
+  ],
+  "on_decline": [
+   [
+    "add_res",
+    "actor",
+    "respect",
+    -2
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    "<",
+    [
+     "opinion",
+     "actor",
+     "target"
+    ],
+    -30
+   ],
+   [
+    "if",
+    [
+     "has_trait",
+     "actor",
+     "cool_headed"
+    ],
+    2,
+    0.6
+   ],
+   0
+  ]
+ },
+ {
+  "id": "welcome_in",
+  "name": "Bring Into the Family",
+  "category": "family",
+  "target": "character",
+  "order": 23,
+  "desc": "Offer a civilian a place in the Family.",
+  "available": [
+   "is_leader",
+   "actor"
+  ],
+  "valid": [
+   "and",
+   [
+    "is_adult",
+    "target"
+   ],
+   [
+    "not",
+    [
+     "has_org",
+     "target"
+    ]
+   ]
+  ],
+  "cost": {
+   "ap": 1,
+   "money": 30
+  },
+  "accept": [
+   "+",
+   5,
+   [
+    "opinion",
+    "target",
+    "actor"
+   ],
+   [
+    "/",
+    [
+     "res",
+     "actor",
+     "respect"
+    ],
+    5
+   ]
+  ],
+  "on_success": [
+   [
+    "join_org",
+    "target",
+    "actor"
+   ],
+   [
+    "add_opinion",
+    "target",
+    "actor",
+    15,
+    24,
+    "Took me in"
+   ],
+   [
+    "log",
+    "{target.name} joined the {actor.org.name}."
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    "<",
+    [
+     "members",
+     "actor"
+    ],
+    9
+   ],
+   1,
+   0
+  ]
+ }
+]

@@ -1,0 +1,143 @@
+[
+ {
+  "id": "heist",
+  "name": "Heist",
+  "desc": "Plan a job against a rival Family's money.",
+  "progress": [
+   "+",
+   10,
+   [
+    "*",
+    2,
+    [
+     "stat",
+     "actor",
+     "cunning"
+    ]
+   ],
+   [
+    "*",
+    2,
+    [
+     "count",
+     [
+      "org_members",
+      "actor"
+     ],
+     [
+      ">=",
+      [
+       "stat",
+       "it",
+       "muscle"
+      ],
+      6
+     ]
+    ]
+   ]
+  ],
+  "discovery": [
+   "clamp",
+   [
+    "-",
+    14,
+    [
+     "/",
+     [
+      "stat",
+      "actor",
+      "cunning"
+     ],
+     2
+    ]
+   ],
+   3,
+   30
+  ],
+  "max_turns": 10,
+  "on_success": [
+   [
+    "add_res",
+    "actor",
+    "money",
+    [
+     "+",
+     120,
+     [
+      "/",
+      [
+       "res",
+       "target",
+       "money"
+      ],
+      3
+     ]
+    ]
+   ],
+   [
+    "add_res",
+    "target",
+    "money",
+    [
+     "-",
+     [
+      "/",
+      [
+       "res",
+       "target",
+       "money"
+      ],
+      3
+     ]
+    ]
+   ],
+   [
+    "add_res",
+    "actor",
+    "respect",
+    6
+   ],
+   [
+    "add_res",
+    "actor.org",
+    "heat",
+    12
+   ],
+   [
+    "add_opinion",
+    "target",
+    "actor",
+    -35,
+    60,
+    "Robbed me"
+   ],
+   [
+    "log",
+    "{actor.name}'s crew hit the {target.org.name}'s counting room."
+   ]
+  ],
+  "on_failure": [
+   [
+    "log",
+    "{actor.name}'s heist on the {target.org.name} never came together."
+   ]
+  ],
+  "on_discovered": [
+   [
+    "add_opinion",
+    "target",
+    "actor",
+    -25,
+    40,
+    "Planned to rob me"
+   ],
+   [
+    "add_hook",
+    "target",
+    "actor",
+    1,
+    32
+   ]
+  ]
+ }
+]
