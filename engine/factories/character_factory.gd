@@ -9,7 +9,7 @@ const Expr = preload("res://engine/core/expr.gd")
 
 static func create(world, spec: Dictionary):
 	var c = Character.new()
-	c.id = str(spec.get("id", world.uid("c")))
+	c.id = str(spec["id"]) if spec.has("id") else world.uid("c")
 	c.gender = str(spec.get("gender", random_gender(world)))
 	c.name = str(spec.get("name", random_name(world, c.gender)))
 	c.house_id = str(spec.get("house", ""))

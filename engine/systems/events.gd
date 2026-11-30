@@ -68,6 +68,17 @@ static func _off_cooldown(world, e: Dictionary, actor) -> bool:
 	return world.turn - int(world.event_history[k]) >= cd
 
 static func fire(world, event_id: String, ctx: Dictionary) -> bool:
+	## Events can trigger events (trigger_event, marry -> on_marriage ...). Data
+	## cycles are cut at event_max_depth instead of overflowing the stack.
+	if world.event_depth >= world.db.tuni("event_max_depth"):
+		world.count("event_depth_capped")
+		return false
+	world.event_depth += 1
+	var fired: bool = _fire(world, event_id, ctx)
+	world.event_depth -= 1
+	return fired
+
+static func _fire(world, event_id: String, ctx: Dictionary) -> bool:
 	var e = world.db.get_def("events", event_id)
 	if e == null:
 		push_error("unknown event '%s'" % event_id)

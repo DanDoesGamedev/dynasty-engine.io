@@ -420,7 +420,7 @@ func _build_people() -> void:
 			list = w.members(p.org_id) if p != null else []
 		"family":
 			list = w.relatives(p) if p != null else []
-			if p != null:
+			if p != null and p.house_id != "":
 				for c in w.alive_chars():
 					if c.house_id == p.house_id and c != p and not list.has(c):
 						list.append(c)
