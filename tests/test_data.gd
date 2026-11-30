@@ -33,3 +33,34 @@ func test_missing_theme() -> void:
 	var db = DataDB.new()
 	check(not db.load_theme("does_not_exist"), "missing theme fails")
 	check(db.errors.size() > 0, "error reported")
+
+func _copy_dir(src: String, dst: String) -> void:
+	DirAccess.make_dir_recursive_absolute(dst)
+	for f in DirAccess.get_files_at(src):
+		DirAccess.copy_absolute(src.path_join(f), dst.path_join(f))
+	for d in DirAccess.get_directories_at(src):
+		_copy_dir(src.path_join(d), dst.path_join(d))
+
+func _rm_dir(p: String) -> void:
+	for f in DirAccess.get_files_at(p):
+		DirAccess.remove_absolute(p.path_join(f))
+	for d in DirAccess.get_directories_at(p):
+		_rm_dir(p.path_join(d))
+	DirAccess.remove_absolute(p)
+
+func test_user_theme_folder_is_discovered() -> void:
+	var dst := "user://themes/usermod_test"
+	_copy_dir(MINI, dst)
+	var meta := '{"id": "usermod_test", "name": "User Mod", "playable": true}'
+	var f := FileAccess.open(dst.path_join("theme.json"), FileAccess.WRITE)
+	f.store_string(meta)
+	f.close()
+	var found := false
+	for t in DataDB.list_themes():
+		if t["id"] == "usermod_test":
+			found = true
+	check(found, "user:// theme listed in menu")
+	var db = DataDB.new()
+	check(db.load_theme("usermod_test"), "user theme loads: %s" % str(db.errors))
+	eq(db.validate().size(), 0, "user theme validates")
+	_rm_dir(dst)
