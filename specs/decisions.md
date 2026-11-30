@@ -28,3 +28,11 @@
   random) instead of scanning everyone — keeps turn cost roughly linear in AI actors.
 - **Player-targeted requests** (`ask_player: true`) become a synthetic `_ask` pending event,
   so the UI only has one modal path.
+
+## 2026-11-30 — v0.4 UI
+- **UI fully code-built** (`ui/*.gd`), look-and-feel numbers in `ui/ui_tunables.json` (hot-reloadable).
+- Wrapping labels only inside vertical containers (`Style.para`); in HBoxes they collapse to
+  one character wide. Plain `Style.label` never wraps.
+- Test runner awaits the first frame so UI nodes added by tests get `_ready` immediately;
+  UI tests drive real buttons via `pressed.emit()`.
+- Screenshots: `xvfb-run ... --rendering-driver opengl3 -s res://tools/screenshot.gd`.

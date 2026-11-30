@@ -17,12 +17,12 @@ var err: Label
 var _db
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var bg := Panel.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	var cc := CenterContainer.new()
-	cc.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(cc)
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size.x = Style.n("menu_width")
@@ -35,7 +35,7 @@ func _ready() -> void:
 	theme_list.custom_minimum_size.y = Style.n("list_height") / 2
 	theme_list.item_selected.connect(_on_theme)
 	v.add_child(theme_list)
-	desc = Style.label("", "text", "small_font_size")
+	desc = Style.para("", "text", "small_font_size")
 	v.add_child(desc)
 	var row := Style.hbox()
 	row.add_child(Style.label("Scenario"))
@@ -61,7 +61,7 @@ func _ready() -> void:
 	btns.add_child(Style.button("Continue (load save)", _on_load))
 	btns.add_child(Style.button("Quit", func(): get_tree().quit()))
 	v.add_child(btns)
-	err = Style.label("", "bad", "small_font_size")
+	err = Style.para("", "bad", "small_font_size")
 	v.add_child(err)
 	themes = DataDB.list_themes()
 	for t in themes:

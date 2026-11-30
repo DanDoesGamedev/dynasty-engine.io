@@ -52,4 +52,4 @@ func _swap(n: Control) -> void:
 		current.queue_free()
 	current = n
 	add_child(n)
-	n.set_anchors_preset(Control.PRESET_FULL_RECT)
+	n.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

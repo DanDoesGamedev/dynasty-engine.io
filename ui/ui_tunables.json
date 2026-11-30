@@ -21,7 +21,7 @@
 	"map_node_radius": 24,
 	"map_edge_width": 3,
 	"map_padding": 70,
-	"map_label_offset": 40,
+	"map_label_offset": 46,
 	"ring_width": 3,
 	"corner_radius": 6,
 	"margin": 8,

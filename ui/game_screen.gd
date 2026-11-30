@@ -32,12 +32,12 @@ var toast: Label
 var _log_shown := 0
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var bg := Panel.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	var root := Style.vbox()
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(root)
 	top = Style.hbox()
 	var top_panel := PanelContainer.new()
@@ -54,6 +54,7 @@ func _ready() -> void:
 	body.add_child(lp)
 	# Centre + right
 	var body2 := HSplitContainer.new()
+	body2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body.add_child(body2)
 	var centre := VSplitContainer.new()
 	centre.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -89,15 +90,15 @@ func _ready() -> void:
 	right_tabs.add_child(s3)
 	# Modal layer
 	modal_layer = Control.new()
-	modal_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	modal_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	modal_layer.mouse_filter = Control.MOUSE_FILTER_STOP
 	modal_layer.visible = false
 	var dim := ColorRect.new()
 	dim.color = Color(0, 0, 0, 0.6)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	modal_layer.add_child(dim)
 	var cc := CenterContainer.new()
-	cc.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	modal_layer.add_child(cc)
 	modal = PanelContainer.new()
 	modal.custom_minimum_size.x = Style.n("modal_width")
@@ -183,7 +184,7 @@ func _build_left() -> void:
 		left_box.add_child(Style.title(org.name))
 		var info := "%s: %s   %s: %d   %s: %d" % [term("leader"), w.leader_of(org).name if w.leader_of(org) != null else "-",
 			term("members"), w.members(org.id).size(), term("territories"), w.territories_of(org.id).size()]
-		left_box.add_child(Style.label(info, "muted", "small_font_size"))
+		left_box.add_child(Style.para(info, "muted", "small_font_size"))
 		for r in game.db.all("resources"):
 			if str(r.get("scope", "")) == "org" and not r.get("hidden", false):
 				left_box.add_child(Style.label("%s: %d" % [r["name"], int(Expr.get_res(w, org, r["id"]))], "text", "small_font_size"))
@@ -213,7 +214,7 @@ func _offices_panel(box: VBoxContainer, org, is_leader: bool) -> void:
 		for h in holders:
 			var tt = w.get_territory(h.office_target)
 			names.append(h.name + (" @ " + tt.name if tt != null else ""))
-		var l := Style.label("%s (%d/%d): %s" % [od["name"], holders.size(), int(od.get("slots", 1)),
+		var l := Style.para("%s (%d/%d): %s" % [od["name"], holders.size(), int(od.get("slots", 1)),
 			", ".join(names) if not names.is_empty() else "—"], "text", "small_font_size")
 		l.tooltip_text = str(od.get("desc", ""))
 		l.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -226,7 +227,7 @@ func _char_sheet(box: VBoxContainer, c) -> void:
 	var head := "%s, %d" % [c.full_name(w), c.age(w)]
 	if not c.alive:
 		head += " (dead: %s)" % c.death_cause
-	box.add_child(Style.label(head, "text"))
+	box.add_child(Style.para(head, "text"))
 	var org = w.org_of(c)
 	var od = game.db.get_def("offices", c.office_id)
 	var role := ""
@@ -240,7 +241,7 @@ func _char_sheet(box: VBoxContainer, c) -> void:
 		if s.get("hidden", false):
 			continue
 		stats += "%s %d   " % [s.get("short", s["name"]), int(round(c.get_stat(w, s["id"])))]
-	box.add_child(Style.label(stats, "text", "small_font_size"))
+	box.add_child(Style.para(stats, "text", "small_font_size"))
 	var tr := Style.hbox()
 	tr.add_child(Style.label(term("traits") + ":", "muted", "small_font_size"))
 	var flow := HFlowContainer.new()
@@ -262,7 +263,7 @@ func _char_sheet(box: VBoxContainer, c) -> void:
 	for r in game.db.all("resources"):
 		if str(r.get("scope", "character")) == "character" and not r.get("hidden", false):
 			res += "%s %d   " % [r.get("short", r["name"]), int(Expr.get_res(w, c, r["id"]))]
-	box.add_child(Style.label(res, "muted", "small_font_size"))
+	box.add_child(Style.para(res, "muted", "small_font_size"))
 	# Family links
 	var fam := HFlowContainer.new()
 	for pair in [["spouse", c.spouse_id], ["father", c.father_id], ["mother", c.mother_id]]:
@@ -279,6 +280,7 @@ func _char_sheet(box: VBoxContainer, c) -> void:
 func _char_link(text: String, id: String) -> Button:
 	var b := Style.button(text, _select_char.bind(id))
 	b.flat = true
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.add_theme_font_size_override("font_size", Style.n("small_font_size"))
 	return b
 
@@ -327,14 +329,14 @@ func _territory_panel(t) -> void:
 	sel_box.add_child(Style.label("%s — %s" % [td.get("name", t.type) if td != null else t.type,
 		o.name if o != null else term("unclaimed")], "muted"))
 	if td != null and td.has("desc"):
-		sel_box.add_child(Style.label(str(td["desc"]), "text", "small_font_size"))
+		sel_box.add_child(Style.para(str(td["desc"]), "text", "small_font_size"))
 	var workers: Array = []
 	for c in w.alive_chars():
 		if c.office_target == t.id:
 			var od = game.db.get_def("offices", c.office_id)
 			workers.append("%s (%s)" % [c.name, od.get("name", c.office_id) if od != null else c.office_id])
 	if not workers.is_empty():
-		sel_box.add_child(Style.label(", ".join(workers), "text", "small_font_size"))
+		sel_box.add_child(Style.para(", ".join(workers), "text", "small_font_size"))
 	if o != null and w.leader_of(o) != null:
 		sel_box.add_child(_char_link("%s: %s" % [term("leader"), w.leader_of(o).name], w.leader_of(o).id))
 	_actions_panel(sel_box, "territory", null, t)
@@ -479,7 +481,7 @@ func _build_modal() -> void:
 	if w.game_over:
 		var v := Style.vbox()
 		v.add_child(Style.title(term("game_over")))
-		v.add_child(Style.label(w.game_over_reason))
+		v.add_child(Style.para(w.game_over_reason))
 		v.add_child(Style.button("Menu", func(): back_to_menu.emit()))
 		modal.add_child(v)
 		modal_layer.visible = true
@@ -491,7 +493,7 @@ func _build_modal() -> void:
 	var v2 := Style.vbox()
 	v2.add_child(Style.title(str(e["title"])))
 	if str(e.get("text", "")) != "":
-		v2.add_child(Style.label(str(e["text"])))
+		v2.add_child(Style.para(str(e["text"])))
 	for o in e["options"]:
 		var b := Style.button(str(o["text"]), _choose.bind(int(o["index"])), str(o.get("tooltip", "")))
 		v2.add_child(b)

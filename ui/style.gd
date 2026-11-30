@@ -54,7 +54,13 @@ static func label(text: String, color_key: String = "text", size_key: String = "
 	l.text = text
 	l.add_theme_color_override("font_color", c(color_key))
 	l.add_theme_font_size_override("font_size", n(size_key))
+	return l
+
+## Wrapping paragraph. Only use inside vertical containers (wraps to parent width).
+static func para(text: String, color_key: String = "text", size_key: String = "font_size") -> Label:
+	var l := label(text, color_key, size_key)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return l
 
 static func title(text: String) -> Label:
@@ -65,7 +71,6 @@ static func button(text: String, cb: Callable, tip: String = "") -> Button:
 	b.text = text
 	b.tooltip_text = tip
 	b.pressed.connect(cb)
-	b.clip_text = true
 	return b
 
 static func vbox() -> VBoxContainer:

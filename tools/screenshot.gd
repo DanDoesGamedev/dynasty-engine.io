@@ -15,8 +15,8 @@ func _initialize() -> void:
 	var seed_value := int(a[3]) if a.size() > 3 else 7
 	var holder := Control.new()
 	holder.theme = Style.build()
-	holder.size = Vector2(root.size)
 	root.add_child(holder)
+	holder.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	if mode == "menu":
 		var m = Menu.new()
 		holder.add_child(m)
@@ -32,7 +32,7 @@ func _initialize() -> void:
 		var gs = GameScreen.new()
 		gs.game = g
 		holder.add_child(gs)
-		gs.size = holder.size
+		await process_frame
 		if mode == "event":
 			var ev: Array = g.db.all("events")
 			for e in ev:
