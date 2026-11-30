@@ -250,6 +250,13 @@ func _intel_panel(box: VBoxContainer, p) -> void:
 				rows.append(["⚠ %s %s" % [o.name, term("hook_over_you")], o.id])
 	if rows.is_empty():
 		return
+	var seen := {}
+	var unique: Array = []
+	for r in rows:
+		if not seen.has(r[0]):
+			seen[r[0]] = true
+			unique.append(r)
+	rows = unique
 	box.add_child(HSeparator.new())
 	box.add_child(Style.title(term("intel")))
 	for r in rows:
