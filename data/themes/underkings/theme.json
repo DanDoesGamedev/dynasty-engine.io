@@ -1,4 +1,21 @@
-{"id": "underkings", "name": "Underkings",
+{
+ "id": "underkings",
+ "name": "Underkings",
  "description": "Empire City, 1931. Run a crime family across generations: rackets and turf, favours and fear, secrets that may not even be true. Stay too loud and the law comes for you; let the bloodline die and it's over.",
- "version": "0.5.0", "requires": [],
- "turn_names": ["Spring", "Summer", "Autumn", "Winter"]}
+ "version": "0.5.0",
+ "requires": [],
+ "turn_names": [
+  "Spring",
+  "Summer",
+  "Autumn",
+  "Winter"
+ ],
+ "help": [
+  "Keep your Family on top across generations. You play the Family: when your boss dies you continue as whoever takes the chair. If nobody can, it's over.",
+  "Money comes from turfs, Rackets (put members to work on a turf), your Bookkeeper, shakedowns, heists and hijackings.",
+  "Two kinds of police attention: Notoriety is on YOU (80+ and you can be arrested); Heat is on the whole Family (raids at 40, a task force at 60). Cool it with a Consigliere, paying a captain, cops on the payroll, owning Uptown, or lying low.",
+  "Respect makes people like you; Dread makes rivals fold but like you less.",
+  "Secrets can be lies. Dig Dirt to learn things, then Blackmail, Call In a Favour or Leak It. Whispering that someone is a rat works whether it's true or not.",
+  "Win condition (optional): hold 11 of the city's 14 turfs and you can retire as Boss of Bosses."
+ ]
+}

@@ -1,0 +1,14 @@
+[
+ {
+  "id": "marriage_alliance",
+  "_patch": true,
+  "ask_player": true,
+  "ask_text": "{actor.name} proposes a marriage between your families. Accept?"
+ },
+ {
+  "id": "sit_down",
+  "_patch": true,
+  "ask_player": true,
+  "ask_text": "{actor.name} wants to sit down with you on neutral ground."
+ }
+]

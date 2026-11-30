@@ -46,3 +46,31 @@ func test_save_load_continue_is_deterministic() -> void:
 	a.autoplay(6)
 	b.autoplay(6)
 	eq(JSON.stringify(b.save_dict(), "", true, true).md5_text(), JSON.stringify(a.save_dict(), "", true, true).md5_text(), "identical continuation")
+
+func test_boss_of_bosses_victory() -> void:
+	var g = load("res://engine/game.gd").new()
+	g.new_game("underkings", "", 6)
+	var w = g.world
+	for t in w.territories.values():
+		t.owner_id = "o_vitale"
+	load("res://engine/systems/events.gd").pulse(w)
+	var found := -1
+	for i in w.pending_events.size():
+		if w.pending_events[i]["event_id"] == "boss_of_bosses":
+			found = i
+	check(found >= 0, "victory offered at 11+ turfs")
+	if found >= 0:
+		g.choose(found, 0)
+		check(w.game_over, "game over")
+		check(w.game_over_reason.begins_with("Victory"), "as a victory: %s" % w.game_over_reason)
+
+func test_ai_marriage_offer_asks_player() -> void:
+	var g = load("res://engine/game.gd").new()
+	g.new_game("underkings", "", 6)
+	var w = g.world
+	var sean = w.get_char("sean")
+	var connie = w.get_char("connie")
+	load("res://engine/systems/opinion.gd").add_mod(w, connie, sean, 100, 10, "Test")
+	sean.ap = 3
+	var r: Dictionary = load("res://engine/systems/actions.gd").perform(w, sean, "sit_down", w.player())
+	eq(r.get("outcome", r.get("reason", "")), "asked", "sit-down asks the player")
