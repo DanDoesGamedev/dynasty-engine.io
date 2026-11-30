@@ -54,7 +54,7 @@ Key observation: CK3's own modding layer already separates *triggers* (condition
 | v0.6.1 | independent review fixes (Sonnet reviewer, branch `review/fable-1`) | suite green after merge | ✅ done |
 | v0.6.0 | small medieval theme (Crowns) proving agnosticism; stress/laws as pure data | both themes soak clean | ✅ done (Underkings depth moved to v0.7) |
 | v0.7.0 | Underkings depth (heists, payroll, sit-downs), Intel panel, review leftovers, log polish | full suite + soaks | ✅ done |
-| v0.8.0 | next: prune dead characters from hot paths, relations graph view, portraits, Underkings content pass with playtest notes | — | ☐ |
+| v0.8.0 | AI perf (identical hashes), portraits, Feelings, Dynasty tab, Help, autosave, search, legend, log links, lossless saves, export presets, new_theme/balance/ops tools — on `main`. **Remaining:** merge `review/sonnet-2` (Underkings balance review), then `feat/v0.8-underkings-goals` (victory, ask_player, help), soak 3 seeds, tag v0.8.0, rebuild guide PDF + bundle | full suite + soaks | ⏳ in progress |
 
 **Resume rule:** the first row not marked ✅ is the next job. Unfinished work lives on its
 `feat/*` branch; `main` only ever holds finished, green stages. Tags may be missing on the
