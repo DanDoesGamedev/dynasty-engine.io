@@ -21,6 +21,7 @@ static func end_turn(world) -> bool:
 	if not world.autoplay and not world.pending_events.is_empty():
 		return false
 	world.count("turns")
+	world.event_depth = 0  # safety: a script error mid-event can't leave events disabled
 	if world.autoplay:
 		var p = world.player()
 		if p != null and p.alive:
