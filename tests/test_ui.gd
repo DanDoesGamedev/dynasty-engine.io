@@ -106,3 +106,9 @@ func test_end_turn_autosaves() -> void:
 	check(FileAccess.file_exists(gs.autosave_path()), "autosave written")
 	DirAccess.remove_absolute(gs.autosave_path())
 	gs.queue_free()
+
+func test_log_line_click_selects_character() -> void:
+	var gs = _screen()
+	gs._on_meta("cal")
+	eq(gs.selected_char, "cal", "log link selects")
+	gs.queue_free()

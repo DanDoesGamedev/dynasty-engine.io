@@ -73,6 +73,7 @@ func _ready() -> void:
 	log_view.scroll_following = true
 	log_view.selection_enabled = true
 	log_view.meta_clicked.connect(_on_meta)
+	log_view.meta_underlined = false
 	lgp.add_child(log_view)
 	centre.add_child(lgp)
 	right_tabs = TabContainer.new()
@@ -549,7 +550,12 @@ func _build_log() -> void:
 			"death": col = "#d0584b" if e.get("who", []).has(w.player_id) else "#a06a64"
 			"gameover": col = "#d0584b"
 			"player", "succession": col = "#d4a64a"
-		log_view.append_text("[color=%s]T%d  %s[/color]\n" % [col, int(e["turn"]), str(e["text"]).replace("[", "[lb]")])
+		var who: Array = e.get("who", [])
+		var body := str(e["text"]).replace("[", "[lb]")
+		if not who.is_empty():
+			# Click a line to select the first character it involves.
+			body = "[url=%s]%s[/url]" % [str(who[0]), body]
+		log_view.append_text("[color=%s]T%d  %s[/color]\n" % [col, int(e["turn"]), body])
 	_log_shown = w.logbook.size()
 
 func _build_modal() -> void:
