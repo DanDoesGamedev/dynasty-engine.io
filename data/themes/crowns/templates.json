@@ -1,0 +1,30 @@
+[
+ {
+  "id": "courtier",
+  "gender": "random",
+  "age": [
+   18,
+   40
+  ],
+  "random_traits": 2,
+  "house": "new",
+  "stats": {
+   "diplomacy": [
+    2,
+    10
+   ],
+   "martial": [
+    2,
+    10
+   ],
+   "stewardship": [
+    2,
+    10
+   ],
+   "intrigue": [
+    2,
+    10
+   ]
+  }
+ }
+]

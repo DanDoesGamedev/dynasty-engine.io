@@ -1,0 +1,387 @@
+[
+ {
+  "id": "three_crowns",
+  "name": "The Three Crowns, 1066",
+  "player": "edmund",
+  "playable": [
+   "edmund",
+   "roland",
+   "isolde"
+  ],
+  "houses": [
+   {
+    "id": "h_ald",
+    "name": "Aldmere"
+   },
+   {
+    "id": "h_varn",
+    "name": "Varn"
+   },
+   {
+    "id": "h_sel",
+    "name": "Selwick"
+   }
+  ],
+  "orgs": [
+   {
+    "id": "o_ald",
+    "name": "Kingdom of Aldmere",
+    "leader": "edmund",
+    "color": "#8c2f39",
+    "vars": {
+     "tax": 1
+    }
+   },
+   {
+    "id": "o_varn",
+    "name": "Duchy of Varn",
+    "leader": "roland",
+    "color": "#2f4f8c",
+    "vars": {
+     "tax": 1
+    }
+   },
+   {
+    "id": "o_sel",
+    "name": "Earldom of Selwick",
+    "leader": "isolde",
+    "color": "#4f8c2f",
+    "vars": {
+     "tax": 1
+    },
+    "succession": "seniority"
+   }
+  ],
+  "territories": [
+   {
+    "id": "c_aldmere",
+    "name": "Aldmere",
+    "type": "city",
+    "owner": "o_ald",
+    "pos": [
+     300,
+     200
+    ],
+    "adj": [
+     "c_brook",
+     "c_fen",
+     "c_moor"
+    ]
+   },
+   {
+    "id": "c_brook",
+    "name": "Brookfield",
+    "type": "county",
+    "owner": "o_ald",
+    "pos": [
+     200,
+     150
+    ],
+    "adj": [
+     "c_west",
+     "c_fen",
+     "c_aldmere"
+    ]
+   },
+   {
+    "id": "c_fen",
+    "name": "Fenwick",
+    "type": "abbey",
+    "owner": "o_ald",
+    "pos": [
+     220,
+     260
+    ],
+    "adj": [
+     "c_west",
+     "c_selwick",
+     "c_aldmere",
+     "c_brook"
+    ]
+   },
+   {
+    "id": "c_varn",
+    "name": "Varn",
+    "type": "city",
+    "owner": "o_varn",
+    "pos": [
+     480,
+     120
+    ],
+    "adj": [
+     "c_hollow",
+     "c_ridge",
+     "c_moor"
+    ]
+   },
+   {
+    "id": "c_hollow",
+    "name": "Hollowmere",
+    "type": "county",
+    "owner": "o_varn",
+    "pos": [
+     420,
+     60
+    ],
+    "adj": [
+     "c_varn",
+     "c_moor"
+    ]
+   },
+   {
+    "id": "c_ridge",
+    "name": "Ironridge",
+    "type": "county",
+    "owner": "o_varn",
+    "pos": [
+     560,
+     200
+    ],
+    "adj": [
+     "c_marsh",
+     "c_varn",
+     "c_moor"
+    ]
+   },
+   {
+    "id": "c_selwick",
+    "name": "Selwick",
+    "type": "county",
+    "owner": "o_sel",
+    "pos": [
+     420,
+     320
+    ],
+    "adj": [
+     "c_marsh",
+     "c_fen",
+     "c_moor"
+    ]
+   },
+   {
+    "id": "c_marsh",
+    "name": "Marshend",
+    "type": "county",
+    "owner": "o_sel",
+    "pos": [
+     540,
+     330
+    ],
+    "adj": [
+     "c_ridge",
+     "c_selwick"
+    ]
+   },
+   {
+    "id": "c_moor",
+    "name": "Greymoor",
+    "type": "county",
+    "owner": "",
+    "pos": [
+     380,
+     190
+    ],
+    "adj": [
+     "c_varn",
+     "c_hollow",
+     "c_selwick",
+     "c_ridge",
+     "c_aldmere"
+    ]
+   },
+   {
+    "id": "c_west",
+    "name": "Westholt",
+    "type": "county",
+    "owner": "",
+    "pos": [
+     90,
+     210
+    ],
+    "adj": [
+     "c_brook",
+     "c_fen"
+    ]
+   }
+  ],
+  "characters": [
+   {
+    "id": "edmund",
+    "name": "Edmund",
+    "gender": "male",
+    "house": "h_ald",
+    "org": "o_ald",
+    "age": 44,
+    "stats": {
+     "diplomacy": 8,
+     "martial": 7,
+     "stewardship": 6,
+     "intrigue": 5
+    },
+    "traits": [
+     "honest",
+     "brave"
+    ],
+    "spouse": "matilda",
+    "resources": {
+     "gold": 150,
+     "prestige": 60
+    }
+   },
+   {
+    "id": "matilda",
+    "name": "Matilda",
+    "gender": "female",
+    "house": "h_ald",
+    "org": "o_ald",
+    "age": 40,
+    "stats": {
+     "diplomacy": 7,
+     "martial": 3,
+     "stewardship": 8,
+     "intrigue": 6
+    },
+    "traits": [
+     "kind"
+    ],
+    "spouse": "edmund"
+   },
+   {
+    "id": "harold",
+    "name": "Harold",
+    "gender": "male",
+    "house": "h_ald",
+    "org": "o_ald",
+    "age": 19,
+    "stats": {
+     "diplomacy": 5,
+     "martial": 9,
+     "stewardship": 4,
+     "intrigue": 3
+    },
+    "traits": [
+     "strong"
+    ],
+    "father": "edmund",
+    "mother": "matilda"
+   },
+   {
+    "id": "roland",
+    "name": "Roland",
+    "gender": "male",
+    "house": "h_varn",
+    "org": "o_varn",
+    "age": 52,
+    "stats": {
+     "diplomacy": 5,
+     "martial": 10,
+     "stewardship": 5,
+     "intrigue": 7
+    },
+    "traits": [
+     "cruel",
+     "zealous"
+    ],
+    "spouse": "gisela",
+    "resources": {
+     "gold": 120,
+     "prestige": 50
+    }
+   },
+   {
+    "id": "gisela",
+    "name": "Gisela",
+    "gender": "female",
+    "house": "h_varn",
+    "org": "o_varn",
+    "age": 45,
+    "stats": {
+     "diplomacy": 6,
+     "martial": 2,
+     "stewardship": 7,
+     "intrigue": 8
+    },
+    "traits": [
+     "deceitful"
+    ],
+    "spouse": "roland"
+   },
+   {
+    "id": "osric",
+    "name": "Osric",
+    "gender": "male",
+    "house": "h_varn",
+    "org": "o_varn",
+    "age": 23,
+    "stats": {
+     "diplomacy": 4,
+     "martial": 6,
+     "stewardship": 5,
+     "intrigue": 8
+    },
+    "traits": [
+     "deceitful"
+    ],
+    "father": "roland",
+    "mother": "gisela"
+   },
+   {
+    "id": "isolde",
+    "name": "Isolde",
+    "gender": "female",
+    "house": "h_sel",
+    "org": "o_sel",
+    "age": 36,
+    "stats": {
+     "diplomacy": 9,
+     "martial": 4,
+     "stewardship": 7,
+     "intrigue": 7
+    },
+    "traits": [
+     "diligent",
+     "cynical"
+    ],
+    "resources": {
+     "gold": 100,
+     "prestige": 40
+    }
+   },
+   {
+    "id": "tristan",
+    "name": "Tristan",
+    "gender": "male",
+    "house": "h_sel",
+    "org": "o_sel",
+    "age": 17,
+    "stats": {
+     "diplomacy": 5,
+     "martial": 5,
+     "stewardship": 6,
+     "intrigue": 6
+    },
+    "traits": [
+     "brave"
+    ],
+    "mother": "isolde"
+   }
+  ],
+  "generate": [
+   {
+    "template": "courtier",
+    "org": "o_ald",
+    "count": 3
+   },
+   {
+    "template": "courtier",
+    "org": "o_varn",
+    "count": 3
+   },
+   {
+    "template": "courtier",
+    "org": "o_sel",
+    "count": 3
+   }
+  ]
+ }
+]

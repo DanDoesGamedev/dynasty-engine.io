@@ -1,0 +1,12 @@
+{
+ "id": "crowns",
+ "name": "Crowns (medieval sample)",
+ "version": "0.6.0",
+ "description": "A small medieval realm game built from the same engine with zero code changes. Stress and tax laws are pure data.",
+ "turn_names": [
+  "Spring",
+  "Summer",
+  "Autumn",
+  "Winter"
+ ]
+}

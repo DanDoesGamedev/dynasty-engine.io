@@ -1,0 +1,137 @@
+[
+ {
+  "id": "brave",
+  "name": "Brave",
+  "opposites": [
+   "craven"
+  ],
+  "stats": {
+   "martial": 3
+  },
+  "random_weight": 2
+ },
+ {
+  "id": "craven",
+  "name": "Craven",
+  "opposites": [
+   "brave"
+  ],
+  "stats": {
+   "martial": -3
+  },
+  "random_weight": 2
+ },
+ {
+  "id": "kind",
+  "name": "Kind",
+  "opposites": [
+   "cruel"
+  ],
+  "stats": {
+   "diplomacy": 2
+  },
+  "random_weight": 2,
+  "ai_mult": {
+   "murder": 0
+  }
+ },
+ {
+  "id": "cruel",
+  "name": "Cruel",
+  "opposites": [
+   "kind"
+  ],
+  "stats": {
+   "intrigue": 2
+  },
+  "random_weight": 2,
+  "ai_mult": {
+   "murder": 3
+  }
+ },
+ {
+  "id": "honest",
+  "name": "Honest",
+  "opposites": [
+   "deceitful"
+  ],
+  "stats": {
+   "diplomacy": 2
+  },
+  "random_weight": 2
+ },
+ {
+  "id": "deceitful",
+  "name": "Deceitful",
+  "opposites": [
+   "honest"
+  ],
+  "stats": {
+   "intrigue": 3
+  },
+  "random_weight": 2
+ },
+ {
+  "id": "zealous",
+  "name": "Zealous",
+  "opposites": [
+   "cynical"
+  ],
+  "stats": {},
+  "random_weight": 2
+ },
+ {
+  "id": "cynical",
+  "name": "Cynical",
+  "opposites": [
+   "zealous"
+  ],
+  "stats": {
+   "intrigue": 1
+  },
+  "random_weight": 2
+ },
+ {
+  "id": "diligent",
+  "name": "Diligent",
+  "opposites": [
+   "lazy"
+  ],
+  "stats": {
+   "stewardship": 3
+  },
+  "random_weight": 2
+ },
+ {
+  "id": "lazy",
+  "name": "Lazy",
+  "opposites": [
+   "diligent"
+  ],
+  "stats": {
+   "stewardship": -2
+  },
+  "random_weight": 2
+ },
+ {
+  "id": "genius",
+  "name": "Genius",
+  "inherit_chance": 20,
+  "random_weight": 0.5,
+  "stats": {
+   "diplomacy": 3,
+   "martial": 3,
+   "stewardship": 3,
+   "intrigue": 3
+  }
+ },
+ {
+  "id": "strong",
+  "name": "Strong",
+  "inherit_chance": 25,
+  "random_weight": 1,
+  "stats": {
+   "martial": 3
+  }
+ }
+]

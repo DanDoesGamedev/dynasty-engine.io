@@ -1,0 +1,71 @@
+[
+ {
+  "id": "county",
+  "name": "County",
+  "color": "#7aa35a",
+  "per_turn": [
+   [
+    "add_res",
+    "territory.leader",
+    "gold",
+    [
+     "*",
+     3,
+     [
+      "var",
+      "territory.owner",
+      "tax",
+      1
+     ]
+    ]
+   ],
+   [
+    "add_res",
+    "territory.leader",
+    "prestige",
+    0.5
+   ]
+  ]
+ },
+ {
+  "id": "city",
+  "name": "City",
+  "color": "#c8b45a",
+  "per_turn": [
+   [
+    "add_res",
+    "territory.leader",
+    "gold",
+    [
+     "*",
+     5,
+     [
+      "var",
+      "territory.owner",
+      "tax",
+      1
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "abbey",
+  "name": "Abbey",
+  "color": "#d0d0e0",
+  "per_turn": [
+   [
+    "add_res",
+    "territory.leader",
+    "piety",
+    1
+   ],
+   [
+    "add_res",
+    "territory.leader",
+    "gold",
+    1
+   ]
+  ]
+ }
+]

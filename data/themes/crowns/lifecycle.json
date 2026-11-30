@@ -1,0 +1,26 @@
+{
+ "ai_actor": [
+  "and",
+  [
+   "is_adult",
+   "actor"
+  ],
+  [
+   "has_org",
+   "actor"
+  ],
+  [
+   "or",
+   [
+    "is_leader",
+    "actor"
+   ],
+   [
+    "has_office",
+    "actor",
+    "any"
+   ]
+  ]
+ ],
+ "player_follows": "house"
+}

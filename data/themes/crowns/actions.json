@@ -1,0 +1,597 @@
+[
+ {
+  "id": "sway",
+  "name": "Sway",
+  "target": "character",
+  "valid": [
+   "is_adult",
+   "target"
+  ],
+  "cost": {
+   "ap": 1
+  },
+  "on_success": [
+   [
+    "add_opinion",
+    "target",
+    "actor",
+    [
+     "+",
+     5,
+     [
+      "stat",
+      "actor",
+      "diplomacy"
+     ]
+    ],
+    16,
+    "Swayed"
+   ],
+   [
+    "if",
+    [
+     "has_trait",
+     "actor",
+     "cruel"
+    ],
+    [
+     [
+      "add_res",
+      "actor",
+      "stress",
+      5
+     ]
+    ]
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    "<",
+    [
+     "opinion",
+     "target",
+     "actor"
+    ],
+    10
+   ],
+   1,
+   0
+  ]
+ },
+ {
+  "id": "gift",
+  "name": "Send Gift",
+  "target": "character",
+  "valid": [
+   "is_adult",
+   "target"
+  ],
+  "cost": {
+   "ap": 1,
+   "gold": 40
+  },
+  "on_success": [
+   [
+    "add_opinion",
+    "target",
+    "actor",
+    25,
+    24,
+    "Gift"
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    ">=",
+    [
+     "res",
+     "actor",
+     "gold"
+    ],
+    120
+   ],
+   1,
+   0
+  ]
+ },
+ {
+  "id": "feast",
+  "name": "Hold a Feast",
+  "target": "none",
+  "available": [
+   "is_leader",
+   "actor"
+  ],
+  "cost": {
+   "ap": 1,
+   "gold": 60
+  },
+  "on_success": [
+   [
+    "add_res",
+    "actor",
+    "prestige",
+    8
+   ],
+   [
+    "add_res",
+    "actor",
+    "stress",
+    -20
+   ],
+   [
+    "for_each",
+    [
+     "org_members",
+     "actor"
+    ],
+    [
+     "true"
+    ],
+    [
+     [
+      "add_opinion",
+      "it",
+      "actor",
+      10,
+      16,
+      "Feast"
+     ]
+    ]
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    ">=",
+    [
+     "res",
+     "actor",
+     "stress"
+    ],
+    40
+   ],
+   3,
+   0.5
+  ]
+ },
+ {
+  "id": "pray",
+  "name": "Pray",
+  "target": "none",
+  "cost": {
+   "ap": 1
+  },
+  "on_success": [
+   [
+    "add_res",
+    "actor",
+    "piety",
+    3
+   ],
+   [
+    "add_res",
+    "actor",
+    "stress",
+    -10
+   ],
+   [
+    "if",
+    [
+     "has_trait",
+     "actor",
+     "cynical"
+    ],
+    [
+     [
+      "add_res",
+      "actor",
+      "stress",
+      12
+     ]
+    ]
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    "has_trait",
+    "actor",
+    "zealous"
+   ],
+   2,
+   0.3
+  ]
+ },
+ {
+  "id": "high_taxes",
+  "name": "Law: High Taxes",
+  "target": "none",
+  "available": [
+   "is_leader",
+   "actor"
+  ],
+  "valid": [
+   "<",
+   [
+    "var",
+    "org",
+    "tax",
+    1
+   ],
+   2
+  ],
+  "cost": {
+   "ap": 1
+  },
+  "on_success": [
+   [
+    "set_var",
+    "org",
+    "tax",
+    2
+   ],
+   [
+    "for_each",
+    [
+     "org_members",
+     "actor"
+    ],
+    [
+     "true"
+    ],
+    [
+     [
+      "add_opinion",
+      "it",
+      "actor",
+      -15,
+      40,
+      "High taxes"
+     ]
+    ]
+   ],
+   [
+    "if",
+    [
+     "has_trait",
+     "actor",
+     "kind"
+    ],
+    [
+     [
+      "add_res",
+      "actor",
+      "stress",
+      15
+     ]
+    ]
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    "<",
+    [
+     "res",
+     "actor",
+     "gold"
+    ],
+    40
+   ],
+   1,
+   0
+  ]
+ },
+ {
+  "id": "low_taxes",
+  "name": "Law: Low Taxes",
+  "target": "none",
+  "available": [
+   "is_leader",
+   "actor"
+  ],
+  "valid": [
+   ">=",
+   [
+    "var",
+    "org",
+    "tax",
+    1
+   ],
+   2
+  ],
+  "cost": {
+   "ap": 1
+  },
+  "on_success": [
+   [
+    "set_var",
+    "org",
+    "tax",
+    1
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    ">=",
+    [
+     "res",
+     "actor",
+     "gold"
+    ],
+    200
+   ],
+   1,
+   0
+  ]
+ },
+ {
+  "id": "invade",
+  "name": "Invade County",
+  "target": "territory",
+  "available": [
+   "is_leader",
+   "actor"
+  ],
+  "valid": [
+   "and",
+   [
+    "not",
+    [
+     "owns",
+     "actor",
+     "territory"
+    ]
+   ],
+   [
+    "adjacent_to_owned",
+    "territory",
+    "actor"
+   ],
+   [
+    ">=",
+    [
+     "res",
+     "actor",
+     "prestige"
+    ],
+    20
+   ]
+  ],
+  "cost": {
+   "ap": 2,
+   "gold": 80,
+   "prestige": 20
+  },
+  "success": [
+   "clamp",
+   [
+    "+",
+    50,
+    [
+     "*",
+     3,
+     [
+      "-",
+      [
+       "stat",
+       "actor",
+       "martial"
+      ],
+      [
+       "stat",
+       "target",
+       "martial"
+      ]
+     ]
+    ],
+    [
+     "*",
+     2,
+     [
+      "count",
+      [
+       "office_holders",
+       "actor",
+       "marshal"
+      ]
+     ]
+    ],
+    [
+     "if",
+     [
+      "exists",
+      "target"
+     ],
+     0,
+     30
+    ]
+   ],
+   5,
+   95
+  ],
+  "on_success": [
+   [
+    "transfer_territory",
+    "territory",
+    "actor"
+   ],
+   [
+    "add_res",
+    "actor",
+    "prestige",
+    15
+   ],
+   [
+    "add_opinion",
+    "target",
+    "actor",
+    -50,
+    80,
+    "Invaded my lands"
+   ],
+   [
+    "if",
+    [
+     "has_trait",
+     "actor",
+     "kind"
+    ],
+    [
+     [
+      "add_res",
+      "actor",
+      "stress",
+      10
+     ]
+    ]
+   ],
+   [
+    "log",
+    "{actor.name} has conquered {territory.name}."
+   ]
+  ],
+  "on_failure": [
+   [
+    "add_res",
+    "actor",
+    "prestige",
+    -10
+   ],
+   [
+    "log",
+    "{actor.name}'s invasion of {territory.name} failed."
+   ]
+  ],
+  "ai_weight": [
+   "if",
+   [
+    "exists",
+    "target"
+   ],
+   0.6,
+   2
+  ]
+ },
+ {
+  "id": "murder",
+  "name": "Murder",
+  "target": "character",
+  "scheme": "murder",
+  "available": [
+   "is_leader",
+   "actor"
+  ],
+  "valid": [
+   "and",
+   [
+    "is_adult",
+    "target"
+   ],
+   [
+    "not",
+    [
+     "same_house",
+     "actor",
+     "target"
+    ]
+   ]
+  ],
+  "cost": {
+   "ap": 1,
+   "gold": 50
+  },
+  "ai_weight": [
+   "if",
+   [
+    "<",
+    [
+     "opinion",
+     "actor",
+     "target"
+    ],
+    -40
+   ],
+   0.3,
+   0
+  ]
+ },
+ {
+  "id": "propose",
+  "name": "Propose Marriage",
+  "target": "character",
+  "valid": [
+   "and",
+   [
+    "is_adult",
+    "target"
+   ],
+   [
+    "not",
+    [
+     "is_married",
+     "target"
+    ]
+   ],
+   [
+    "not",
+    [
+     "is_married",
+     "actor"
+    ]
+   ],
+   [
+    "not",
+    [
+     "same_gender",
+     "actor",
+     "target"
+    ]
+   ],
+   [
+    "not",
+    [
+     "is_relative",
+     "actor",
+     "target"
+    ]
+   ]
+  ],
+  "cost": {
+   "ap": 1
+  },
+  "accept": [
+   "+",
+   [
+    "opinion",
+    "target",
+    "actor"
+   ],
+   [
+    "/",
+    [
+     "res",
+     "actor",
+     "prestige"
+    ],
+    10
+   ]
+  ],
+  "on_success": [
+   [
+    "marry",
+    "actor",
+    "target"
+   ],
+   [
+    "log",
+    "{actor.name} weds {target.name}."
+   ]
+  ],
+  "ai_weight": 2
+ }
+]
