@@ -120,6 +120,13 @@ static func _fire(world, event_id: String, ctx: Dictionary) -> bool:
 		if e.get("log", false) or (involved.has(world.player_id) and text != ""):
 			world.add_log("%s — %s" % [title, text] if text != "" else title, involved, str(e.get("kind", "event")))
 		return true
+	# A player event with a single available choice resolves itself (no pointless click),
+	# unless the event sets "always_ask".
+	if actor != null and world.is_player(actor) and visible.size() == 1 and not e.get("always_ask", false):
+		Expr.run(opts[visible[0]].get("effects", []), ctx)
+		world.add_log("%s — %s → %s" % [title, text, Text.render(str(opts[visible[0]]["text"]), ctx)], involved, str(e.get("kind", "event")))
+		world.count("events_autoresolved")
+		return true
 	if actor != null and world.is_player(actor):
 		var shown: Array = []
 		for i in visible:

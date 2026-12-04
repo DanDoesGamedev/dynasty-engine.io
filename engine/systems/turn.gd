@@ -35,6 +35,7 @@ static func end_turn(world) -> bool:
 		func(): Sys.schemes().tick(world),
 		func(): Sys.offices().tick(world),
 		func(): territories_tick(world),
+		func(): resources_tick(world),
 		func(): Sys.lifecycle().tick(world),
 		func(): Sys.events().pulse(world),
 		func(): Sys.knowledge().tick(world),
@@ -60,6 +61,26 @@ static func territories_tick(world) -> void:
 		var org = world.orgs.get(t.owner_id)
 		var leader = world.leader_of(org)
 		Expr.run(td["per_turn"], Expr.make_ctx(world, leader, null, {"territory": t, "org": org}))
+
+## Per-resource `decay` (value expression, added each turn; negative = decay).
+## Character resources: actor = holder. Org resources: actor = leader, org = the org.
+static func resources_tick(world) -> void:
+	for r in world.db.all("resources"):
+		if not r.has("decay"):
+			continue
+		var rid: String = r["id"]
+		if str(r.get("scope", "character")) == "org":
+			for o in world.alive_orgs():
+				var d := Expr.num(r["decay"], Expr.make_ctx(world, world.leader_of(o), null, {"org": o}))
+				if d != 0.0:
+					Expr.add_res(world, o, rid, d)
+		else:
+			for c in world.alive_chars():
+				if float(c.resources.get(rid, 0.0)) == 0.0:
+					continue
+				var d2 := Expr.num(r["decay"], Expr.make_ctx(world, c, null))
+				if d2 != 0.0:
+					Expr.add_res(world, c, rid, d2)
 
 static func expire(world) -> void:
 	Sys.opinion().expire(world)

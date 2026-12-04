@@ -1,0 +1,3 @@
+[{"id": "respect", "_patch": true, "decay": ["-", ["/", ["res", "actor", "respect"], 60]]},
+ {"id": "dread", "_patch": true, "decay": ["-", ["/", ["res", "actor", "dread"], 30]]},
+ {"id": "heat", "_patch": true, "decay": -1}]

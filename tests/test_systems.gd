@@ -219,3 +219,28 @@ func test_landless_ai_still_considers_territories() -> void:
 	cal.ap = 2
 	check(load("res://engine/systems/ai.gd").act_once(w, cal), "acted")
 	check(int(w.counters.get("action:seize", 0)) == 1, "landless AI chose a territory action")
+
+func test_resource_decay_field() -> void:
+	var g = mini_game()
+	var w = g.world
+	w.db.get_def("resources", "fame")["decay"] = ["-", ["/", ["res", "actor", "fame"], 2]]
+	w.db.get_def("resources", "alarm")["decay"] = -3
+	w.player().resources["fame"] = 10.0
+	w.get_org("o_a").resources["alarm"] = 10.0
+	load("res://engine/systems/turn.gd").resources_tick(w)
+	eq(w.player().resources["fame"], 5.0, "character resource decays by expression")
+	eq(w.get_org("o_a").resources["alarm"], 7.0, "org resource decays")
+
+func test_single_option_player_event_autoresolves() -> void:
+	var g = mini_game()
+	var w = g.world
+	var e = w.db.get_def("events", "windfall")
+	e["options"][1]["condition"] = ["false"]
+	var coin0: float = w.player().resources["coin"]
+	Ev.fire(w, "windfall", Expr.make_ctx(w, w.player(), null))
+	eq(w.pending_events.size(), 0, "not queued")
+	eq(w.player().resources["coin"], coin0 + 10.0, "only option applied")
+	e["always_ask"] = true
+	w.event_history.clear()
+	Ev.fire(w, "windfall", Expr.make_ctx(w, w.player(), null))
+	eq(w.pending_events.size(), 1, "always_ask still asks")
