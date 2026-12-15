@@ -114,3 +114,14 @@
   an empty candidate list and could never retake land).
 - Open design questions from the review (need Dan): elimination rule for landless Families;
   should AI face arrests like the player; can the player verify intel; cap on Family size.
+
+## 2026-12-15 — ddgd.io hub integration (web build, not live)
+- Added `ddgd.json` (`status: wip`, so the hub card shows "in development"; flip to `live` to ship)
+  and `scripts/validate-manifest.mjs`.
+- Added a **Web** export preset (single-threaded, so GitHub Pages needs no COOP/COEP headers) and
+  `.github/workflows/deploy.yml`: tests, Godot 4.5.1 web export, Pages deploy on `main`.
+  CI injects the hub **Quit** link and version badge into Godot's generated `index.html`.
+- Repo must be public under DanDoesGamedev with Pages source = GitHub Actions for the hub to list it.
+- Not verified: web export has not been run locally (no Godot here); first CI run is the test.
+- Desktop-only limitation: UI is laid out for 1600×900 mouse input; not yet checked at 390×844
+  touch. No `shots` block yet (needed before `live`).

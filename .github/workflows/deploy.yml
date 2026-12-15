@@ -1,0 +1,66 @@
+name: Check and deploy
+
+# PRs: check + web export. Pushes to main: also publish to
+# https://dandoesgamedev.github.io/<this-repo>/  (hub card is status "wip" in ddgd.json)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: 4.5.1
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate ddgd.json
+        run: node scripts/validate-manifest.mjs
+      - name: Install Godot + export templates
+        run: |
+          base=https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable
+          curl -fsSL -o godot.zip $base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
+          curl -fsSL -o tpl.tpz $base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz
+          unzip -q godot.zip && mv Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot
+          d=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p $d && unzip -q tpl.tpz -d /tmp/tpl && mv /tmp/tpl/templates/* $d/
+      - name: Run tests
+        run: GODOT=godot ./godot.sh --headless --path . -s res://tests/run_tests.gd
+      - name: Export web build
+        run: |
+          mkdir -p build/web
+          godot --headless --path . --import || true
+          godot --headless --path . --export-release Web build/web/index.html
+      - name: Add hub Quit link and version badge
+        run: |
+          sed -i 's|<body>|<body><a href="/" style="position:fixed;top:12px;left:12px;z-index:9;padding:6px 12px;border:1px solid #22d3ee;color:#22d3ee;text-decoration:none;border-radius:6px;background:#070b18cc;font-family:system-ui,sans-serif">Quit</a>|; s|</body>|<script src="/ddgd-version.js" defer></script></body>|' build/web/index.html
+          grep -q 'ddgd-version.js' build/web/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
